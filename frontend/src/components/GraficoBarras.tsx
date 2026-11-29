@@ -16,7 +16,7 @@ function GraficoBarras({ titulo, barras, formatar }: GraficoBarrasProps) {
 
   return (
     <figure className="mb-0">
-      {/* Leitura do ponto sob o mouse, o toque ou o foco do teclado. */}
+      {/* Leitura da barra sob o mouse, o toque ou o foco do teclado. */}
       <figcaption className="legenda tabular d-flex justify-content-between mb-2">
         <span aria-live="polite">{ativa ? `${ativa.rotulo}: ${formatar(ativa.valor)}` : titulo}</span>
         <span>máx. {formatar(maximo)}</span>

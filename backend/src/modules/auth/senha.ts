@@ -38,7 +38,7 @@ export function pedirRedefinicao(dados: Record<string, unknown>) {
 
   // Sem "await" de propósito: a resposta leva o mesmo tempo exista ou não a conta.
   void enviarLink(normalizarEmail(dados.email)).catch((erro) => {
-    console.error("Falha ao enviar a redefinição de senha:", erro);
+    console.error("Falha ao enviar o link de redefinição:", (erro as Error).message);
   });
 }
 
