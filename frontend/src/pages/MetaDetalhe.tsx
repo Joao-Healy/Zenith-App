@@ -67,19 +67,22 @@ function Detalhe({ id }: { id: string }) {
               <tr>
                 <th>Data</th>
                 <th>Valor</th>
-                <th>Observação</th>
+                <th className="d-none d-md-table-cell">Observação</th>
                 <th><span className="visually-hidden">Ações</span></th>
               </tr>
             </thead>
             <tbody>
               {registros.map((registro) => (
                 <tr key={registro.id}>
-                  <td>{formatarDia(registro.data)}</td>
+                  <td>
+                    {formatarDia(registro.data)}
+                    <div className="d-md-none legenda text-break">{registro.observacao}</div>
+                  </td>
                   <td>{formatarValor(registro.valor, meta.unidade)}</td>
-                  <td className="text-secondary text-break">{registro.observacao}</td>
-                  <td className="text-end text-nowrap">
-                    <Button size="sm" variant="link" onClick={() => setEmEdicao(registro)}>Editar</Button>
-                    <Button size="sm" variant="link" className="text-danger" onClick={() => excluir(registro)}>Excluir</Button>
+                  <td className="d-none d-md-table-cell text-secondary text-break">{registro.observacao}</td>
+                  <td className="text-end">
+                    <Button size="sm" variant="link" className="px-1" onClick={() => setEmEdicao(registro)}>Editar</Button>
+                    <Button size="sm" variant="link" className="px-1 text-danger" onClick={() => excluir(registro)}>Excluir</Button>
                   </td>
                 </tr>
               ))}

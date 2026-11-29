@@ -3,9 +3,9 @@ import { Alert, Button, Card, Spinner } from 'react-bootstrap'
 
 export function Carregando() {
   return (
-    <p className="d-flex align-items-center gap-2 legenda" role="status">
+    <div className="d-flex align-items-center gap-2 legenda mb-3" role="status">
       <Spinner animation="border" size="sm" /> Carregando...
-    </p>
+    </div>
   )
 }
 

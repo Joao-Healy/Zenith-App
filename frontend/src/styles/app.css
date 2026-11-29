@@ -59,3 +59,18 @@ h3 { font-size: 1rem; font-weight: 600; }
 .grafico-coluna { flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0; border: 0; background: transparent; }
 .grafico-coluna span { width: 100%; max-width: 24px; min-height: 2px; background: var(--zn-accent); border-radius: 4px 4px 0 0; }
 .grafico-coluna:hover, .grafico-coluna:focus-visible { background: color-mix(in srgb, var(--zn-border) 60%, transparent); }
+
+/* O Bootstrap redefine estas cores dentro dos próprios componentes: o mapeamento
+   em :root (tokens.css) não alcança, então o ajuste é feito aqui. */
+.card { --bs-card-bg: var(--zn-bg-2); --bs-card-border-color: var(--zn-border); }
+.table { --bs-table-bg: transparent; }
+.text-secondary { color: var(--zn-text-2) !important; }
+a { --bs-link-color-rgb: 79, 124, 255; --bs-link-hover-color-rgb: 138, 168, 255; }
+.btn-outline-danger {
+  --bs-btn-color: var(--zn-danger);
+  --bs-btn-border-color: var(--zn-danger);
+  --bs-btn-hover-bg: var(--zn-danger);
+  --bs-btn-hover-border-color: var(--zn-danger);
+  --bs-btn-active-bg: var(--zn-danger);
+  --bs-btn-active-border-color: var(--zn-danger);
+}
