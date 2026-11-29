@@ -6,7 +6,7 @@
 /* Dashboard */
 .dashboard {
   padding: 40px 0 64px;
-  color: var(--zn-text);
+  color: var(--texto);
 }
 
 .dashboard-header {
@@ -20,14 +20,14 @@
 
 .dashboard-header p {
   font-size: 16px;
-  color: var(--zn-text-muted);
+  color: var(--texto-secundario);
 }
 
 .stat-card {
-  background-color: var(--zn-surface);
+  background-color: var(--bg-secundario);
   padding: 25px;
   border-radius: 12px;
-  border: 1px solid var(--zn-border);
+  border: 1px solid var(--borda);
   transition: transform 0.2s;
 }
 
@@ -37,22 +37,22 @@
 
 .stat-card h2 {
   font-size: 16px;
-  color: var(--zn-text-muted);
+  color: var(--texto-secundario);
   margin-bottom: 15px;
 }
 
 .stat-card p {
   font-size: 32px;
   font-weight: bold;
-  color: var(--zn-accent);
+  color: var(--destaque);
 }
 
 /* Progresso geral */
 .progresso-section {
   margin-top: 30px;
   padding: 24px;
-  background-color: var(--zn-surface);
-  border: 1px solid var(--zn-border);
+  background-color: var(--bg-secundario);
+  border: 1px solid var(--borda);
   border-radius: 12px;
 }
 
@@ -65,11 +65,11 @@
 
 .progresso-header h2 {
   font-size: 20px;
-  color: var(--zn-text);
+  color: var(--texto);
 }
 
 .progresso-header span {
-  color: var(--zn-accent);
+  color: var(--destaque);
   font-size: 20px;
   font-weight: bold;
 }
@@ -77,5 +77,5 @@
 .progresso-section p {
   margin-top: 12px;
   font-size: 14px;
-  color: var(--zn-text-muted);
+  color: var(--texto-secundario);
 }
