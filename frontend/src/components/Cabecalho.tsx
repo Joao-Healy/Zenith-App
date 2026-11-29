@@ -5,6 +5,7 @@ import { useAuth } from '../context/auth'
 const LINKS = [
   { para: '/', texto: 'Dashboard' },
   { para: '/metas', texto: 'Metas' },
+  { para: '/relatorios', texto: 'Relatórios' },
 ]
 
 function Cabecalho() {

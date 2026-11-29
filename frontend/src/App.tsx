@@ -7,6 +7,7 @@ import EsqueciSenha from './pages/EsqueciSenha'
 import Login from './pages/Login'
 import MetaDetalhe from './pages/MetaDetalhe'
 import Metas from './pages/Metas'
+import Relatorios from './pages/Relatorios'
 import RedefinirSenha from './pages/RedefinirSenha'
 
 // Rotas protegidas: sem sessão, volta para o login.
@@ -35,6 +36,7 @@ function App() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/metas" element={<Metas />} />
         <Route path="/metas/:id" element={<MetaDetalhe />} />
+        <Route path="/relatorios" element={<Relatorios />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

@@ -53,3 +53,9 @@ h3 { font-size: 1rem; font-weight: 600; }
 
 .link-meta { color: var(--zn-text); text-decoration: none; }
 .link-meta:hover, .link-meta:focus-visible { color: var(--zn-accent); text-decoration: underline; }
+
+/* Gráfico de barras: barras finas, 2px de respiro, topo arredondado, linha de base discreta. */
+.grafico { display: flex; gap: 2px; height: 120px; border-bottom: 1px solid var(--zn-border); }
+.grafico-coluna { flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0; border: 0; background: transparent; }
+.grafico-coluna span { width: 100%; max-width: 24px; min-height: 2px; background: var(--zn-accent); border-radius: 4px 4px 0 0; }
+.grafico-coluna:hover, .grafico-coluna:focus-visible { background: color-mix(in srgb, var(--zn-border) 60%, transparent); }

@@ -1,0 +1,131 @@
+{
+  "nome": "RF-006 Relatórios",
+  "base": "http://localhost:3000",
+  "vars": {
+    "senha": "SenhaForte123"
+  },
+  "cases": [
+    {
+      "nome": "cadastra",
+      "method": "POST",
+      "path": "/usuarios",
+      "expect": 201,
+      "body": {
+        "nome": "R",
+        "email": "rel+{{rand}}@zenith.dev",
+        "senha": "{{senha}}"
+      }
+    },
+    {
+      "nome": "login",
+      "method": "POST",
+      "path": "/login",
+      "expect": 200,
+      "save": {
+        "token": "token"
+      },
+      "body": {
+        "email": "rel+{{rand}}@zenith.dev",
+        "senha": "{{senha}}"
+      }
+    },
+    {
+      "nome": "conta sem dados",
+      "method": "GET",
+      "path": "/relatorios",
+      "expect": 200,
+      "expectKeys": [
+        "registros.atual",
+        "registros.anterior",
+        "serieRegistros",
+        "metas"
+      ],
+      "auth": true
+    },
+    {
+      "nome": "cria meta",
+      "method": "POST",
+      "path": "/metas",
+      "expect": 201,
+      "save": {
+        "metaId": "id"
+      },
+      "body": {
+        "nome": "Ler",
+        "categoria": "ESTUDOS",
+        "valorAlvo": 100,
+        "unidade": "páginas"
+      },
+      "auth": true
+    },
+    {
+      "nome": "registra",
+      "method": "POST",
+      "path": "/metas/{{metaId}}/registros",
+      "expect": 201,
+      "body": {
+        "valor": 12
+      },
+      "auth": true
+    },
+    {
+      "nome": "7 dias",
+      "method": "GET",
+      "path": "/relatorios?dias=7",
+      "expect": 200,
+      "expectKeys": [
+        "registros.atual",
+        "registros.anterior",
+        "serieRegistros",
+        "metas"
+      ],
+      "auth": true
+    },
+    {
+      "nome": "30 dias",
+      "method": "GET",
+      "path": "/relatorios?dias=30",
+      "expect": 200,
+      "expectKeys": [
+        "registros.atual",
+        "registros.anterior",
+        "serieRegistros",
+        "metas"
+      ],
+      "auth": true
+    },
+    {
+      "nome": "90 dias, em menos de 2 s",
+      "method": "GET",
+      "path": "/relatorios?dias=90",
+      "expect": 200,
+      "expectKeys": [
+        "registros.atual",
+        "registros.anterior",
+        "serieRegistros",
+        "metas"
+      ],
+      "maxMs": 2000,
+      "expectNo": [
+        "usuarioId",
+        "senhaHash"
+      ],
+      "auth": true
+    },
+    {
+      "nome": "período inválido (400)",
+      "method": "GET",
+      "path": "/relatorios?dias=15",
+      "expect": 400,
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "sem token (401)",
+      "method": "GET",
+      "path": "/relatorios",
+      "expect": 401,
+      "expectErro": true
+    }
+  ]
+}
