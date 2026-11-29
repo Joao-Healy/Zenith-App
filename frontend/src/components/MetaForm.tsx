@@ -1,110 +1,74 @@
 import { useState } from 'react'
-import type { FormEvent } from 'react'
 import { Alert, Button, Card, Col, Form, Row } from 'react-bootstrap'
-import type { DadosMeta, Meta } from '../services/metas'
+import { CATEGORIAS } from '../services/metas'
+import type { Categoria, DadosMeta, Meta } from '../services/metas'
+import { useEnvio } from './useEnvio'
 
 type MetaFormProps = {
-  metaEmEdicao: Meta | null
+  meta?: Meta | null
   aoSalvar: (dados: DadosMeta) => Promise<void>
   aoCancelar: () => void
 }
 
-// O pai passa key={meta.id}, então o formulário reinicia sozinho ao trocar de meta.
-function MetaForm({ metaEmEdicao, aoSalvar, aoCancelar }: MetaFormProps) {
-  const [nome, setNome] = useState(metaEmEdicao?.nome ?? '')
-  const [categoria, setCategoria] = useState(metaEmEdicao?.categoria ?? '')
-  const [valorAlvo, setValorAlvo] = useState(
-    metaEmEdicao ? String(metaEmEdicao.valorAlvo) : '',
+// O pai passa key={meta.id}, então o formulário reinicia ao trocar de meta.
+function MetaForm({ meta, aoSalvar, aoCancelar }: MetaFormProps) {
+  const [nome, setNome] = useState(meta?.nome ?? '')
+  const [categoria, setCategoria] = useState<Categoria>(meta?.categoria ?? 'ESTUDOS')
+  const [valorAlvo, setValorAlvo] = useState(meta ? String(meta.valorAlvo) : '')
+  const [unidade, setUnidade] = useState(meta?.unidade ?? '')
+  const [prazo, setPrazo] = useState(meta?.prazo ?? '')
+  const { enviar, erro, enviando } = useEnvio(() =>
+    aoSalvar({ nome, categoria, valorAlvo: Number(valorAlvo), unidade: unidade || null, prazo: prazo || null }),
   )
-  const [erro, setErro] = useState('')
-  const [salvando, setSalvando] = useState(false)
-
-  async function enviar(evento: FormEvent) {
-    evento.preventDefault()
-    setErro('')
-
-    const valor = Number(valorAlvo)
-    if (!Number.isFinite(valor) || valor <= 0) {
-      setErro('O valor-alvo deve ser um número maior que zero.')
-      return
-    }
-
-    setSalvando(true)
-    try {
-      await aoSalvar({ nome, categoria, valorAlvo: valor })
-      if (!metaEmEdicao) {
-        setNome('')
-        setCategoria('')
-        setValorAlvo('')
-      }
-    } catch (e) {
-      setErro(e instanceof Error ? e.message : 'Erro inesperado.')
-    } finally {
-      setSalvando(false)
-    }
-  }
 
   return (
     <Card body className="mb-4">
-      <h2 className="h5 mb-3">{metaEmEdicao ? 'Editar meta' : 'Nova meta'}</h2>
-
+      <h2 className="mb-3">{meta ? 'Editar meta' : 'Nova meta'}</h2>
       <Form onSubmit={enviar}>
         <Row className="g-3">
-          <Col md={5}>
+          <Col md={8}>
             <Form.Group controlId="meta-nome">
               <Form.Label>Nome</Form.Label>
-              <Form.Control
-                value={nome}
-                maxLength={100}
-                onChange={(e) => setNome(e.target.value)}
-                required
-              />
+              <Form.Control value={nome} maxLength={100} placeholder="Ex.: Correr 50 km no mês" onChange={(e) => setNome(e.target.value)} required autoFocus />
             </Form.Group>
           </Col>
-
           <Col md={4}>
             <Form.Group controlId="meta-categoria">
               <Form.Label>Categoria</Form.Label>
-              <Form.Control
-                value={categoria}
-                maxLength={100}
-                placeholder="Ex.: Estudos, Treino, Trabalho"
-                onChange={(e) => setCategoria(e.target.value)}
-                required
-              />
+              <Form.Select value={categoria} onChange={(e) => setCategoria(e.target.value as Categoria)}>
+                {Object.entries(CATEGORIAS).map(([valor, rotulo]) => (
+                  <option key={valor} value={valor}>{rotulo}</option>
+                ))}
+              </Form.Select>
             </Form.Group>
           </Col>
-
-          <Col md={3}>
+          <Col xs={6} md={4}>
             <Form.Group controlId="meta-valor">
               <Form.Label>Valor-alvo</Form.Label>
-              <Form.Control
-                type="number"
-                min="0"
-                step="any"
-                value={valorAlvo}
-                onChange={(e) => setValorAlvo(e.target.value)}
-                required
-              />
+              <Form.Control type="number" min="0.01" step="0.01" inputMode="decimal" value={valorAlvo} onChange={(e) => setValorAlvo(e.target.value)} required />
+            </Form.Group>
+          </Col>
+          <Col xs={6} md={4}>
+            <Form.Group controlId="meta-unidade">
+              <Form.Label>Unidade (opcional)</Form.Label>
+              <Form.Control value={unidade} maxLength={20} placeholder="km, horas, páginas" onChange={(e) => setUnidade(e.target.value)} />
+            </Form.Group>
+          </Col>
+          <Col md={4}>
+            <Form.Group controlId="meta-prazo">
+              <Form.Label>Prazo (opcional)</Form.Label>
+              <Form.Control type="date" value={prazo} onChange={(e) => setPrazo(e.target.value)} />
             </Form.Group>
           </Col>
         </Row>
 
-        {erro && (
-          <Alert variant="danger" className="mt-3 mb-0">
-            {erro}
-          </Alert>
-        )}
+        {erro && <Alert variant="danger" className="mt-3 mb-0">{erro}</Alert>}
 
         <div className="d-flex gap-2 mt-3">
-          <Button type="submit" disabled={salvando}>
-            {salvando ? 'Salvando...' : metaEmEdicao ? 'Salvar alterações' : 'Criar meta'}
+          <Button type="submit" disabled={enviando}>
+            {enviando ? 'Salvando...' : meta ? 'Salvar alterações' : 'Criar meta'}
           </Button>
-          {metaEmEdicao && (
-            <Button variant="outline-secondary" onClick={aoCancelar}>
-              Cancelar
-            </Button>
-          )}
+          <Button variant="outline-secondary" onClick={aoCancelar}>Cancelar</Button>
         </div>
       </Form>
     </Card>

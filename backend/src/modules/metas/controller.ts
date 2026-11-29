@@ -6,7 +6,7 @@ export async function criar(req: Request, res: Response) {
 }
 
 export async function listar(req: Request, res: Response) {
-  res.json(await listarMetas(req.usuarioId!));
+  res.json(await listarMetas(req.usuarioId!, req.query.status));
 }
 
 export async function obter(req: Request, res: Response) {

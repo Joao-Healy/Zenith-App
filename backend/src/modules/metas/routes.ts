@@ -14,14 +14,22 @@ router.use("/metas", autenticar);
  *     summary: Lista as metas do usuário logado (RF-004)
  *     tags: [Metas]
  *     security: [{ token: [] }]
+ *     parameters:
+ *       - { in: query, name: status, schema: { type: string, enum: [ATIVA, CONCLUIDA, ARQUIVADA] } }
  *     responses:
- *       200: { description: Lista de metas com o progresso somado }
+ *       200: { description: Lista de metas com progresso e percentual }
+ *       400: { description: Status inválido }
  *       401: { description: Sem token válido }
  *   post:
  *     summary: Cria uma meta
  *     tags: [Metas]
  *     security: [{ token: [] }]
+ *     requestBody:
+ *       content:
+ *         application/json:
+ *           schema: { $ref: "#/components/schemas/Meta" }
  *     responses:
+ *       403: { description: Limite de metas ativas do plano gratuito (RN-003) }
  *       201: { description: Meta criada }
  *       400: { description: Dados inválidos }
  */
@@ -44,8 +52,15 @@ router.post("/metas", criar);
  *     summary: Edita uma meta
  *     tags: [Metas]
  *     security: [{ token: [] }]
+ *     requestBody:
+ *       description: Só os campos que mudam
+ *       content:
+ *         application/json:
+ *           schema: { $ref: "#/components/schemas/Meta" }
  *     responses:
  *       200: { description: Meta atualizada }
+ *       400: { description: Dados inválidos }
+ *       403: { description: Reativar passaria do limite do plano }
  *       404: { description: Não existe ou é de outro usuário }
  *   delete:
  *     summary: Exclui a meta e os registros dela

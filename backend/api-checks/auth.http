@@ -1,6 +1,5 @@
 @base = http://localhost:3000
 
-@email = auth+2jmkiv@zenith.dev
 @senha = SenhaForte123
 
 ### cadastro (201, sem senhaHash)
@@ -10,7 +9,7 @@ Content-Type: application/json
 
 {
   "nome": "Pedro",
-  "email": "{{email}}",
+  "email": "auth+teste@zenith.dev",
   "senha": "{{senha}}"
 }
 
@@ -21,7 +20,7 @@ Content-Type: application/json
 
 {
   "nome": "Pedro",
-  "email": "{{email}}",
+  "email": "auth+teste@zenith.dev",
   "senha": "{{senha}}"
 }
 
@@ -32,7 +31,7 @@ Content-Type: application/json
 
 {
   "nome": "P",
-  "email": "curta+x0osnc@zenith.dev",
+  "email": "curta+teste@zenith.dev",
   "senha": "123"
 }
 
@@ -53,7 +52,7 @@ POST {{base}}/login
 Content-Type: application/json
 
 {
-  "email": "{{email}}",
+  "email": "auth+teste@zenith.dev",
   "senha": "{{senha}}"
 }
 
@@ -63,7 +62,7 @@ POST {{base}}/login
 Content-Type: application/json
 
 {
-  "email": "{{email}}"
+  "email": "auth+teste@zenith.dev"
 }
 
 ### e-mail inexistente (401)
@@ -72,7 +71,7 @@ POST {{base}}/login
 Content-Type: application/json
 
 {
-  "email": "ninguem+d41p4u@zenith.dev",
+  "email": "ninguem+teste@zenith.dev",
   "senha": "{{senha}}"
 }
 
@@ -82,7 +81,7 @@ POST {{base}}/login
 Content-Type: application/json
 
 {
-  "email": "{{email}}",
+  "email": "auth+teste@zenith.dev",
   "senha": "senha-errada-1"
 }
 
@@ -92,7 +91,7 @@ POST {{base}}/login
 Content-Type: application/json
 
 {
-  "email": "{{email}}",
+  "email": "auth+teste@zenith.dev",
   "senha": "senha-errada-1"
 }
 
@@ -102,7 +101,7 @@ POST {{base}}/login
 Content-Type: application/json
 
 {
-  "email": "{{email}}",
+  "email": "auth+teste@zenith.dev",
   "senha": "senha-errada-1"
 }
 
@@ -112,7 +111,7 @@ POST {{base}}/login
 Content-Type: application/json
 
 {
-  "email": "{{email}}",
+  "email": "auth+teste@zenith.dev",
   "senha": "senha-errada-1"
 }
 
@@ -122,7 +121,7 @@ POST {{base}}/login
 Content-Type: application/json
 
 {
-  "email": "{{email}}",
+  "email": "auth+teste@zenith.dev",
   "senha": "senha-errada-1"
 }
 
@@ -132,7 +131,7 @@ POST {{base}}/login
 Content-Type: application/json
 
 {
-  "email": "{{email}}",
+  "email": "auth+teste@zenith.dev",
   "senha": "{{senha}}"
 }
 
@@ -142,7 +141,7 @@ POST {{base}}/senha/esqueci
 Content-Type: application/json
 
 {
-  "email": "{{email}}"
+  "email": "auth+teste@zenith.dev"
 }
 
 ### esqueci, e-mail inexistente (mesma resposta, 200)
@@ -151,7 +150,7 @@ POST {{base}}/senha/esqueci
 Content-Type: application/json
 
 {
-  "email": "ninguem+oymwd7@zenith.dev"
+  "email": "ninguem+teste@zenith.dev"
 }
 
 ### redefinir com token inválido (400)

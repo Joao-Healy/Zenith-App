@@ -1,61 +1,93 @@
+import type { Meta, Prisma } from "@prisma/client";
+import { LIMITE_METAS_ATIVAS_GRATUITO } from "../../config/regras.js";
 import { ErroHttp } from "../../errors/ErroHttp.js";
 import { prisma } from "../../lib/prisma.js";
-import { ehTextoNaoVazio } from "../../utils/validacao.js";
-import { somarProgresso } from "./progresso.js";
+import { paraDia } from "../../utils/datas.js";
+import { calcularPercentual, somarProgresso } from "./progresso.js";
+import { validarFiltroStatus, validarMeta } from "./validacao.js";
 
-const TAMANHO_MAXIMO_TEXTO = 100;
-const selecaoMeta = { id: true, nome: true, categoria: true, valorAlvo: true, createdAt: true } as const;
-
-function validarDadosMeta(dados: Record<string, unknown>) {
-  const { nome, categoria, valorAlvo } = dados;
-
-  if (
-    !ehTextoNaoVazio(nome) ||
-    !ehTextoNaoVazio(categoria) ||
-    typeof valorAlvo !== "number" ||
-    !Number.isFinite(valorAlvo) ||
-    valorAlvo <= 0
-  ) {
-    throw new ErroHttp(400, "Informe nome, categoria e valorAlvo (número maior que zero).");
-  }
-  if (nome.trim().length > TAMANHO_MAXIMO_TEXTO || categoria.trim().length > TAMANHO_MAXIMO_TEXTO) {
-    throw new ErroHttp(400, `Nome e categoria devem ter no máximo ${TAMANHO_MAXIMO_TEXTO} caracteres.`);
-  }
-  return { nome: nome.trim(), categoria: categoria.trim(), valorAlvo };
+// Formato que a API devolve: números (não Decimal), prazo como AAAA-MM-DD e o progresso.
+export function formatarMeta(meta: Meta, progresso: number) {
+  const { id, nome, categoria, unidade, status, criadoEm, prazo } = meta;
+  const valorAlvo = Number(meta.valorAlvo);
+  return {
+    id, nome, categoria, valorAlvo, unidade, status, criadoEm,
+    prazo: prazo ? paraDia(prazo) : null,
+    progresso,
+    percentual: calcularPercentual(progresso, valorAlvo),
+  };
 }
 
 // Filtra SEMPRE por usuarioId: meta de outra pessoa é tratada como inexistente (404).
-export async function obterMeta(id: string, usuarioId: string) {
-  const meta = await prisma.meta.findFirst({ where: { id, usuarioId }, select: selecaoMeta });
+export async function buscarMetaDoUsuario(id: string, usuarioId: string): Promise<Meta> {
+  const meta = await prisma.meta.findFirst({ where: { id, usuarioId } });
   if (!meta) throw new ErroHttp(404, "Meta não encontrada.");
-  const somas = await somarProgresso(usuarioId);
-  return { ...meta, progresso: somas.get(meta.id) ?? 0 };
+  return meta;
 }
 
-export async function listarMetas(usuarioId: string) {
+// RN-003. É a única parte de Metas que olha o plano (RF-007 é um requisito separado).
+async function exigirVagaDeMetaAtiva(tx: Prisma.TransactionClient, usuarioId: string) {
+  // Escrever na linha do usuário a trava até o fim da transação: criações
+  // simultâneas esperam a vez e não conseguem furar o limite.
+  const { plano } = await tx.usuario.update({
+    where: { id: usuarioId },
+    data: { atualizadoEm: new Date() },
+    select: { plano: true },
+  });
+  if (plano !== "GRATUITO") return;
+
+  const ativas = await tx.meta.count({ where: { usuarioId, status: "ATIVA" } });
+  if (ativas >= LIMITE_METAS_ATIVAS_GRATUITO) {
+    throw new ErroHttp(
+      403,
+      `O plano gratuito permite até ${LIMITE_METAS_ATIVAS_GRATUITO} metas ativas. Conclua ou arquive uma meta, ou faça upgrade para o plano Pro.`,
+    );
+  }
+}
+
+export async function listarMetas(usuarioId: string, status?: unknown) {
+  const filtro = validarFiltroStatus(status);
   const [metas, somas] = await Promise.all([
-    prisma.meta.findMany({ where: { usuarioId }, orderBy: { createdAt: "desc" }, select: selecaoMeta }),
+    prisma.meta.findMany({ where: { usuarioId, ...(filtro && { status: filtro }) }, orderBy: { criadoEm: "desc" } }),
     somarProgresso(usuarioId),
   ]);
-  return metas.map((meta) => ({ ...meta, progresso: somas.get(meta.id) ?? 0 }));
+  return metas.map((meta) => formatarMeta(meta, somas.get(meta.id) ?? 0));
+}
+
+export async function obterMeta(id: string, usuarioId: string) {
+  const [meta, somas] = await Promise.all([buscarMetaDoUsuario(id, usuarioId), somarProgresso(usuarioId, id)]);
+  return formatarMeta(meta, somas.get(id) ?? 0);
 }
 
 export async function criarMeta(usuarioId: string, dados: Record<string, unknown>) {
-  const meta = await prisma.meta.create({
-    data: { ...validarDadosMeta(dados), usuarioId },
-    select: selecaoMeta,
+  const novaMeta = validarMeta({ ...dados, status: "ATIVA" });
+  const meta = await prisma.$transaction(async (tx) => {
+    await exigirVagaDeMetaAtiva(tx, usuarioId);
+    return tx.meta.create({ data: { ...novaMeta, usuarioId } });
   });
-  return { ...meta, progresso: 0 };
+  return formatarMeta(meta, 0);
 }
 
+// Aceita só os campos que mudaram: o restante vem da meta atual.
 export async function atualizarMeta(id: string, usuarioId: string, dados: Record<string, unknown>) {
-  const novosDados = validarDadosMeta(dados);
-  await obterMeta(id, usuarioId);
-  await prisma.meta.update({ where: { id, usuarioId }, data: novosDados });
+  const atual = await buscarMetaDoUsuario(id, usuarioId);
+  const novosDados = validarMeta({
+    ...atual,
+    valorAlvo: Number(atual.valorAlvo),
+    prazo: atual.prazo && paraDia(atual.prazo),
+    ...dados,
+  });
+
+  await prisma.$transaction(async (tx) => {
+    if (atual.status !== "ATIVA" && novosDados.status === "ATIVA") {
+      await exigirVagaDeMetaAtiva(tx, usuarioId);
+    }
+    await tx.meta.update({ where: { id, usuarioId }, data: novosDados });
+  });
   return obterMeta(id, usuarioId);
 }
 
 export async function excluirMeta(id: string, usuarioId: string) {
-  await obterMeta(id, usuarioId);
-  await prisma.meta.delete({ where: { id, usuarioId } });
+  const { count } = await prisma.meta.deleteMany({ where: { id, usuarioId } });
+  if (count === 0) throw new ErroHttp(404, "Meta não encontrada.");
 }

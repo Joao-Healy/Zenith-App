@@ -25,3 +25,13 @@ export function validarSenha(senha: unknown): string {
   }
   return senha;
 }
+
+const MAIOR_VALOR = 1_000_000_000;
+
+// O banco guarda 2 casas: abaixo de 0,01 viraria zero.
+export function validarValor(valor: unknown, campo: string): number {
+  if (typeof valor !== "number" || !(valor >= 0.01 && valor <= MAIOR_VALOR)) {
+    throw new ErroHttp(400, `Informe ${campo} entre 0,01 e 1 bilhão.`);
+  }
+  return Math.round(valor * 100) / 100;
+}

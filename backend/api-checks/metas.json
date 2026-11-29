@@ -1,0 +1,334 @@
+{
+  "nome": "RF-004 Metas",
+  "base": "http://localhost:3000",
+  "vars": {
+    "senha": "SenhaForte123"
+  },
+  "cases": [
+    {
+      "nome": "cadastra A",
+      "method": "POST",
+      "path": "/usuarios",
+      "expect": 201,
+      "body": {
+        "nome": "A",
+        "email": "metaA+{{rand}}@zenith.dev",
+        "senha": "{{senha}}"
+      }
+    },
+    {
+      "nome": "login A",
+      "method": "POST",
+      "path": "/login",
+      "expect": 200,
+      "body": {
+        "email": "metaA+{{rand}}@zenith.dev",
+        "senha": "{{senha}}"
+      },
+      "save": {
+        "token": "token"
+      }
+    },
+    {
+      "nome": "cria meta (201)",
+      "method": "POST",
+      "path": "/metas",
+      "expect": 201,
+      "body": {
+        "nome": "Correr 50 km",
+        "categoria": "TREINO",
+        "valorAlvo": 50,
+        "unidade": "km",
+        "prazo": "2026-12-31"
+      },
+      "auth": true,
+      "expectKeys": [
+        "id",
+        "progresso",
+        "percentual"
+      ],
+      "save": {
+        "metaId": "id"
+      }
+    },
+    {
+      "nome": "lista",
+      "method": "GET",
+      "path": "/metas",
+      "expect": 200,
+      "auth": true
+    },
+    {
+      "nome": "busca",
+      "method": "GET",
+      "path": "/metas/{{metaId}}",
+      "expect": 200,
+      "auth": true,
+      "expectNo": [
+        "usuarioId"
+      ]
+    },
+    {
+      "nome": "edita só o valor-alvo",
+      "method": "PUT",
+      "path": "/metas/{{metaId}}",
+      "expect": 200,
+      "body": {
+        "valorAlvo": 60
+      },
+      "auth": true
+    },
+    {
+      "nome": "sem nome (400)",
+      "method": "POST",
+      "path": "/metas",
+      "expect": 400,
+      "body": {
+        "categoria": "TREINO",
+        "valorAlvo": 10
+      },
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "valor negativo (400)",
+      "method": "POST",
+      "path": "/metas",
+      "expect": 400,
+      "body": {
+        "nome": "Correr 50 km",
+        "categoria": "TREINO",
+        "valorAlvo": -5,
+        "unidade": "km",
+        "prazo": "2026-12-31"
+      },
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "categoria desconhecida (400)",
+      "method": "POST",
+      "path": "/metas",
+      "expect": 400,
+      "body": {
+        "nome": "Correr 50 km",
+        "categoria": "x",
+        "valorAlvo": 50,
+        "unidade": "km",
+        "prazo": "2026-12-31"
+      },
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "prazo inexistente (400)",
+      "method": "POST",
+      "path": "/metas",
+      "expect": 400,
+      "body": {
+        "nome": "Correr 50 km",
+        "categoria": "TREINO",
+        "valorAlvo": 50,
+        "unidade": "km",
+        "prazo": "2026-02-30"
+      },
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "filtro inválido (400)",
+      "method": "GET",
+      "path": "/metas?status=x",
+      "expect": 400,
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "sem token (401)",
+      "method": "GET",
+      "path": "/metas",
+      "expect": 401,
+      "expectErro": true
+    },
+    {
+      "nome": "meta ativa 2",
+      "method": "POST",
+      "path": "/metas",
+      "expect": 201,
+      "body": {
+        "nome": "Correr 50 km",
+        "categoria": "TREINO",
+        "valorAlvo": 50,
+        "unidade": "km",
+        "prazo": "2026-12-31"
+      },
+      "auth": true
+    },
+    {
+      "nome": "meta ativa 3",
+      "method": "POST",
+      "path": "/metas",
+      "expect": 201,
+      "body": {
+        "nome": "Correr 50 km",
+        "categoria": "TREINO",
+        "valorAlvo": 50,
+        "unidade": "km",
+        "prazo": "2026-12-31"
+      },
+      "auth": true
+    },
+    {
+      "nome": "meta ativa 4",
+      "method": "POST",
+      "path": "/metas",
+      "expect": 201,
+      "body": {
+        "nome": "Correr 50 km",
+        "categoria": "TREINO",
+        "valorAlvo": 50,
+        "unidade": "km",
+        "prazo": "2026-12-31"
+      },
+      "auth": true
+    },
+    {
+      "nome": "meta ativa 5",
+      "method": "POST",
+      "path": "/metas",
+      "expect": 201,
+      "body": {
+        "nome": "Correr 50 km",
+        "categoria": "TREINO",
+        "valorAlvo": 50,
+        "unidade": "km",
+        "prazo": "2026-12-31"
+      },
+      "auth": true
+    },
+    {
+      "nome": "6ª meta ativa no gratuito (403, RN-003)",
+      "method": "POST",
+      "path": "/metas",
+      "expect": 403,
+      "body": {
+        "nome": "Correr 50 km",
+        "categoria": "TREINO",
+        "valorAlvo": 50,
+        "unidade": "km",
+        "prazo": "2026-12-31"
+      },
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "arquiva uma",
+      "method": "PUT",
+      "path": "/metas/{{metaId}}",
+      "expect": 200,
+      "body": {
+        "status": "ARQUIVADA"
+      },
+      "auth": true
+    },
+    {
+      "nome": "agora cria (201)",
+      "method": "POST",
+      "path": "/metas",
+      "expect": 201,
+      "body": {
+        "nome": "Correr 50 km",
+        "categoria": "TREINO",
+        "valorAlvo": 50,
+        "unidade": "km",
+        "prazo": "2026-12-31"
+      },
+      "auth": true,
+      "save": {
+        "outraId": "id"
+      }
+    },
+    {
+      "nome": "reativar passaria do limite (403)",
+      "method": "PUT",
+      "path": "/metas/{{metaId}}",
+      "expect": 403,
+      "body": {
+        "status": "ATIVA"
+      },
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "cadastra B",
+      "method": "POST",
+      "path": "/usuarios",
+      "expect": 201,
+      "body": {
+        "nome": "B",
+        "email": "metaB+{{rand}}@zenith.dev",
+        "senha": "{{senha}}"
+      }
+    },
+    {
+      "nome": "login B",
+      "method": "POST",
+      "path": "/login",
+      "expect": 200,
+      "body": {
+        "email": "metaB+{{rand}}@zenith.dev",
+        "senha": "{{senha}}"
+      },
+      "save": {
+        "token": "token"
+      }
+    },
+    {
+      "nome": "B não vê a meta de A (404)",
+      "method": "GET",
+      "path": "/metas/{{metaId}}",
+      "expect": 404,
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "B não edita (404)",
+      "method": "PUT",
+      "path": "/metas/{{metaId}}",
+      "expect": 404,
+      "body": {
+        "valorAlvo": 1
+      },
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "B não exclui (404)",
+      "method": "DELETE",
+      "path": "/metas/{{metaId}}",
+      "expect": 404,
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "login A de novo",
+      "method": "POST",
+      "path": "/login",
+      "expect": 200,
+      "body": {
+        "email": "metaA+{{rand}}@zenith.dev",
+        "senha": "{{senha}}"
+      },
+      "save": {
+        "token": "token"
+      }
+    },
+    {
+      "nome": "exclui (204)",
+      "method": "DELETE",
+      "path": "/metas/{{outraId}}",
+      "expect": 204,
+      "auth": true
+    }
+  ]
+}

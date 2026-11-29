@@ -1,0 +1,280 @@
+@base = http://localhost:3000
+
+@senha = SenhaForte123
+
+### cadastra A
+# @name caso1
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "A",
+  "email": "metaA+teste@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### login A
+# @name caso2
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "metaA+teste@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### cria meta (201)
+# @name caso3
+POST {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Correr 50 km",
+  "categoria": "TREINO",
+  "valorAlvo": 50,
+  "unidade": "km",
+  "prazo": "2026-12-31"
+}
+
+### lista
+# @name caso4
+GET {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+
+### busca
+# @name caso5
+GET {{base}}/metas/{{caso3.response.body.id}}
+Authorization: Bearer {{caso2.response.body.token}}
+
+### edita só o valor-alvo
+# @name caso6
+PUT {{base}}/metas/{{caso3.response.body.id}}
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "valorAlvo": 60
+}
+
+### sem nome (400)
+# @name caso7
+POST {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "categoria": "TREINO",
+  "valorAlvo": 10
+}
+
+### valor negativo (400)
+# @name caso8
+POST {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Correr 50 km",
+  "categoria": "TREINO",
+  "valorAlvo": -5,
+  "unidade": "km",
+  "prazo": "2026-12-31"
+}
+
+### categoria desconhecida (400)
+# @name caso9
+POST {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Correr 50 km",
+  "categoria": "x",
+  "valorAlvo": 50,
+  "unidade": "km",
+  "prazo": "2026-12-31"
+}
+
+### prazo inexistente (400)
+# @name caso10
+POST {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Correr 50 km",
+  "categoria": "TREINO",
+  "valorAlvo": 50,
+  "unidade": "km",
+  "prazo": "2026-02-30"
+}
+
+### filtro inválido (400)
+# @name caso11
+GET {{base}}/metas?status=x
+Authorization: Bearer {{caso2.response.body.token}}
+
+### sem token (401)
+# @name caso12
+GET {{base}}/metas
+
+### meta ativa 2
+# @name caso13
+POST {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Correr 50 km",
+  "categoria": "TREINO",
+  "valorAlvo": 50,
+  "unidade": "km",
+  "prazo": "2026-12-31"
+}
+
+### meta ativa 3
+# @name caso14
+POST {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Correr 50 km",
+  "categoria": "TREINO",
+  "valorAlvo": 50,
+  "unidade": "km",
+  "prazo": "2026-12-31"
+}
+
+### meta ativa 4
+# @name caso15
+POST {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Correr 50 km",
+  "categoria": "TREINO",
+  "valorAlvo": 50,
+  "unidade": "km",
+  "prazo": "2026-12-31"
+}
+
+### meta ativa 5
+# @name caso16
+POST {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Correr 50 km",
+  "categoria": "TREINO",
+  "valorAlvo": 50,
+  "unidade": "km",
+  "prazo": "2026-12-31"
+}
+
+### 6ª meta ativa no gratuito (403, RN-003)
+# @name caso17
+POST {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Correr 50 km",
+  "categoria": "TREINO",
+  "valorAlvo": 50,
+  "unidade": "km",
+  "prazo": "2026-12-31"
+}
+
+### arquiva uma
+# @name caso18
+PUT {{base}}/metas/{{caso3.response.body.id}}
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "status": "ARQUIVADA"
+}
+
+### agora cria (201)
+# @name caso19
+POST {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Correr 50 km",
+  "categoria": "TREINO",
+  "valorAlvo": 50,
+  "unidade": "km",
+  "prazo": "2026-12-31"
+}
+
+### reativar passaria do limite (403)
+# @name caso20
+PUT {{base}}/metas/{{caso3.response.body.id}}
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "status": "ATIVA"
+}
+
+### cadastra B
+# @name caso21
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "B",
+  "email": "metaB+teste@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### login B
+# @name caso22
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "metaB+teste@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### B não vê a meta de A (404)
+# @name caso23
+GET {{base}}/metas/{{caso3.response.body.id}}
+Authorization: Bearer {{caso22.response.body.token}}
+
+### B não edita (404)
+# @name caso24
+PUT {{base}}/metas/{{caso3.response.body.id}}
+Authorization: Bearer {{caso22.response.body.token}}
+Content-Type: application/json
+
+{
+  "valorAlvo": 1
+}
+
+### B não exclui (404)
+# @name caso25
+DELETE {{base}}/metas/{{caso3.response.body.id}}
+Authorization: Bearer {{caso22.response.body.token}}
+
+### login A de novo
+# @name caso26
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "metaA+teste@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### exclui (204)
+# @name caso27
+DELETE {{base}}/metas/{{caso19.response.body.id}}
+Authorization: Bearer {{caso26.response.body.token}}

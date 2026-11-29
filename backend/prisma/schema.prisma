@@ -43,16 +43,35 @@ model RedefinicaoSenha {
   @@index([usuarioId])
 }
 
-model Meta {
-  id        String     @id @default(uuid())
-  nome      String
-  categoria String
-  valorAlvo Float
-  createdAt DateTime   @default(now())
-  usuarioId String
+enum Categoria {
+  ESTUDOS
+  TREINO
+  TRABALHO
+  SAUDE
+  PRODUTIVIDADE
+  OUTRA
+}
 
-  usuario   Usuario    @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
-  registros Registro[]
+enum StatusMeta {
+  ATIVA
+  CONCLUIDA
+  ARQUIVADA
+}
+
+model Meta {
+  id           String     @id @default(uuid())
+  usuarioId    String
+  nome         String
+  categoria    Categoria
+  valorAlvo    Decimal    @db.Decimal(12, 2)
+  unidade      String?
+  prazo        DateTime?  @db.Date
+  status       StatusMeta @default(ATIVA)
+  criadoEm     DateTime   @default(now())
+  atualizadoEm DateTime   @default(now()) @updatedAt
+
+  usuario      Usuario    @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  registros    Registro[]
 
   @@index([usuarioId])
 }

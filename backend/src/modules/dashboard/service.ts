@@ -9,7 +9,7 @@ export async function buscarResumoDashboard(usuarioId: string) {
   ]);
 
   const total = metas.length;
-  const concluidas = metas.filter((m) => (somas.get(m.id) ?? 0) >= m.valorAlvo).length;
+  const concluidas = metas.filter((m) => (somas.get(m.id) ?? 0) >= Number(m.valorAlvo)).length;
   const progressoGeral = total > 0 ? Math.round((concluidas / total) * 100) : 0;
 
   return {
