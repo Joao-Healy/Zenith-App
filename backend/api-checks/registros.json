@@ -1,0 +1,251 @@
+{
+  "nome": "RF-005 Registros",
+  "base": "http://localhost:3000",
+  "vars": {
+    "senha": "SenhaForte123"
+  },
+  "cases": [
+    {
+      "nome": "cadastra A",
+      "method": "POST",
+      "path": "/usuarios",
+      "expect": 201,
+      "body": {
+        "nome": "A",
+        "email": "regA+{{rand}}@zenith.dev",
+        "senha": "{{senha}}"
+      }
+    },
+    {
+      "nome": "login A",
+      "method": "POST",
+      "path": "/login",
+      "expect": 200,
+      "save": {
+        "token": "token"
+      },
+      "body": {
+        "email": "regA+{{rand}}@zenith.dev",
+        "senha": "{{senha}}"
+      }
+    },
+    {
+      "nome": "cria meta",
+      "method": "POST",
+      "path": "/metas",
+      "expect": 201,
+      "save": {
+        "metaId": "id"
+      },
+      "body": {
+        "nome": "Ler",
+        "categoria": "ESTUDOS",
+        "valorAlvo": 1,
+        "unidade": "livro"
+      },
+      "auth": true
+    },
+    {
+      "nome": "registra 0,1 (parte 1)",
+      "method": "POST",
+      "path": "/metas/{{metaId}}/registros",
+      "expect": 201,
+      "save": {
+        "regId": "id"
+      },
+      "body": {
+        "valor": 0.1
+      },
+      "auth": true
+    },
+    {
+      "nome": "registra 0,1 (parte 2)",
+      "method": "POST",
+      "path": "/metas/{{metaId}}/registros",
+      "expect": 201,
+      "save": {
+        "regId": "id"
+      },
+      "body": {
+        "valor": 0.1
+      },
+      "auth": true
+    },
+    {
+      "nome": "registra 0,1 (parte 3)",
+      "method": "POST",
+      "path": "/metas/{{metaId}}/registros",
+      "expect": 201,
+      "save": {
+        "regId": "id"
+      },
+      "body": {
+        "valor": 0.1
+      },
+      "auth": true
+    },
+    {
+      "nome": "histórico",
+      "method": "GET",
+      "path": "/metas/{{metaId}}/registros",
+      "expect": 200,
+      "auth": true
+    },
+    {
+      "nome": "soma 0,1 x 3 sem erro de float",
+      "method": "GET",
+      "path": "/metas/{{metaId}}",
+      "expect": 200,
+      "expectKeys": [
+        "progresso"
+      ],
+      "auth": true
+    },
+    {
+      "nome": "valor zero (400)",
+      "method": "POST",
+      "path": "/metas/{{metaId}}/registros",
+      "expect": 400,
+      "body": {
+        "valor": 0
+      },
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "valor negativo (400)",
+      "method": "POST",
+      "path": "/metas/{{metaId}}/registros",
+      "expect": 400,
+      "body": {
+        "valor": -1
+      },
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "data futura (400)",
+      "method": "POST",
+      "path": "/metas/{{metaId}}/registros",
+      "expect": 400,
+      "body": {
+        "valor": 1,
+        "data": "2099-01-01"
+      },
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "data inválida (400)",
+      "method": "POST",
+      "path": "/metas/{{metaId}}/registros",
+      "expect": 400,
+      "body": {
+        "valor": 1,
+        "data": "ontem"
+      },
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "sem token (401)",
+      "method": "GET",
+      "path": "/metas/{{metaId}}/registros",
+      "expect": 401,
+      "expectErro": true
+    },
+    {
+      "nome": "edita registro",
+      "method": "PUT",
+      "path": "/metas/{{metaId}}/registros/{{regId}}",
+      "expect": 200,
+      "body": {
+        "valor": 0.2,
+        "observacao": "capítulo 3"
+      },
+      "auth": true
+    },
+    {
+      "nome": "cadastra B",
+      "method": "POST",
+      "path": "/usuarios",
+      "expect": 201,
+      "body": {
+        "nome": "B",
+        "email": "regB+{{rand}}@zenith.dev",
+        "senha": "{{senha}}"
+      }
+    },
+    {
+      "nome": "login B",
+      "method": "POST",
+      "path": "/login",
+      "expect": 200,
+      "save": {
+        "token": "token"
+      },
+      "body": {
+        "email": "regB+{{rand}}@zenith.dev",
+        "senha": "{{senha}}"
+      }
+    },
+    {
+      "nome": "B não lista (404)",
+      "method": "GET",
+      "path": "/metas/{{metaId}}/registros",
+      "expect": 404,
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "B não registra (404)",
+      "method": "POST",
+      "path": "/metas/{{metaId}}/registros",
+      "expect": 404,
+      "body": {
+        "valor": 1
+      },
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "B não edita (404)",
+      "method": "PUT",
+      "path": "/metas/{{metaId}}/registros/{{regId}}",
+      "expect": 404,
+      "body": {
+        "valor": 9
+      },
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "B não exclui (404)",
+      "method": "DELETE",
+      "path": "/metas/{{metaId}}/registros/{{regId}}",
+      "expect": 404,
+      "expectErro": true,
+      "auth": true
+    },
+    {
+      "nome": "login A de novo",
+      "method": "POST",
+      "path": "/login",
+      "expect": 200,
+      "save": {
+        "token": "token"
+      },
+      "body": {
+        "email": "regA+{{rand}}@zenith.dev",
+        "senha": "{{senha}}"
+      }
+    },
+    {
+      "nome": "exclui (204)",
+      "method": "DELETE",
+      "path": "/metas/{{metaId}}/registros/{{regId}}",
+      "expect": 204,
+      "auth": true
+    }
+  ]
+}

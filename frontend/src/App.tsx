@@ -5,6 +5,7 @@ import Cadastro from './pages/Cadastro'
 import Dashboard from './pages/Dashboard'
 import EsqueciSenha from './pages/EsqueciSenha'
 import Login from './pages/Login'
+import MetaDetalhe from './pages/MetaDetalhe'
 import Metas from './pages/Metas'
 import RedefinirSenha from './pages/RedefinirSenha'
 
@@ -33,6 +34,7 @@ function App() {
       <Route element={<AreaLogada />}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/metas" element={<Metas />} />
+        <Route path="/metas/:id" element={<MetaDetalhe />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

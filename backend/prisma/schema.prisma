@@ -77,12 +77,15 @@ model Meta {
 }
 
 model Registro {
-  id           String   @id @default(uuid())
-  metaId       String
-  valor        Float
-  dataRegistro DateTime @default(now())
+  id         String   @id @default(uuid())
+  metaId     String
+  valor      Decimal  @db.Decimal(12, 2)
+  // Dia da atividade (sem hora).
+  data       DateTime @db.Date
+  observacao String?
+  criadoEm   DateTime @default(now())
 
-  meta         Meta     @relation(fields: [metaId], references: [id], onDelete: Cascade)
+  meta       Meta     @relation(fields: [metaId], references: [id], onDelete: Cascade)
 
-  @@index([metaId])
+  @@index([metaId, data])
 }
