@@ -1,0 +1,55 @@
+/* Ajustes do Bootstrap aos padrões do BRAND.md §4 a §6. */
+body { min-width: 320px; }
+
+h1 { font-size: 1.75rem; font-weight: 700; }
+h2 { font-size: 1.25rem; font-weight: 600; }
+h3 { font-size: 1rem; font-weight: 600; }
+
+.legenda { color: var(--zn-text-2); font-size: 0.8125rem; font-weight: 500; }
+.numero { font-size: 2rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+.pagina { padding-top: var(--zn-space-6); padding-bottom: var(--zn-space-7); }
+.pagina-auth { min-height: 100vh; display: flex; align-items: center; padding: var(--zn-space-5) 0; }
+
+.card { --bs-card-border-radius: var(--zn-radius-md); --bs-card-spacer-x: var(--zn-space-5); --bs-card-spacer-y: var(--zn-space-5); }
+
+.barra-topo { background: var(--zn-bg-2); border-bottom: 1px solid var(--zn-border); }
+.barra-topo .nav-link { color: var(--zn-text-2); }
+.barra-topo .nav-link.active { color: var(--zn-accent); }
+
+.btn { --bs-btn-border-radius: var(--zn-radius-sm); --bs-btn-font-weight: 500; }
+.btn-primary {
+  --bs-btn-bg: var(--zn-accent);
+  --bs-btn-border-color: var(--zn-accent);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--zn-accent) 88%, white);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--zn-accent) 88%, white);
+  --bs-btn-active-bg: color-mix(in srgb, var(--zn-accent) 85%, black);
+  --bs-btn-active-border-color: color-mix(in srgb, var(--zn-accent) 85%, black);
+  --bs-btn-disabled-bg: var(--zn-accent);
+  --bs-btn-disabled-border-color: var(--zn-accent);
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--zn-text);
+  --bs-btn-border-color: var(--zn-border);
+  --bs-btn-hover-bg: var(--zn-border);
+  --bs-btn-hover-border-color: var(--zn-border);
+  --bs-btn-active-bg: var(--zn-border);
+  --bs-btn-active-border-color: var(--zn-accent);
+}
+
+.form-control, .form-select { background-color: var(--zn-bg-2); border-color: var(--zn-border); color: var(--zn-text); }
+.form-control::placeholder { color: var(--zn-text-2); }
+.form-control:focus, .form-select:focus {
+  background-color: var(--zn-bg-2);
+  color: var(--zn-text);
+  border-color: var(--zn-accent);
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--zn-accent) 25%, transparent);
+}
+
+.progress { --bs-progress-bg: var(--zn-border); --bs-progress-bar-bg: var(--zn-accent); --bs-progress-height: 0.5rem; }
+
+.pilula { border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
+
+.link-meta { color: var(--zn-text); text-decoration: none; }
+.link-meta:hover, .link-meta:focus-visible { color: var(--zn-accent); text-decoration: underline; }

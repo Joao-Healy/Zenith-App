@@ -8,6 +8,9 @@ export const documentacao = swaggerJsdoc({
   definition: {
     openapi: "3.0.0",
     info: { title: "Zenith API", version: "1.0.0" },
+    components: {
+      securitySchemes: { token: { type: "http", scheme: "bearer", bearerFormat: "JWT" } },
+    },
   },
   apis: [`${modulos}/*/routes.{ts,js}`],
 });

@@ -7,7 +7,7 @@ type CabecalhoProps = {
 
 function Cabecalho({ aoSair }: CabecalhoProps) {
   return (
-    <Navbar className="border-bottom">
+    <Navbar className="barra-topo">
       <Container>
         <Navbar.Brand>Zenith</Navbar.Brand>
 
