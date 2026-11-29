@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { autenticar } from "../../middlewares/autenticar.js";
-import { gerarRelatorio } from "./service.js";
+import { relatorio } from "./controller.js";
 
 const router = Router();
 
@@ -18,8 +18,6 @@ const router = Router();
  *       400: { description: Período inválido }
  *       401: { description: Sem token válido }
  */
-router.get("/relatorios", autenticar, async (req, res) => {
-  res.json(await gerarRelatorio(req.usuarioId!, req.query.dias));
-});
+router.get("/relatorios", autenticar, relatorio);
 
 export default router;

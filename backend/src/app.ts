@@ -10,6 +10,7 @@ import relatoriosRouter from "./modules/relatorios/routes.js";
 import usuariosRouter from "./modules/usuarios/routes.js";
 
 export const app = express();
+app.disable("x-powered-by"); // não anuncia a tecnologia do servidor
 
 app.use(express.json());
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(documentacao));
