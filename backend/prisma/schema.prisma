@@ -7,14 +7,25 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Usuario {
-  id        String   @id @default(uuid())
-  nome      String
-  email     String   @unique
-  senhaHash String
-  createdAt DateTime @default(now())
+enum Plano {
+  GRATUITO
+  PRO
+}
 
-  metas     Meta[]
+model Usuario {
+  id               String    @id @default(uuid())
+  nome             String
+  email            String    @unique
+  senhaHash        String
+  plano            Plano     @default(GRATUITO)
+  emailConfirmado  Boolean   @default(false)
+  // Usados no bloqueio de login (RF-002).
+  tentativasFalhas Int       @default(0)
+  bloqueadoAte     DateTime?
+  criadoEm         DateTime  @default(now())
+  atualizadoEm     DateTime  @default(now()) @updatedAt
+
+  metas            Meta[]
 }
 
 model Meta {

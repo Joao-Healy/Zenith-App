@@ -45,7 +45,7 @@ export async function cadastrarUsuario(dados: {
   try {
     return await prisma.usuario.create({
       data: { nome: nome.trim(), email: normalizarEmail(email), senhaHash },
-      select: { id: true, nome: true, email: true, createdAt: true },
+      select: { id: true, nome: true, email: true, criadoEm: true },
     });
   } catch (erro) {
     // P2002 = violação de unique (e-mail repetido). Cobre também a corrida
@@ -88,7 +88,7 @@ export async function autenticarUsuario(dados: { email: unknown; senha: unknown 
       id: usuario.id,
       nome: usuario.nome,
       email: usuario.email,
-      createdAt: usuario.createdAt,
+      criadoEm: usuario.criadoEm,
     },
   };
 }
