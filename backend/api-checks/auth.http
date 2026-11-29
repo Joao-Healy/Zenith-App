@@ -1,0 +1,169 @@
+@base = http://localhost:3000
+
+@email = auth+2jmkiv@zenith.dev
+@senha = SenhaForte123
+
+### cadastro (201, sem senhaHash)
+# @name caso1
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Pedro",
+  "email": "{{email}}",
+  "senha": "{{senha}}"
+}
+
+### e-mail repetido (409)
+# @name caso2
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Pedro",
+  "email": "{{email}}",
+  "senha": "{{senha}}"
+}
+
+### senha curta (400)
+# @name caso3
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "P",
+  "email": "curta+x0osnc@zenith.dev",
+  "senha": "123"
+}
+
+### e-mail inválido (400)
+# @name caso4
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "P",
+  "email": "sem-arroba",
+  "senha": "{{senha}}"
+}
+
+### login (200)
+# @name caso5
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "senha": "{{senha}}"
+}
+
+### login sem senha (400)
+# @name caso6
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}"
+}
+
+### e-mail inexistente (401)
+# @name caso7
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "ninguem+d41p4u@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### senha errada 1 de 5 (401)
+# @name caso8
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "senha": "senha-errada-1"
+}
+
+### senha errada 2 de 5 (401)
+# @name caso9
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "senha": "senha-errada-1"
+}
+
+### senha errada 3 de 5 (401)
+# @name caso10
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "senha": "senha-errada-1"
+}
+
+### senha errada 4 de 5 (401)
+# @name caso11
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "senha": "senha-errada-1"
+}
+
+### senha errada 5 de 5 (401)
+# @name caso12
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "senha": "senha-errada-1"
+}
+
+### senha certa com a conta bloqueada (401)
+# @name caso13
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "senha": "{{senha}}"
+}
+
+### esqueci a senha (200)
+# @name caso14
+POST {{base}}/senha/esqueci
+Content-Type: application/json
+
+{
+  "email": "{{email}}"
+}
+
+### esqueci, e-mail inexistente (mesma resposta, 200)
+# @name caso15
+POST {{base}}/senha/esqueci
+Content-Type: application/json
+
+{
+  "email": "ninguem+oymwd7@zenith.dev"
+}
+
+### redefinir com token inválido (400)
+# @name caso16
+POST {{base}}/senha/redefinir
+Content-Type: application/json
+
+{
+  "token": "abc",
+  "senha": "outra-senha-123"
+}
+
+### rota protegida sem token (401)
+# @name caso17
+GET {{base}}/metas

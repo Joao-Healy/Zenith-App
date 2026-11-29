@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { cadastrar, confirmar, entrar } from "./controller.js";
+import { cadastrar, confirmar } from "./controller.js";
 
 // Os blocos @openapi geram a documentação em /docs.
 const router = Router();
@@ -27,29 +27,6 @@ const router = Router();
  *       409: { description: E-mail já cadastrado }
  */
 router.post("/usuarios", cadastrar);
-
-/**
- * @openapi
- * /usuarios/login:
- *   post:
- *     summary: Entra e devolve o token JWT (RF-002)
- *     tags: [Usuários]
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             required: [email, senha]
- *             properties:
- *               email: { type: string, format: email }
- *               senha: { type: string }
- *     responses:
- *       200: { description: Token e dados do usuário }
- *       400: { description: Faltam e-mail ou senha }
- *       401: { description: E-mail ou senha inválidos }
- */
-router.post("/usuarios/login", entrar);
 
 /**
  * @openapi

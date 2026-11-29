@@ -26,6 +26,21 @@ model Usuario {
   atualizadoEm     DateTime  @default(now()) @updatedAt
 
   metas            Meta[]
+  redefinicoes     RedefinicaoSenha[]
+}
+
+// Pedidos de "esqueci minha senha": token de uso único, com validade.
+model RedefinicaoSenha {
+  id        String    @id @default(uuid())
+  usuarioId String
+  tokenHash String    @unique
+  expiraEm  DateTime
+  usadoEm   DateTime?
+  criadoEm  DateTime  @default(now())
+
+  usuario   Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
 }
 
 model Meta {

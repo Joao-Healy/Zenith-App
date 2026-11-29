@@ -6,11 +6,14 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import './styles/tokens.css'
 import './styles/app.css'
 import App from './App.tsx'
+import { AuthProvider } from './context/AuthProvider'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 )

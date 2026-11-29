@@ -1,73 +1,40 @@
 import { useState } from 'react'
-import type { FormEvent } from 'react'
 import { Alert, Button, Form } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
 import TelaAutenticacao from '../components/TelaAutenticacao'
-import { ErroApi } from '../services/api'
-import { salvarToken } from '../services/auth'
-import { entrar } from '../services/usuarios'
+import { useEnvio } from '../components/useEnvio'
+import { useAuth } from '../context/auth'
 
-type LoginProps = {
-  aoEntrar: () => void
-}
-
-function Login({ aoEntrar }: LoginProps) {
+function Login() {
+  const { entrar } = useAuth()
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
-  const [erro, setErro] = useState('')
-  const [enviando, setEnviando] = useState(false)
-
-  async function enviar(evento: FormEvent) {
-    evento.preventDefault()
-    setErro('')
-    setEnviando(true)
-
-    try {
-      const { token } = await entrar(email, senha)
-      salvarToken(token)
-      aoEntrar()
-    } catch (e) {
-      setErro(e instanceof ErroApi ? e.message : 'Erro inesperado.')
-    } finally {
-      setEnviando(false)
-    }
-  }
+  const { enviar, erro, enviando } = useEnvio(() => entrar(email, senha))
 
   return (
     <TelaAutenticacao titulo="Entrar">
       <Form onSubmit={enviar}>
         <Form.Group className="mb-3" controlId="email">
           <Form.Label>E-mail</Form.Label>
-          <Form.Control
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+          <Form.Control type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="senha">
           <Form.Label>Senha</Form.Label>
-          <Form.Control
-            type="password"
-            autoComplete="current-password"
-            value={senha}
-            onChange={(e) => setSenha(e.target.value)}
-            required
-          />
+          <Form.Control type="password" autoComplete="current-password" value={senha} onChange={(e) => setSenha(e.target.value)} required />
         </Form.Group>
 
         {erro && <Alert variant="danger">{erro}</Alert>}
 
         <Button type="submit" className="w-100" disabled={enviando}>
-          {enviando ? 'Aguarde...' : 'Entrar'}
+          {enviando ? 'Entrando...' : 'Entrar'}
         </Button>
       </Form>
 
-      <Link to="/cadastro" className="d-inline-block mt-3">
-        Criar uma conta
-      </Link>
+      <div className="d-flex justify-content-between flex-wrap gap-2 mt-3">
+        <Link to="/cadastro">Criar conta</Link>
+        <Link to="/esqueci-senha">Esqueci minha senha</Link>
+      </div>
     </TelaAutenticacao>
   )
 }

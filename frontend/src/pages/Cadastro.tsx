@@ -4,12 +4,8 @@ import { Alert, Button, Form } from 'react-bootstrap'
 import { Link, useNavigate } from 'react-router-dom'
 import TelaAutenticacao from '../components/TelaAutenticacao'
 import { ErroApi } from '../services/api'
-import { salvarToken } from '../services/auth'
-import { cadastrar, entrar } from '../services/usuarios'
-
-type CadastroProps = {
-  aoEntrar: () => void
-}
+import { useAuth } from '../context/auth'
+import { cadastrar } from '../services/usuarios'
 
 type ErrosDeCampo = { nome?: string; email?: string; senha?: string }
 
@@ -22,7 +18,8 @@ function validar(nome: string, email: string, senha: string): ErrosDeCampo {
   return erros
 }
 
-function Cadastro({ aoEntrar }: CadastroProps) {
+function Cadastro() {
+  const { entrar } = useAuth()
   const navegar = useNavigate()
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
@@ -44,9 +41,7 @@ function Cadastro({ aoEntrar }: CadastroProps) {
     try {
       await cadastrar(nome, email, senha)
       contaCriada = true
-      const { token } = await entrar(email, senha)
-      salvarToken(token)
-      aoEntrar()
+      await entrar(email, senha)
     } catch (e) {
       // Conta criada mas o login falhou: tentar cadastrar de novo daria "e-mail já cadastrado".
       if (contaCriada) return navegar('/login')

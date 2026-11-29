@@ -1,20 +1,15 @@
 import { requisitar } from './api'
 
-type RespostaLogin = {
-  token: string
-  usuario: { id: string; nome: string; email: string }
-}
+type Mensagem = { mensagem: string }
 
-export function entrar(email: string, senha: string): Promise<RespostaLogin> {
-  return requisitar<RespostaLogin>('/usuarios/login', {
-    metodo: 'POST',
-    corpo: { email, senha },
-  })
-}
+export const cadastrar = (nome: string, email: string, senha: string) =>
+  requisitar('/usuarios', { metodo: 'POST', corpo: { nome, email, senha } })
 
-export function cadastrar(nome: string, email: string, senha: string) {
-  return requisitar('/usuarios', {
-    metodo: 'POST',
-    corpo: { nome, email, senha },
-  })
-}
+export const entrar = (email: string, senha: string) =>
+  requisitar<{ token: string }>('/login', { metodo: 'POST', corpo: { email, senha } })
+
+export const pedirRedefinicao = (email: string) =>
+  requisitar<Mensagem>('/senha/esqueci', { metodo: 'POST', corpo: { email } })
+
+export const redefinirSenha = (token: string, senha: string) =>
+  requisitar<Mensagem>('/senha/redefinir', { metodo: 'POST', corpo: { token, senha } })

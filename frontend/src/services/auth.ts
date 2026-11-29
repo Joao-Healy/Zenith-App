@@ -1,3 +1,5 @@
+// Ressalva do MVP: token em localStorage é legível por scripts da página (XSS);
+// em produção, preferir cookie httpOnly.
 const CHAVE_TOKEN = 'zenith_token'
 
 export function lerToken(): string | null {
