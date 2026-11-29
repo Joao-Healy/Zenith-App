@@ -1,16 +1,18 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { Prisma } from "@prisma/client";
-import { env } from "../config/env.js";
-import { ErroHttp } from "../errors/ErroHttp.js";
-import { prisma } from "../lib/prisma.js";
+import { env } from "../../config/env.js";
+import { ErroHttp } from "../../errors/ErroHttp.js";
+import { prisma } from "../../lib/prisma.js";
 import {
   ehEmailValido,
   ehTextoNaoVazio,
   normalizarEmail,
-} from "../utils/validacao.js";
+} from "../../utils/validacao.js";
+import { enviarConfirmacao } from "./confirmacaoEmail.js";
 
 const SALT_ROUNDS = 10;
+const TAMANHO_MAXIMO_NOME = 100;
 const TAMANHO_MINIMO_SENHA = 8;
 // O bcrypt só considera os primeiros 72 bytes; acima disso a senha seria truncada em silêncio.
 const TAMANHO_MAXIMO_SENHA_BYTES = 72;
@@ -20,31 +22,29 @@ const TAMANHO_MAXIMO_SENHA_BYTES = 72;
 const HASH_FALSO = bcrypt.hashSync("senha-descartavel", SALT_ROUNDS);
 const VALIDADE_TOKEN = "1h";
 
-export async function cadastrarUsuario(dados: {
-  nome: unknown;
-  email: unknown;
-  senha: unknown;
-}) {
+function validarCadastro(dados: Record<string, unknown>) {
   const { nome, email, senha } = dados;
 
-  if (
-    !ehTextoNaoVazio(nome) ||
-    !ehEmailValido(email) ||
-    typeof senha !== "string" ||
-    senha.length < TAMANHO_MINIMO_SENHA ||
-    Buffer.byteLength(senha) > TAMANHO_MAXIMO_SENHA_BYTES
-  ) {
-    throw new ErroHttp(
-      400,
-      `Informe nome, e-mail válido e senha entre ${TAMANHO_MINIMO_SENHA} e ${TAMANHO_MAXIMO_SENHA_BYTES} caracteres.`,
-    );
+  if (!ehTextoNaoVazio(nome) || nome.trim().length > TAMANHO_MAXIMO_NOME) {
+    throw new ErroHttp(400, `Informe um nome com até ${TAMANHO_MAXIMO_NOME} caracteres.`);
+  }
+  if (!ehEmailValido(email)) {
+    throw new ErroHttp(400, "Informe um e-mail válido.");
+  }
+  if (typeof senha !== "string" || senha.length < TAMANHO_MINIMO_SENHA) {
+    throw new ErroHttp(400, `A senha precisa ter pelo menos ${TAMANHO_MINIMO_SENHA} caracteres.`);
+  }
+  if (Buffer.byteLength(senha) > TAMANHO_MAXIMO_SENHA_BYTES) {
+    throw new ErroHttp(400, "A senha é longa demais.");
   }
 
-  const senhaHash = await bcrypt.hash(senha, SALT_ROUNDS);
+  return { nome: nome.trim(), email: normalizarEmail(email), senha };
+}
 
+async function salvarUsuario(dados: { nome: string; email: string; senhaHash: string }) {
   try {
     return await prisma.usuario.create({
-      data: { nome: nome.trim(), email: normalizarEmail(email), senhaHash },
+      data: dados,
       select: { id: true, nome: true, email: true, criadoEm: true },
     });
   } catch (erro) {
@@ -55,6 +55,21 @@ export async function cadastrarUsuario(dados: {
     }
     throw erro;
   }
+}
+
+export async function cadastrarUsuario(dados: Record<string, unknown>) {
+  const { nome, email, senha } = validarCadastro(dados);
+
+  // Hash: a senha vira um código irreversível; o banco nunca guarda a senha em si.
+  const senhaHash = await bcrypt.hash(senha, SALT_ROUNDS);
+  const usuario = await salvarUsuario({ nome, email, senhaHash });
+
+  // A conta já existe: uma falha no e-mail não pode virar erro de cadastro.
+  await enviarConfirmacao(usuario).catch((erro) => {
+    console.error("Falha ao enviar o e-mail de confirmação:", erro);
+  });
+
+  return usuario;
 }
 
 export async function autenticarUsuario(dados: { email: unknown; senha: unknown }) {

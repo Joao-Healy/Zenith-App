@@ -33,6 +33,32 @@ npm run dev              # http://localhost:5173 (o proxy /api aponta para o bac
 
 Deixe os dois rodando, cada um em um terminal.
 
+- Documentação da API (Swagger): http://localhost:3000/docs
+- Requisições de teste: pasta `backend/requests/`
+- O envio de e-mail é simulado: o link de confirmação aparece no terminal do back-end.
+
+## Onde cada coisa fica
+
+| Pasta | Conteúdo |
+|---|---|
+| `backend/prisma` | Tabelas (`schema.prisma`) e histórico de mudanças (`migrations`) |
+| `backend/src/modules/<feature>` | `routes` (endereços) → `controller` (HTTP) → `service` (regras e banco) |
+| `backend/src/routes` e `services` | Metas e dashboard, que ainda vão migrar para `modules` |
+| `frontend/src/pages` | Uma tela por arquivo |
+| `frontend/src/components` | Pedaços de tela reaproveitados |
+| `frontend/src/services` | Chamadas à API |
+
+## Estado do projeto
+
+| Funcionalidade | Situação |
+|---|---|
+| RF-001 Cadastro | Pronto (e-mail simulado) |
+| RF-002 Login | Parcial: falta bloqueio e redefinição de senha |
+| RF-004 Metas | Parcial: faltam status, prazo, unidade e limite do plano |
+| RF-005 Registros | Só a tabela |
+| RF-003 Dashboard | Parcial |
+| RF-007 Planos | Não iniciado |
+
 ## Scripts úteis
 
 | Onde | Comando | O que faz |

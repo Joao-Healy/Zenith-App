@@ -1,0 +1,35 @@
+### Requisições do módulo de usuários (extensão "REST Client" do VS Code)
+@api = http://localhost:3000
+
+### Cadastro com sucesso (201)
+POST {{api}}/usuarios
+Content-Type: application/json
+
+{ "nome": "Pedro", "email": "pedro@exemplo.com", "senha": "senha-segura-123" }
+
+### E-mail repetido, mesmo com maiúsculas (409): rode o cadastro acima antes
+POST {{api}}/usuarios
+Content-Type: application/json
+
+{ "nome": "Pedro", "email": "PEDRO@exemplo.com", "senha": "senha-segura-123" }
+
+### Senha curta (400)
+POST {{api}}/usuarios
+Content-Type: application/json
+
+{ "nome": "Pedro", "email": "outro@exemplo.com", "senha": "123" }
+
+### E-mail inválido (400)
+POST {{api}}/usuarios
+Content-Type: application/json
+
+{ "nome": "Pedro", "email": "sem-arroba", "senha": "senha-segura-123" }
+
+### Confirmar e-mail: cole o token que aparece no console do back-end
+GET {{api}}/usuarios/confirmar-email?token=COLE_AQUI
+
+### Login (200)
+POST {{api}}/usuarios/login
+Content-Type: application/json
+
+{ "email": "pedro@exemplo.com", "senha": "senha-segura-123" }
