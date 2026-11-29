@@ -1,96 +1,90 @@
-
-import { useEffect, useState } from 'react'
-import { Container, Row, Col, ProgressBar, Alert, Spinner } from 'react-bootstrap'
+import { Card, Col, Container, ListGroup, Row } from 'react-bootstrap'
+import { Link } from 'react-router-dom'
+import CartaoNumero from '../components/CartaoNumero'
+import { Carregando, ErroCarregamento, Vazio } from '../components/Estados'
+import ProgressoMeta from '../components/ProgressoMeta'
+import { useDados } from '../components/useDados'
 import { buscarDashboard } from '../services/dashboard'
 import type { DashboardDados } from '../services/dashboard'
-import DashboardCard from '../components/DashboardCard'
-import '../App.css'
+import { formatarDia, formatarValor } from '../services/formatos'
 
-function Dashboard() {
-  const [dadosDashboard, setDadosDashboard] =
-    useState<DashboardDados | null>(null)
-
-  const [carregando, setCarregando] = useState(true)
-  const [erro, setErro] = useState('')
-
-  useEffect(() => {
-    async function carregarDashboard() {
-      try {
-        const dados = await buscarDashboard()
-        setDadosDashboard(dados)
-      } catch {
-        setErro('Não foi possível carregar o Dashboard.')
-      } finally {
-        setCarregando(false)
-      }
-    }
-
-    carregarDashboard()
-  }, [])
+function Resumo({ dados }: { dados: DashboardDados }) {
+  const { metas, registros, diasSeguidos, evolucao, recentes } = dados
 
   return (
-    <main className="dashboard">
-      <Container>
-        <header className="dashboard-header">
-          <h1>Dashboard</h1>
-          <p>Seu progresso em um só lugar.</p>
-        </header>
+    <>
+      <Row className="g-3 mb-4">
+        <Col xs={6} lg={3}>
+          <CartaoNumero rotulo="Metas ativas" valor={metas.ativas} detalhe={`${metas.concluidas} concluídas`} />
+        </Col>
+        <Col xs={6} lg={3}>
+          <CartaoNumero rotulo="Registros em 7 dias" valor={registros.ultimos7Dias} />
+        </Col>
+        <Col xs={6} lg={3}>
+          <CartaoNumero rotulo="Registros em 30 dias" valor={registros.ultimos30Dias} />
+        </Col>
+        <Col xs={6} lg={3}>
+          <CartaoNumero rotulo="Dias seguidos com registro" valor={diasSeguidos} />
+        </Col>
+      </Row>
 
-        <section className="dashboard-api">
-          <h2>Resumo de Metas e Registros</h2>
-
-          {carregando && (
-            <Spinner animation="border" role="status" />
+      <Row className="g-3">
+        <Col lg={7}>
+          <h2 className="mb-3">Evolução por meta</h2>
+          {evolucao.length === 0 ? (
+            <Vazio texto="Você ainda não tem metas ativas.">
+              <Link to="/metas" className="btn btn-primary">Criar meta</Link>
+            </Vazio>
+          ) : (
+            <div className="d-grid gap-3">
+              {evolucao.map((meta) => (
+                <Card body key={meta.id}>
+                  <h3 className="mb-3">
+                    <Link to={`/metas/${meta.id}`} className="link-meta">{meta.nome}</Link>
+                  </h3>
+                  <ProgressoMeta meta={meta} />
+                </Card>
+              ))}
+            </div>
           )}
+        </Col>
 
-          {erro && <Alert variant="danger">{erro}</Alert>}
-
-          {dadosDashboard && (
-            <>
-              <Row className="g-3">
-                <Col xs={12} md={4}>
-                  <DashboardCard
-                    titulo="Metas em andamento"
-                    valor={dadosDashboard.metas.emAndamento}
-                  />
-                </Col>
-
-                <Col xs={12} md={4}>
-                  <DashboardCard
-                    titulo="Metas concluídas"
-                    valor={dadosDashboard.metas.concluidas}
-                  />
-                </Col>
-
-                <Col xs={12} md={4}>
-                  <DashboardCard
-                    titulo="Registros realizados"
-                    valor={dadosDashboard.registros.total}
-                  />
-                </Col>
-              </Row>
-
-              <section className="progresso-section">
-                <div className="progresso-header">
-                  <h2>Progresso Geral</h2>
-                  <span>{dadosDashboard.progressoGeral}%</span>
-                </div>
-
-                <ProgressBar
-                  now={dadosDashboard.progressoGeral}
-                  min={0}
-                  max={100}
-                  label={`${dadosDashboard.progressoGeral}%`}
-                />
-
-                <p>
-                  {dadosDashboard.metas.concluidas} de{' '}
-                  {dadosDashboard.metas.total} metas concluídas
-                </p>
-              </section>
-            </>
+        <Col lg={5}>
+          <h2 className="mb-3">Progresso recente</h2>
+          {recentes.length === 0 ? (
+            <Vazio texto="Nenhum registro ainda. Abra uma meta para registrar progresso." />
+          ) : (
+            <Card>
+              <ListGroup variant="flush">
+                {recentes.map((r) => (
+                  <ListGroup.Item key={r.id} className="bg-transparent d-flex justify-content-between gap-3">
+                    <div>
+                      <Link to={`/metas/${r.metaId}`} className="link-meta">{r.metaNome}</Link>
+                      <div className="legenda">{formatarDia(r.data)}</div>
+                    </div>
+                    <span className="tabular text-nowrap">+{formatarValor(r.valor, r.unidade)}</span>
+                  </ListGroup.Item>
+                ))}
+              </ListGroup>
+            </Card>
           )}
-        </section>
+        </Col>
+      </Row>
+    </>
+  )
+}
+
+function Dashboard() {
+  const { dados, erro, carregando, recarregar } = useDados(buscarDashboard)
+
+  return (
+    <main>
+      <Container className="pagina">
+        <h1 className="mb-1">Dashboard</h1>
+        <p className="text-secondary mb-4">Seu progresso em um só lugar.</p>
+        {carregando && <Carregando />}
+        {erro && <ErroCarregamento mensagem={erro} aoTentar={recarregar} />}
+        {dados && <Resumo dados={dados} />}
       </Container>
     </main>
   )

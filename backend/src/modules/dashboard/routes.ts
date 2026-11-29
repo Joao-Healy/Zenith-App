@@ -12,7 +12,7 @@ const router = Router();
  *     tags: [Dashboard]
  *     security: [{ token: [] }]
  *     responses:
- *       200: { description: Resumo }
+ *       200: { description: "metas (ativas, concluidas), registros (7 e 30 dias), diasSeguidos, evolucao por meta ativa e recentes" }
  *       401: { description: Sem token válido }
  */
 router.get("/dashboard", autenticar, async (req, res) => {

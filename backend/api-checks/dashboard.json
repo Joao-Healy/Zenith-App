@@ -1,0 +1,107 @@
+{
+  "nome": "RF-003 Dashboard",
+  "base": "http://localhost:3000",
+  "vars": {
+    "senha": "SenhaForte123"
+  },
+  "cases": [
+    {
+      "nome": "cadastra",
+      "method": "POST",
+      "path": "/usuarios",
+      "expect": 201,
+      "body": {
+        "nome": "D",
+        "email": "dash+{{rand}}@zenith.dev",
+        "senha": "{{senha}}"
+      }
+    },
+    {
+      "nome": "login",
+      "method": "POST",
+      "path": "/login",
+      "expect": 200,
+      "save": {
+        "token": "token"
+      },
+      "body": {
+        "email": "dash+{{rand}}@zenith.dev",
+        "senha": "{{senha}}"
+      }
+    },
+    {
+      "nome": "conta nova: tudo vazio",
+      "method": "GET",
+      "path": "/dashboard",
+      "expect": 200,
+      "expectKeys": [
+        "metas.ativas",
+        "registros.ultimos7Dias",
+        "registros.ultimos30Dias",
+        "diasSeguidos",
+        "evolucao",
+        "recentes"
+      ],
+      "auth": true
+    },
+    {
+      "nome": "cria meta",
+      "method": "POST",
+      "path": "/metas",
+      "expect": 201,
+      "save": {
+        "metaId": "id"
+      },
+      "body": {
+        "nome": "Correr",
+        "categoria": "TREINO",
+        "valorAlvo": 10
+      },
+      "auth": true
+    },
+    {
+      "nome": "registra hoje",
+      "method": "POST",
+      "path": "/metas/{{metaId}}/registros",
+      "expect": 201,
+      "body": {
+        "valor": 4
+      },
+      "auth": true
+    },
+    {
+      "nome": "com dados, em menos de 2 s (RNF-001)",
+      "method": "GET",
+      "path": "/dashboard",
+      "expect": 200,
+      "expectKeys": [
+        "metas.ativas",
+        "registros.ultimos7Dias",
+        "registros.ultimos30Dias",
+        "diasSeguidos",
+        "evolucao",
+        "recentes"
+      ],
+      "maxMs": 2000,
+      "expectNo": [
+        "senhaHash",
+        "usuarioId"
+      ],
+      "auth": true
+    },
+    {
+      "nome": "sem token (401)",
+      "method": "GET",
+      "path": "/dashboard",
+      "expect": 401,
+      "expectErro": true
+    },
+    {
+      "nome": "token inválido (401)",
+      "method": "GET",
+      "path": "/dashboard",
+      "expect": 401,
+      "expectErro": true
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+@base = http://localhost:3000
+
+@senha = SenhaForte123
+
+### cadastra
+# @name caso1
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "D",
+  "email": "dash+teste@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### login
+# @name caso2
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "dash+teste@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### conta nova: tudo vazio
+# @name caso3
+GET {{base}}/dashboard
+Authorization: Bearer {{caso2.response.body.token}}
+
+### cria meta
+# @name caso4
+POST {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Correr",
+  "categoria": "TREINO",
+  "valorAlvo": 10
+}
+
+### registra hoje
+# @name caso5
+POST {{base}}/metas/{{caso4.response.body.id}}/registros
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "valor": 4
+}
+
+### com dados, em menos de 2 s (RNF-001)
+# @name caso6
+GET {{base}}/dashboard
+Authorization: Bearer {{caso2.response.body.token}}
+
+### sem token (401)
+# @name caso7
+GET {{base}}/dashboard
+
+### token inválido (401)
+# @name caso8
+GET {{base}}/dashboard
