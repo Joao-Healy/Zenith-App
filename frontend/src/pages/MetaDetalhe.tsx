@@ -59,7 +59,8 @@ type HistoricoProps = {
 
 function Historico({ registros, unidade, aoEditar, aoExcluir, refTitulo }: HistoricoProps) {
   return (
-    <section aria-labelledby="historico-titulo">
+    // Histórico em card com linhas divididas (padrão de lista do Figma Make).
+    <Card as="section" className="p-4" aria-labelledby="historico-titulo">
       <div className="d-flex justify-content-between align-items-baseline gap-3 mb-2">
         <h2 id="historico-titulo" ref={refTitulo} tabIndex={-1} className="mb-0">Histórico</h2>
         <span className="legenda tabular">{plural(registros.length, 'registro', 'registros')}</span>
@@ -88,7 +89,7 @@ function Historico({ registros, unidade, aoEditar, aoExcluir, refTitulo }: Histo
           ))}
         </ul>
       )}
-    </section>
+    </Card>
   )
 }
 
@@ -184,13 +185,13 @@ function Detalhe({ id }: { id: string }) {
 
       <Propriedades meta={meta} />
 
-      <Card body className="mb-5">
+      <Card className="p-4 mb-4">
         <h2 className="visually-hidden">Progresso</h2>
         <BarraProgresso meta={meta} variante="destaque" />
         {atingida && (
           <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3">
             <p className="legenda mb-0">Alvo atingido. Você pode concluir a meta.</p>
-            <Button size="sm" variant="outline-secondary" onClick={() => gestao.mudarStatus(meta, 'CONCLUIDA')}>Concluir meta</Button>
+            <Button size="sm" className="btn-fantasma" variant="" onClick={() => gestao.mudarStatus(meta, 'CONCLUIDA')}>Concluir meta</Button>
           </div>
         )}
       </Card>

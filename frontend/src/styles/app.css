@@ -254,7 +254,7 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
 /* ---------- Dados: KPI, barras, gráfico ---------- */
 
 .barra { height: 6px; border-radius: 999px; background: var(--zn-border); overflow: hidden; }
-.barra.destaque { height: 8px; }
+.barra.destaque { height: 6px; }
 .barra > span { display: block; height: 100%; border-radius: inherit; background: var(--zn-accent); transition: width var(--zn-transicao-dado); }
 .barra > span.atingida { background: var(--zn-success); }
 

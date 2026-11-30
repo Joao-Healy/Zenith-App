@@ -27,7 +27,7 @@ function RegistroForm({ unidade, registro, aoSalvar, aoCancelar, refValor }: Reg
   })
 
   return (
-    <Card body className="mb-5">
+    <Card body className="mb-4">
       <h2 className="mb-3">{registro ? `Editar registro de ${formatarDia(registro.data)}` : 'Registrar progresso'}</h2>
       <Form onSubmit={enviar}>
         <Row className="g-3 align-items-end">
