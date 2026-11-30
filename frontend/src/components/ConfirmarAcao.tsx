@@ -9,19 +9,22 @@ type ConfirmarAcaoProps = {
   rotuloConfirmar: string
   aoConfirmar: () => Promise<void>
   aoCancelar: () => void
+  // Chamado quando o modal termina de fechar. Se o botão que o abriu deixou de existir
+  // (ex.: a linha excluída), a página usa isto para decidir onde pôr o foco.
+  aoFechado?: () => void
 }
 
 // Confirmação de ação destrutiva. O foco começa em "Cancelar", a opção segura.
-function ConfirmarAcao({ aberto, titulo, texto, rotuloConfirmar, aoConfirmar, aoCancelar }: ConfirmarAcaoProps) {
+function ConfirmarAcao({ aberto, titulo, texto, rotuloConfirmar, aoConfirmar, aoCancelar, aoFechado }: ConfirmarAcaoProps) {
   return (
-    <Modal show={aberto} onHide={aoCancelar} centered aria-labelledby="confirmar-titulo">
+    <Modal show={aberto} onHide={aoCancelar} onExited={aoFechado} centered aria-labelledby="confirmar-titulo">
       <Conteudo titulo={titulo} texto={texto} rotuloConfirmar={rotuloConfirmar} aoConfirmar={aoConfirmar} aoCancelar={aoCancelar} />
     </Modal>
   )
 }
 
 // Separado para o erro e o "enviando" começarem do zero a cada abertura.
-function Conteudo({ titulo, texto, rotuloConfirmar, aoConfirmar, aoCancelar }: Omit<ConfirmarAcaoProps, 'aberto'>) {
+function Conteudo({ titulo, texto, rotuloConfirmar, aoConfirmar, aoCancelar }: Omit<ConfirmarAcaoProps, 'aberto' | 'aoFechado'>) {
   const { enviar, erro, enviando } = useEnvio(aoConfirmar)
 
   return (

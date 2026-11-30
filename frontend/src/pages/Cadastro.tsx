@@ -36,7 +36,11 @@ function Cadastro() {
 
     const encontrados = validar(nome, email, senha)
     setErros(encontrados)
-    if (Object.keys(encontrados).length > 0) return
+    const campos = Object.keys(encontrados)
+    if (campos.length > 0) {
+      document.getElementById(campos[0])?.focus() // leva ao 1º campo com erro
+      return
+    }
 
     setEnviando(true)
     let contaCriada = false
@@ -64,6 +68,7 @@ function Cadastro() {
             value={nome}
             onChange={(e) => setNome(e.target.value)}
             isInvalid={!!erros.nome}
+            aria-invalid={!!erros.nome}
             aria-describedby={erros.nome ? 'nome-erro' : undefined}
             autoFocus
           />
@@ -78,6 +83,7 @@ function Cadastro() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             isInvalid={!!erros.email}
+            aria-invalid={!!erros.email}
             aria-describedby={erros.email ? 'email-erro' : undefined}
           />
           <Form.Control.Feedback id="email-erro" type="invalid">{erros.email}</Form.Control.Feedback>

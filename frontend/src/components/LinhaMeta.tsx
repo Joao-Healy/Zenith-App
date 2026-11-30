@@ -40,7 +40,7 @@ function LinhaMeta({ meta, variante, menu }: LinhaMetaProps) {
 
   // Celular: nome + ações na 1ª linha, legenda e barra abaixo. A partir de md: colunas.
   return (
-    <Row className="linha-meta g-2 align-items-center">
+    <Row className="linha-meta gx-2 gy-2 mt-0 align-items-center">
       <Col xs md={4}>
         <div className="d-flex flex-wrap align-items-center gap-2">
           <h3 className="nome-meta">{nome}</h3>

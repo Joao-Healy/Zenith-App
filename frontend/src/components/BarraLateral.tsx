@@ -74,7 +74,7 @@ function BarraLateral({ aoNavegar, aoBuscar }: BarraLateralProps) {
       <button type="button" className="botao-busca" onClick={aoBuscar}>
         <Icone nome="buscar" />
         <span className="flex-grow-1">Buscar…</span>
-        <kbd>{ATALHO_BUSCA}</kbd>
+        <kbd className="d-none d-lg-inline">{ATALHO_BUSCA}</kbd>
       </button>
 
       <nav aria-label="Principal" className="d-flex flex-column gap-1">

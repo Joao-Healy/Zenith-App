@@ -24,7 +24,6 @@ function RegistroForm({ unidade, registro, aoSalvar, aoCancelar, refValor }: Reg
     await aoSalvar({ valor: Number(valor), data, observacao })
     setValor('')
     setObservacao('')
-    refValor?.current?.focus() // pronto para o próximo registro
   })
 
   return (

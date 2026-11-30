@@ -35,7 +35,7 @@ const VAZIO: Record<Filtro, string> = {
 // Cabeçalho das colunas (só a partir de md; no celular cada linha vira um bloco).
 function TituloColunas() {
   return (
-    <Row className="g-2 legenda px-3 py-2 border-bottom d-none d-md-flex" aria-hidden="true">
+    <Row className="gx-2 legenda px-3 py-2 border-bottom d-none d-md-flex" aria-hidden="true">
       <Col md={4}>Nome</Col>
       <Col md={2}>Categoria</Col>
       <Col md={2}>Prazo</Col>
@@ -65,7 +65,7 @@ function Metas() {
   // "?nova=1" na URL abre o formulário (vem da sidebar, da visão geral e do cadastro).
   const [parametros, setParametros] = useSearchParams()
   const criando = parametros.get('nova') === '1'
-  const abrirNova = () => setParametros({ nova: '1' })
+  const abrirNova = () => setParametros({ nova: '1' }, { replace: true })
   const fecharNova = () => setParametros({}, { replace: true })
 
   async function criar(dados: DadosMeta) {

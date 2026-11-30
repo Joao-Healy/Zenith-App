@@ -36,6 +36,10 @@
   --zn-danger-forte-hover: color-mix(in srgb, var(--zn-danger) 72%, black);
 
   /* Fundos suaves semânticos (pílulas, alertas) */
+  /* Texto sobre os fundos suaves/menu: mais claro para passar de 4,5:1 */
+  --zn-accent-texto: color-mix(in srgb, var(--zn-accent) 75%, white);
+  --zn-danger-texto: color-mix(in srgb, var(--zn-danger) 80%, white);
+
   --zn-accent-suave: color-mix(in srgb, var(--zn-accent) 12%, transparent);
   --zn-success-suave: color-mix(in srgb, var(--zn-success) 12%, transparent);
   --zn-warning-suave: color-mix(in srgb, var(--zn-warning) 12%, transparent);
@@ -78,7 +82,7 @@
   --bs-danger-rgb: 239, 68, 68;
   --bs-link-color: var(--zn-accent);
   --bs-link-color-rgb: 79, 124, 255;
-  --bs-link-hover-color-rgb: 138, 168, 255;
+  --bs-link-hover-color-rgb: 138, 168, 255; /* = --zn-accent com ~30% de branco */
   --bs-card-bg: var(--zn-bg-2);
   --bs-card-border-color: var(--zn-border);
 }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { RefObject } from 'react'
 import { Button, Card } from 'react-bootstrap'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAviso } from '../components/useAviso'
@@ -41,19 +42,26 @@ function Propriedades({ meta }: { meta: Meta }) {
         { rotulo: 'Status', valor: <PilulaStatus status={meta.status} /> },
         { rotulo: 'Valor-alvo', valor: <span className="tabular">{formatarValor(meta.valorAlvo, meta.unidade)}</span> },
         ...(meta.prazo ? [{ rotulo: 'Prazo', valor: <span className="tabular">{formatarDia(meta.prazo)}</span> }] : []),
-        { rotulo: 'Criada em', valor: <span className="tabular">{formatarDia(meta.criadoEm.slice(0, 10))}</span> },
+        // criadoEm é um instante (UTC): mostrado no fuso do navegador, não cortado.
+        { rotulo: 'Criada em', valor: <span className="tabular">{new Date(meta.criadoEm).toLocaleDateString('pt-BR')}</span> },
       ]}
     />
   )
 }
 
-type HistoricoProps = { registros: Registro[]; unidade: string | null; aoEditar: (r: Registro) => void; aoExcluir: (r: Registro) => void }
+type HistoricoProps = {
+  registros: Registro[]
+  unidade: string | null
+  aoEditar: (r: Registro) => void
+  aoExcluir: (r: Registro) => void
+  refTitulo: RefObject<HTMLHeadingElement | null>
+}
 
-function Historico({ registros, unidade, aoEditar, aoExcluir }: HistoricoProps) {
+function Historico({ registros, unidade, aoEditar, aoExcluir, refTitulo }: HistoricoProps) {
   return (
     <section aria-labelledby="historico-titulo">
       <div className="d-flex justify-content-between align-items-baseline gap-3 mb-2">
-        <h2 id="historico-titulo" className="mb-0">Histórico</h2>
+        <h2 id="historico-titulo" ref={refTitulo} tabIndex={-1} className="mb-0">Histórico</h2>
         <span className="legenda tabular">{plural(registros.length, 'registro', 'registros')}</span>
       </div>
       {registros.length === MAXIMO_NO_HISTORICO && <p className="legenda mb-2">Mostrando os 200 mais recentes.</p>}
@@ -93,8 +101,17 @@ function Detalhe({ id }: { id: string }) {
   const gestao = useGestaoMeta({ aoAlterar: recarregar, aoExcluir: () => navegar('/metas') })
   const [emEdicao, setEmEdicao] = useState<Registro | null>(null)
   const [aExcluir, setAExcluir] = useState<Registro | null>(null)
+  const [excluiu, setExcluiu] = useState(false)
   const refValor = useRef<HTMLInputElement>(null)
+  const refHistorico = useRef<HTMLHeadingElement>(null)
+  // Depois de salvar/cancelar a edição o formulário é recriado: conta os pedidos para focar o Valor.
+  const [focarValor, setFocarValor] = useState(0)
   const carregou = dados !== null
+
+  // Roda depois que o formulário novo montou, então o ref já aponta para o campo certo.
+  useEffect(() => {
+    if (focarValor > 0) refValor.current?.focus()
+  }, [focarValor])
 
   // Vindo de "Registrar" (#registrar): rola até o formulário e foca o valor.
   useEffect(() => {
@@ -114,9 +131,12 @@ function Detalhe({ id }: { id: string }) {
   }
   if (dados === 'nao-encontrada') {
     return (
-      <Vazio texto="Meta não encontrada.">
-        <Link to="/metas">Voltar para metas</Link>
-      </Vazio>
+      <>
+        <CabecalhoPagina titulo="Meta não encontrada" trilha={[{ texto: 'Metas', para: '/metas' }]} />
+        <Vazio texto="Ela pode ter sido excluída ou o endereço está incorreto.">
+          <Link to="/metas">Voltar para metas</Link>
+        </Vazio>
+      </>
     )
   }
   if (!dados) return <ErroCarregamento mensagem={erro} aoTentar={recarregar} />
@@ -128,13 +148,25 @@ function Detalhe({ id }: { id: string }) {
     else await criarRegistro(id, novos)
     avisar(emEdicao ? 'Alterações salvas.' : 'Progresso registrado.')
     setEmEdicao(null)
+    setFocarValor((n) => n + 1)
     recarregar()
+  }
+
+  function pedirExclusao(registro: Registro) {
+    setExcluiu(false)
+    setAExcluir(registro)
+  }
+
+  function cancelarEdicao() {
+    setEmEdicao(null)
+    setFocarValor((n) => n + 1)
   }
 
   async function confirmarExclusao() {
     if (!aExcluir) return
     await excluirRegistro(id, aExcluir.id)
     if (emEdicao?.id === aExcluir.id) setEmEdicao(null)
+    setExcluiu(true)
     setAExcluir(null)
     avisar('Registro excluído.')
     recarregar()
@@ -169,12 +201,12 @@ function Detalhe({ id }: { id: string }) {
           unidade={meta.unidade}
           registro={emEdicao}
           aoSalvar={salvarRegistro}
-          aoCancelar={() => setEmEdicao(null)}
+          aoCancelar={cancelarEdicao}
           refValor={refValor}
         />
       </section>
 
-      <Historico registros={registros} unidade={meta.unidade} aoEditar={setEmEdicao} aoExcluir={setAExcluir} />
+      <Historico registros={registros} unidade={meta.unidade} aoEditar={setEmEdicao} aoExcluir={pedirExclusao} refTitulo={refHistorico} />
 
       {gestao.modais}
       <ConfirmarAcao
@@ -184,6 +216,7 @@ function Detalhe({ id }: { id: string }) {
         rotuloConfirmar="Excluir registro"
         aoConfirmar={confirmarExclusao}
         aoCancelar={() => setAExcluir(null)}
+        aoFechado={() => excluiu && refHistorico.current?.focus()}
       />
     </div>
   )
