@@ -1,5 +1,5 @@
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
-import Cabecalho from './components/Cabecalho'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import LayoutApp from './components/LayoutApp'
 import { useAuth } from './context/auth'
 import Cadastro from './pages/Cadastro'
 import Dashboard from './pages/Dashboard'
@@ -13,12 +13,7 @@ import RedefinirSenha from './pages/RedefinirSenha'
 // Rotas protegidas: sem sessão, volta para o login.
 function AreaLogada() {
   if (!useAuth().logado) return <Navigate to="/login" replace />
-  return (
-    <>
-      <Cabecalho />
-      <Outlet />
-    </>
-  )
+  return <LayoutApp />
 }
 
 function App() {
@@ -28,7 +23,7 @@ function App() {
     <Routes>
       <Route path="/login" element={logado ? <Navigate to="/" replace /> : <Login />} />
       {/* Quem acabou de se cadastrar vai direto criar a primeira meta. */}
-      <Route path="/cadastro" element={logado ? <Navigate to="/metas" replace /> : <Cadastro />} />
+      <Route path="/cadastro" element={logado ? <Navigate to="/metas?nova=1" replace /> : <Cadastro />} />
       <Route path="/esqueci-senha" element={<EsqueciSenha />} />
       <Route path="/redefinir-senha" element={<RedefinirSenha />} />
 

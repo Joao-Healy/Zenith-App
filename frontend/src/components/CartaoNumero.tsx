@@ -1,13 +1,16 @@
 import type { ReactNode } from 'react'
 import { Card } from 'react-bootstrap'
 
-// Número de destaque (KPI) com rótulo e, se houver, uma linha de contexto.
-function CartaoNumero({ rotulo, valor, detalhe }: { rotulo: string; valor: ReactNode; detalhe?: ReactNode }) {
+type CartaoNumeroProps = { titulo: ReactNode; valor: ReactNode; detalhe?: ReactNode; children?: ReactNode }
+
+// Card isolado com um número de destaque (ex.: total de uma meta nos relatórios).
+function CartaoNumero({ titulo, valor, detalhe, children }: CartaoNumeroProps) {
   return (
     <Card body className="h-100">
-      <p className="legenda mb-2">{rotulo}</p>
-      <p className="numero mb-0">{valor}</p>
-      {detalhe && <p className="legenda mb-0 mt-2">{detalhe}</p>}
+      <div className="mb-2">{titulo}</div>
+      <p className="numero mb-1">{valor}</p>
+      {detalhe && <div className="legenda mb-3">{detalhe}</div>}
+      {children}
     </Card>
   )
 }

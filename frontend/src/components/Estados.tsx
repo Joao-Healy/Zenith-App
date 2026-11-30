@@ -1,28 +1,24 @@
 import type { ReactNode } from 'react'
-import { Alert, Button, Card, Spinner } from 'react-bootstrap'
-
-export function Carregando() {
-  return (
-    <div className="d-flex align-items-center gap-2 legenda mb-3" role="status">
-      <Spinner animation="border" size="sm" /> Carregando...
-    </div>
-  )
-}
+import { Button } from 'react-bootstrap'
+import Alerta from './Alerta'
 
 export function ErroCarregamento({ mensagem, aoTentar }: { mensagem: string; aoTentar: () => void }) {
   return (
-    <Alert variant="danger" className="d-flex flex-wrap align-items-center justify-content-between gap-2">
-      {mensagem}
-      <Button size="sm" variant="outline-secondary" onClick={aoTentar}>Tentar de novo</Button>
-    </Alert>
+    <Alerta variante="danger">
+      <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        {mensagem}
+        <Button size="sm" variant="outline-secondary" onClick={aoTentar}>Tentar de novo</Button>
+      </div>
+    </Alerta>
   )
 }
 
+// Frase curta + uma ação clara (BRAND.md §6).
 export function Vazio({ texto, children }: { texto: string; children?: ReactNode }) {
   return (
-    <Card body className="text-center">
-      <p className="mb-3 text-secondary">{texto}</p>
+    <div className="vazio">
+      <p className={children ? 'mb-3' : 'mb-0'}>{texto}</p>
       {children}
-    </Card>
+    </div>
   )
 }

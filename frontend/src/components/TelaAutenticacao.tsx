@@ -1,24 +1,46 @@
 import type { ReactNode } from 'react'
-import { Card, Container } from 'react-bootstrap'
+import Icone from './Icone'
+
+const PONTOS = [
+  'Metas, registros e relatórios num só lugar.',
+  'Números reais, sem pontuação nem distração.',
+  'Seus dados são só seus. Ninguém mais vê.',
+]
 
 type TelaAutenticacaoProps = {
   titulo: string
   children: ReactNode
 }
 
-// Moldura comum das telas de Login e Cadastro.
+// Moldura das telas de entrada: painel da marca (desktop) + formulário sem card.
 function TelaAutenticacao({ titulo, children }: TelaAutenticacaoProps) {
   return (
-    <main className="pagina-auth">
-      <Container style={{ maxWidth: 420 }}>
-        <h1 className="mb-4 text-center">Zenith</h1>
+    <div className="tela-auth d-flex">
+      <aside className="painel-marca d-none d-lg-flex flex-column">
+        <p className="marca p-0 mb-0">Zenith</p>
+        <div className="my-auto">
+          <p className="painel-marca-titulo mb-4">
+            A vida não é dividida em aplicativos. É uma só. E sua evolução também pode ser.
+          </p>
+          <ul className="list-unstyled mb-0 d-grid gap-2">
+            {PONTOS.map((ponto) => (
+              <li key={ponto} className="d-flex align-items-center gap-2 text-secondary">
+                <Icone nome="check" />
+                {ponto}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
 
-        <Card body>
-          <h2 className="h5 mb-3">{titulo}</h2>
+      <main className="flex-grow-1 d-flex align-items-center justify-content-center p-3 p-md-4">
+        <div className="form-auth">
+          <p className="marca p-0 mb-4 d-lg-none">Zenith</p>
+          <h1 className="mb-4">{titulo}</h1>
           {children}
-        </Card>
-      </Container>
-    </main>
+        </div>
+      </main>
+    </div>
   )
 }
 
