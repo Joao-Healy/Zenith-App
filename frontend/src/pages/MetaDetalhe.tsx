@@ -132,7 +132,7 @@ function Detalhe({ id }: { id: string }) {
   if (dados === 'nao-encontrada') {
     return (
       <>
-        <CabecalhoPagina titulo="Meta não encontrada" trilha={[{ texto: 'Metas', para: '/metas' }]} />
+        <CabecalhoPagina titulo="Meta não encontrada" voltar={{ texto: 'Metas', para: '/metas' }} />
         <Vazio icone="metas" titulo="Ela pode ter sido excluída ou o endereço está incorreto.">
           <Link to="/metas">Voltar para metas</Link>
         </Vazio>
@@ -175,7 +175,7 @@ function Detalhe({ id }: { id: string }) {
   return (
     <div className="pagina-leitura">
       <CabecalhoPagina
-        trilha={[{ texto: 'Metas', para: '/metas' }, { texto: meta.nome }]}
+        voltar={{ texto: 'Metas', para: '/metas' }}
         titulo={meta.nome}
         acoes={<MenuAcoes rotulo={`Mais ações para ${meta.nome}`} itens={gestao.itensMenu(meta)} />}
       />

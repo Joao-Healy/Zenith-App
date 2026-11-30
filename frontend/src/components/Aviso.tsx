@@ -15,7 +15,7 @@ export function AvisoProvider({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <AvisoContexto value={{ avisar, alteracoes }}>
+    <AvisoContexto value={{ avisar }}>
       {children}
       {/* O Toast do react-bootstrap fixa role="alert" (interrompe o leitor de tela);
           quem anuncia é esta região "status", e o Toast fica só visual. */}

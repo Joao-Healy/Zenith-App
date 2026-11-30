@@ -26,7 +26,6 @@ const DESENHOS = {
       <path d="M11 11l3 3" />
     </>
   ),
-  menu: <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />,
   sair: <path d="M6 14H3.5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1H6M10.5 5l3 3-3 3M13.5 8H6" />,
   opcoes: (
     <>

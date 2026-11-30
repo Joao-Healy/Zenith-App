@@ -94,7 +94,6 @@ function Dashboard() {
       <CabecalhoPagina
         titulo="Visão geral"
         subtitulo={hojePorExtenso()}
-        acoes={<Link to="/metas?nova=1" className="btn btn-primary">Nova meta</Link>}
       />
       {carregando && (
         <>

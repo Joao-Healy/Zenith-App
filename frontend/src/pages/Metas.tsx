@@ -78,7 +78,7 @@ function Metas() {
 
   return (
     <>
-      <CabecalhoPagina titulo="Metas" acoes={<Button onClick={abrirNova}>Nova meta</Button>} />
+      <CabecalhoPagina titulo="Metas" />
 
       <div className="mb-4">
         <FiltroSegmentado rotulo="Filtrar metas por status" opcoes={FILTROS} valor={filtro} aoMudar={setFiltro} />
