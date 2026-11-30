@@ -291,3 +291,29 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
 }
 #conteudo:focus { box-shadow: none; }
 .min-w-0 { min-width: 0; }
+
+/* ---------- Visão geral (Figma Make) ---------- */
+.kpi-compacto { flex-direction: row; align-items: center; gap: var(--zn-space-3); padding: 14px; }
+.pilula-neutra { color: var(--zn-text-2); background: var(--zn-hover-borda); border-radius: var(--zn-radius-sm); padding: 1px 8px; }
+/* "N dias seguidos": dado neutro, não recompensa (sem verde). */
+.pilula-dado { align-items: center; gap: var(--zn-space-2); padding: 4px 12px; color: var(--zn-text-2); border: 1px solid var(--zn-border); font-variant-numeric: tabular-nums; }
+.pilula-dado .ponto { width: 6px; height: 6px; border-radius: 50%; background: var(--zn-text-2); }
+.link-discreto { display: inline-flex; align-items: center; gap: var(--zn-space-1); color: var(--zn-text-2); font-size: var(--zn-fs-sm); text-decoration: none; transition: color var(--zn-transicao); }
+.link-discreto:hover { color: var(--zn-accent-texto); }
+.lista-resumo { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--zn-space-4); }
+.nome-resumo { font-size: var(--zn-fs-sm); font-weight: 500; }
+.percentual-resumo { font-size: var(--zn-fs-sm); font-weight: 700; }
+.icone-caixa { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 32px; height: 24px; border-radius: var(--zn-radius-sm); background: var(--zn-accent-suave); color: var(--zn-accent-texto); }
+.barra.fina { height: 3px; }
+.barra.media { height: 4px; }
+.mini-semana { display: flex; align-items: flex-end; gap: var(--zn-space-1); height: 56px; }
+.mini-semana-dia { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: var(--zn-space-1); }
+.mini-semana-barra { width: 100%; min-height: 3px; max-height: calc(100% - 20px); border-radius: 3px; background: var(--zn-accent-fraco); }
+.mini-semana-barra.hoje { background: var(--zn-accent); }
+.mini-semana-barra.vazia { min-height: 2px; background: var(--zn-border); }
+.mini-semana-letra { color: var(--zn-text-2); font-size: var(--zn-fs-xs); line-height: 16px; }
+.mini-semana-letra.hoje { color: var(--zn-accent-texto); font-weight: 600; }
+.mini-metricas > div { display: flex; justify-content: space-between; font-size: var(--zn-fs-sm); }
+.mini-metricas dt { color: var(--zn-text-2); font-weight: 400; }
+.mini-metricas dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (min-width: 1200px) { .coluna-lateral { flex: 0 0 272px; width: 272px; } }

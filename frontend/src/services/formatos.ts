@@ -34,3 +34,29 @@ export function comparar(atual: number, anterior: number) {
 // "1 registro", "3 registros".
 export const plural = (quantidade: number, singular: string, pluralTexto: string) =>
   `${quantidade} ${quantidade === 1 ? singular : pluralTexto}`
+
+// "Bom dia" / "Boa tarde" / "Boa noite" pela hora do navegador.
+export function saudacao() {
+  const hora = new Date().getHours()
+  if (hora < 12) return 'Bom dia'
+  return hora < 18 ? 'Boa tarde' : 'Boa noite'
+}
+
+// Diferença em dias entre duas datas "AAAA-MM-DD" (sem fuso: as duas viram meia-noite UTC).
+const emDias = (dia: string) => Date.parse(`${dia}T00:00:00Z`) / 86_400_000
+
+// "Hoje", "Ontem", "há 3 dias"; depois de uma semana, a data.
+export function formatarDiaRelativo(dia: string) {
+  const dias = Math.round(emDias(hojeLocal()) - emDias(dia))
+  if (dias <= 0) return 'Hoje'
+  if (dias === 1) return 'Ontem'
+  return dias < 7 ? `há ${dias} dias` : formatarDia(dia)
+}
+
+// Variação curta para rótulos: "+18%", "−5%", "=" ou "" sem período anterior.
+export function variacaoCurta(atual: number, anterior: number) {
+  const variacao = variacaoPercentual(atual, anterior)
+  if (variacao === null) return ''
+  if (variacao === 0) return '='
+  return variacao > 0 ? `+${variacao}%` : `−${Math.abs(variacao)}%`
+}

@@ -3,10 +3,12 @@ import type { Meta } from '../services/metas'
 
 type BarraProgressoProps = {
   meta: Pick<Meta, 'nome' | 'progresso' | 'valorAlvo' | 'unidade' | 'percentual'>
-  variante?: 'compacta' | 'destaque'
+  // fina (3px) e media (4px): só a barra, o texto fica ao lado no próprio card.
+  // compacta: barra + "30 de 50 km · 60%". destaque: número grande + barra de 6px.
+  variante?: 'fina' | 'media' | 'compacta' | 'destaque'
 }
 
-// BRAND.md §6: sempre com o número ao lado; verde só quando o alvo é atingido.
+// BRAND.md §6: o número sempre aparece; verde só quando o alvo é atingido.
 function BarraProgresso({ meta, variante = 'compacta' }: BarraProgressoProps) {
   const atingida = meta.percentual >= 100
   const alvo = formatarValor(meta.valorAlvo, meta.unidade)
@@ -26,12 +28,17 @@ function BarraProgresso({ meta, variante = 'compacta' }: BarraProgressoProps) {
     </div>
   )
 
+  if (variante === 'fina' || variante === 'media') return barra
+
   if (variante === 'destaque') {
     return (
       <div>
         <div className="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
           <span className="numero">{formatarValor(meta.progresso, meta.unidade)}</span>
-          <span className="legenda tabular">de {alvo} · {meta.percentual}%</span>
+          <span className="d-flex align-items-baseline gap-2">
+            <span className="legenda tabular">de {alvo}</span>
+            <span className={`numero ${atingida ? 'text-success' : ''}`}>{meta.percentual}%</span>
+          </span>
         </div>
         {barra}
       </div>
