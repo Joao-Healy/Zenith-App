@@ -19,7 +19,9 @@ export function AvisoProvider({ children }: { children: ReactNode }) {
       {children}
       {/* O Toast do react-bootstrap fixa role="alert" (interrompe o leitor de tela);
           quem anuncia é esta região "status", e o Toast fica só visual. */}
-      <div key={alteracoes} role="status" aria-live="polite" className="visually-hidden">{mensagem}</div>
+      {/* A região fica fixa (leitores ignoram regiões recém-criadas); só o texto
+          dentro dela é recriado, para o mesmo aviso ser anunciado de novo. */}
+      <div role="status" aria-live="polite" className="visually-hidden"><span key={alteracoes}>{mensagem}</span></div>
       <ToastContainer containerPosition="fixed" className="p-3 aviso-container" aria-hidden="true">
         {/* key: um aviso novo reinicia a contagem de 4 s, mesmo com o mesmo texto. */}
         <Toast key={alteracoes} className="aviso" show={mensagem !== ''} onClose={() => setMensagem('')} autohide delay={4000}>
