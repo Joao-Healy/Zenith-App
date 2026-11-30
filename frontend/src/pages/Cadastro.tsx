@@ -60,12 +60,13 @@ function Cadastro() {
   }
 
   return (
-    <TelaAutenticacao titulo="Criar conta">
+    <TelaAutenticacao titulo="Crie sua conta" subtitulo="Plano gratuito · Sem cartão">
       <Form noValidate onSubmit={enviar}>
         <Form.Group className="mb-3" controlId="nome">
-          <Form.Label>Nome</Form.Label>
+          <Form.Label>Nome completo</Form.Label>
           <Form.Control
             autoComplete="name"
+            placeholder="Seu nome"
             maxLength={100}
             value={nome}
             onChange={(e) => setNome(e.target.value)}
@@ -82,6 +83,7 @@ function Cadastro() {
           <Form.Control
             type="email"
             autoComplete="email"
+            placeholder="voce@email.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             isInvalid={!!erros.email}
@@ -98,9 +100,11 @@ function Cadastro() {
           aoMudar={setSenha}
           autoComplete="new-password"
           erro={erros.senha}
-          ajuda="Mínimo de 8 caracteres."
+          placeholder="Mín. de 8 caracteres"
         />
 
+        {/* Resumo dos erros de campo (o foco já foi para o 1º campo com erro). */}
+        {Object.keys(erros).length > 0 && <Alerta variante="danger" className="alerta-compacto">Corrija os campos acima para continuar.</Alerta>}
         {erroApi && <Alerta variante="danger" focar>{erroApi}</Alerta>}
 
         <Button type="submit" className="w-100" disabled={enviando}>
@@ -109,7 +113,9 @@ function Cadastro() {
         <p className="legenda text-center mt-2 mb-0">Depois você cria sua primeira meta. Leva menos de um minuto.</p>
       </Form>
 
-      <Link to="/login" className="d-inline-block mt-4">Já tenho conta</Link>
+      <p className="rodape-auth">
+        Já tem uma conta? <Link to="/login" className="link-auth">Entrar</Link>
+      </p>
     </TelaAutenticacao>
   )
 }

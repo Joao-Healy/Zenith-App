@@ -16,12 +16,12 @@ function RedefinirSenha() {
   })
 
   return (
-    <TelaAutenticacao titulo="Nova senha">
+    <TelaAutenticacao titulo="Nova senha" subtitulo="Mínimo de 8 caracteres.">
       {mensagem ? (
         <Alerta variante="success" focar>{mensagem}</Alerta>
       ) : (
         <Form onSubmit={enviar}>
-          <CampoSenha id="senha" rotulo="Nova senha" valor={senha} aoMudar={setSenha} autoComplete="new-password" ajuda="Mínimo de 8 caracteres." />
+          <CampoSenha id="senha" rotulo="Nova senha" valor={senha} aoMudar={setSenha} autoComplete="new-password" />
 
           {erro && <Alerta variante="danger" focar>{erro}</Alerta>}
 
@@ -31,10 +31,9 @@ function RedefinirSenha() {
         </Form>
       )}
 
-      <div className="d-flex justify-content-between flex-wrap gap-2 mt-4">
-        <Link to="/login">Voltar ao login</Link>
-        <Link to="/esqueci-senha">Pedir novo link</Link>
-      </div>
+      <p className="rodape-auth">
+        <Link to="/login" className="link-auth">Voltar ao login</Link> · <Link to="/esqueci-senha" className="link-auth">Pedir novo link</Link>
+      </p>
     </TelaAutenticacao>
   )
 }

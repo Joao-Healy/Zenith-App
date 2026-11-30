@@ -14,17 +14,17 @@ function EsqueciSenha() {
   })
 
   return (
-    <TelaAutenticacao titulo="Redefinir senha">
+    <TelaAutenticacao
+      titulo="Redefinir senha"
+      subtitulo="Informe o e-mail da conta. Se ele estiver cadastrado, enviaremos um link para criar uma nova senha."
+    >
       {mensagem ? (
         <Alerta variante="success" focar>{mensagem}</Alerta>
       ) : (
         <Form onSubmit={enviar}>
-          <p className="text-secondary mb-4">
-            Informe o e-mail da conta. Se ele estiver cadastrado, enviaremos um link para criar uma nova senha.
-          </p>
           <Form.Group className="mb-3" controlId="email">
             <Form.Label>E-mail</Form.Label>
-            <Form.Control type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
+            <Form.Control type="email" autoComplete="email" placeholder="voce@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
           </Form.Group>
 
           {erro && <Alerta variante="danger" focar>{erro}</Alerta>}
@@ -35,7 +35,7 @@ function EsqueciSenha() {
         </Form>
       )}
 
-      <Link to="/login" className="d-inline-block mt-4">Voltar ao login</Link>
+      <p className="rodape-auth"><Link to="/login" className="link-auth">Voltar ao login</Link></p>
     </TelaAutenticacao>
   )
 }

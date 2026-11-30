@@ -98,6 +98,8 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
 /* Senha com botão "Mostrar" dentro do campo. */
 .campo-senha { position: relative; }
 .campo-senha .form-control { padding-right: 6.5rem; }
+/* O ícone de erro do Bootstrap ficaria por baixo do botão "Mostrar": o erro já aparece em texto. */
+.campo-senha .form-control.is-invalid { background-image: none; }
 .campo-senha-botao {
   position: absolute; right: var(--zn-space-1); top: 50%; transform: translateY(-50%);
   display: inline-flex; align-items: center; gap: var(--zn-space-1);
@@ -268,13 +270,22 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
 
 .variacao-acima { color: var(--zn-success); }
 
-/* ---------- Autenticação ---------- */
+/* ---------- Autenticação (Figma Make) ---------- */
 .tela-auth { min-height: 100vh; }
-.painel-marca { width: 44%; max-width: 560px; padding: var(--zn-space-7); background: var(--zn-bg-2); border-right: 1px solid var(--zn-border); }
-.painel-marca-titulo { font-size: var(--zn-fs-lg); font-weight: 600; line-height: 1.4; }
+.painel-marca { flex: 0 0 400px; width: 400px; padding: var(--zn-space-7); background: var(--zn-bg-2); border-right: 1px solid var(--zn-border); }
+.painel-marca-titulo { font-size: var(--zn-fs-marca); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+.caixa-check { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; border-radius: 4px; background: var(--zn-success-suave); border: 1px solid var(--zn-success-borda); color: var(--zn-success); }
 .form-auth { width: 100%; max-width: 380px; }
-.form-auth .form-control { min-height: 44px; font-size: var(--zn-fs-md); }
-.form-auth .btn { min-height: 44px; }
+.form-auth .form-label { color: var(--zn-text-2); font-size: var(--zn-fs-xs); font-weight: 500; margin-bottom: 6px; }
+.form-auth .form-control { padding: 10px 14px; font-size: var(--zn-fs-md); }
+.form-auth .campo-senha .form-control { padding-right: 6.5rem; }
+.form-auth .btn[type="submit"] { padding: 11px; border-radius: var(--zn-radius-campo); font-size: var(--zn-fs-base); font-weight: 600; }
+.form-auth .invalid-feedback { font-size: var(--zn-fs-xs); }
+.alerta-compacto { font-size: var(--zn-fs-xs); padding: var(--zn-space-2) var(--zn-space-3); --bs-alert-border-color: var(--zn-danger-borda); }
+.rodape-auth { margin: var(--zn-space-5) 0 0; text-align: center; color: var(--zn-text-2); font-size: var(--zn-fs-sm); }
+.link-auth { color: var(--zn-accent-texto); font-weight: 500; text-decoration: none; transition: opacity var(--zn-transicao); }
+.link-auth:hover { color: var(--zn-accent-texto); opacity: 0.8; }
+@media (min-width: 992px) { .form-auth .form-control { font-size: var(--zn-fs-base); } }
 
 /* ---------- Paleta de comandos ---------- */
 @media (min-width: 576px) { .paleta .modal-dialog { margin-top: 12vh; } }

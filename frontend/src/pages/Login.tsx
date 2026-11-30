@@ -15,14 +15,21 @@ function Login() {
   const { enviar, erro, enviando } = useEnvio(() => entrar(email, senha))
 
   return (
-    <TelaAutenticacao titulo="Entrar">
+    <TelaAutenticacao titulo="Entrar" subtitulo="Acesse sua conta.">
       <Form onSubmit={enviar}>
         <Form.Group className="mb-3" controlId="email">
           <Form.Label>E-mail</Form.Label>
-          <Form.Control type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
+          <Form.Control type="email" autoComplete="email" placeholder="voce@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
         </Form.Group>
 
-        <CampoSenha id="senha" rotulo="Senha" valor={senha} aoMudar={setSenha} autoComplete="current-password" />
+        <CampoSenha
+          id="senha"
+          rotulo="Senha"
+          valor={senha}
+          aoMudar={setSenha}
+          autoComplete="current-password"
+          aoLadoDoRotulo={<Link to="/esqueci-senha" className="link-auth legenda">Esqueci minha senha</Link>}
+        />
 
         {erro && <Alerta variante="danger" focar>{erro}</Alerta>}
 
@@ -31,10 +38,9 @@ function Login() {
         </Button>
       </Form>
 
-      <div className="d-flex justify-content-between flex-wrap gap-2 mt-4">
-        <Link to="/cadastro">Criar conta</Link>
-        <Link to="/esqueci-senha">Esqueci minha senha</Link>
-      </div>
+      <p className="rodape-auth">
+        Ainda não tem conta? <Link to="/cadastro" className="link-auth">Criar conta</Link>
+      </p>
     </TelaAutenticacao>
   )
 }

@@ -74,6 +74,7 @@
   --zn-fs-lg: 1.25rem;
   --zn-fs-xl: 1.375rem;
   --zn-fs-kpi: 1.75rem;
+  --zn-fs-marca: 1.875rem;   /* título do painel das telas de entrada */
   --zn-fs-destaque: 1.375rem; /* % dos cards de meta, número de card compacto */
 }
 
