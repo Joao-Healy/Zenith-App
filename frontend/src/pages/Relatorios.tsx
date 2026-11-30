@@ -1,15 +1,27 @@
 import { useCallback, useState } from 'react'
-import { Card, Col, Container, Form, Row } from 'react-bootstrap'
+import { Card, Col, Row } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
+import CabecalhoPagina from '../components/CabecalhoPagina'
 import CartaoNumero from '../components/CartaoNumero'
-import { Carregando, ErroCarregamento, Vazio } from '../components/Estados'
+import Esqueleto from '../components/Esqueleto'
+import { ErroCarregamento, Vazio } from '../components/Estados'
+import FaixaKpi from '../components/FaixaKpi'
+import FiltroSegmentado from '../components/FiltroSegmentado'
 import GraficoBarras from '../components/GraficoBarras'
+import PilulaStatus from '../components/PilulaStatus'
 import { useDados } from '../components/useDados'
+import Variacao from '../components/Variacao'
 import { formatarDia, formatarNumero, formatarValor } from '../services/formatos'
 import { buscarRelatorio } from '../services/relatorios'
 import type { Intervalo, Periodo, Relatorio } from '../services/relatorios'
 
-// "29/11" no dia; "22/11–28/11" quando a barra cobre vários dias.
+const PERIODOS = [
+  { valor: 7, rotulo: '7 dias' },
+  { valor: 30, rotulo: '30 dias' },
+  { valor: 90, rotulo: '90 dias' },
+] as const satisfies readonly { valor: Periodo; rotulo: string }[]
+
+// "29/11" no dia; "22/11–28/11" quando a barra cobre vários dias (90 dias = semanas).
 const curto = (dia: string) => formatarDia(dia).slice(0, 5)
 const barras = (serie: Intervalo[]) =>
   serie.map((i) => ({
@@ -17,12 +29,34 @@ const barras = (serie: Intervalo[]) =>
     valor: i.valor,
   }))
 
-// Comparação com o período anterior, em texto (não depende de cor).
-function comparar(atual: number, anterior: number) {
-  if (anterior === 0) return 'sem dados no período anterior'
-  const variacao = Math.round(((atual - anterior) / anterior) * 100)
-  if (variacao === 0) return 'igual ao período anterior'
-  return `${Math.abs(variacao)}% ${variacao > 0 ? 'acima' : 'abaixo'} do período anterior`
+function PorMeta({ metas }: { metas: Relatorio['metas'] }) {
+  return (
+    <>
+      <h2 className="mb-3">Por meta</h2>
+      <Row className="g-4">
+        {metas.map((meta) => (
+          <Col key={meta.id} lg={6}>
+            <CartaoNumero
+              titulo={
+                <div className="d-flex flex-wrap align-items-center gap-2">
+                  <h3 className="mb-0"><Link to={`/metas/${meta.id}`} className="link-meta">{meta.nome}</Link></h3>
+                  {meta.status !== 'ATIVA' && <PilulaStatus status={meta.status} />}
+                </div>
+              }
+              valor={formatarValor(meta.total, meta.unidade)}
+              detalhe={<Variacao atual={meta.total} anterior={meta.totalAnterior} />}
+            >
+              <GraficoBarras
+                titulo="Evolução no período"
+                barras={barras(meta.serie)}
+                formatar={(valor) => formatarValor(valor, meta.unidade)}
+              />
+            </CartaoNumero>
+          </Col>
+        ))}
+      </Row>
+    </>
+  )
 }
 
 function Conteudo({ relatorio }: { relatorio: Relatorio }) {
@@ -30,46 +64,36 @@ function Conteudo({ relatorio }: { relatorio: Relatorio }) {
 
   if (registros.atual === 0 && registros.anterior === 0) {
     return (
-      <Vazio texto="Ainda não há registros neste período.">
-        <Link to="/metas" className="btn btn-primary">Registrar progresso</Link>
+      <Vazio texto={`Ainda não há registros nestes ${dias} dias.`}>
+        <Link to="/metas" className="btn btn-primary">Ir para metas</Link>
       </Vazio>
     )
   }
 
   return (
     <>
-      <Row className="g-3 mb-4">
-        <Col sm={6}>
-          <CartaoNumero rotulo="Registros no período" valor={registros.atual} detalhe={comparar(registros.atual, registros.anterior)} />
-        </Col>
-        <Col sm={6}>
-          <CartaoNumero rotulo="Dias com registro" valor={`${diasComRegistro.atual} de ${dias}`} detalhe={comparar(diasComRegistro.atual, diasComRegistro.anterior)} />
-        </Col>
-      </Row>
+      <div className="mb-4">
+        <FaixaKpi
+          itens={[
+            {
+              rotulo: 'Registros no período',
+              valor: registros.atual,
+              detalhe: <Variacao atual={registros.atual} anterior={registros.anterior} />,
+            },
+            {
+              rotulo: 'Dias com registro',
+              valor: `${diasComRegistro.atual} de ${dias}`,
+              detalhe: <Variacao atual={diasComRegistro.atual} anterior={diasComRegistro.anterior} />,
+            },
+          ]}
+        />
+      </div>
 
-      <Card body className="mb-4">
+      <Card body className="mb-5">
         <GraficoBarras titulo="Registros ao longo do tempo" barras={barras(serieRegistros)} formatar={formatarNumero} />
       </Card>
 
-      <h2 className="mb-3">Por meta</h2>
-      <Row className="g-3">
-        {metas.map((meta) => (
-          <Col key={meta.id} lg={6}>
-            <Card body className="h-100">
-              <h3 className="mb-1">
-                <Link to={`/metas/${meta.id}`} className="link-meta">{meta.nome}</Link>
-              </h3>
-              <p className="numero mb-1">{formatarValor(meta.total, meta.unidade)}</p>
-              <p className="legenda mb-3">{comparar(meta.total, meta.totalAnterior)}</p>
-              <GraficoBarras
-                titulo="Evolução no período"
-                barras={barras(meta.serie)}
-                formatar={(valor) => formatarValor(valor, meta.unidade)}
-              />
-            </Card>
-          </Col>
-        ))}
-      </Row>
+      {metas.length > 0 && <PorMeta metas={metas} />}
     </>
   )
 }
@@ -80,22 +104,22 @@ function Relatorios() {
   const { dados, erro, carregando, recarregar } = useDados(carregar)
 
   return (
-    <main>
-      <Container className="pagina">
-        <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-          <h1 className="mb-0">Relatórios</h1>
-          <Form.Select className="w-auto" aria-label="Período do relatório" value={dias} onChange={(e) => setDias(Number(e.target.value) as Periodo)}>
-            <option value={7}>Últimos 7 dias</option>
-            <option value={30}>Últimos 30 dias</option>
-            <option value={90}>Últimos 90 dias</option>
-          </Form.Select>
-        </div>
+    <>
+      <CabecalhoPagina
+        titulo="Relatórios"
+        subtitulo={dados && `De ${formatarDia(dados.inicio)} a ${formatarDia(dados.fim)}`}
+        acoes={<FiltroSegmentado rotulo="Período do relatório" opcoes={PERIODOS} valor={dias} aoMudar={setDias} />}
+      />
 
-        {carregando && <Carregando />}
-        {erro && <ErroCarregamento mensagem={erro} aoTentar={recarregar} />}
-        {dados && <Conteudo key={dados.dias} relatorio={dados} />}
-      </Container>
-    </main>
+      {carregando && (
+        <>
+          <div className="mb-4"><Esqueleto linhas={1} altura={120} /></div>
+          <Esqueleto linhas={1} altura={160} />
+        </>
+      )}
+      {erro && <ErroCarregamento mensagem={erro} aoTentar={recarregar} />}
+      {dados && <Conteudo key={dados.dias} relatorio={dados} />}
+    </>
   )
 }
 

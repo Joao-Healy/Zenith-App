@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Alert, Button, Form } from 'react-bootstrap'
+import { Button, Form } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
+import Alerta from '../components/Alerta'
 import TelaAutenticacao from '../components/TelaAutenticacao'
 import { useEnvio } from '../components/useEnvio'
 import { pedirRedefinicao } from '../services/usuarios'
@@ -15,23 +16,26 @@ function EsqueciSenha() {
   return (
     <TelaAutenticacao titulo="Redefinir senha">
       {mensagem ? (
-        <Alert variant="success">{mensagem}</Alert>
+        <Alerta variante="success" focar>{mensagem}</Alerta>
       ) : (
         <Form onSubmit={enviar}>
+          <p className="text-secondary mb-4">
+            Informe o e-mail da conta. Se ele estiver cadastrado, enviaremos um link para criar uma nova senha.
+          </p>
           <Form.Group className="mb-3" controlId="email">
-            <Form.Label>E-mail da conta</Form.Label>
-            <Form.Control type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <Form.Label>E-mail</Form.Label>
+            <Form.Control type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
           </Form.Group>
 
-          {erro && <Alert variant="danger">{erro}</Alert>}
+          {erro && <Alerta variante="danger" focar>{erro}</Alerta>}
 
           <Button type="submit" className="w-100" disabled={enviando}>
-            {enviando ? 'Enviando...' : 'Enviar link'}
+            {enviando ? 'Enviando…' : 'Enviar link'}
           </Button>
         </Form>
       )}
 
-      <Link to="/login" className="d-inline-block mt-3">Voltar ao login</Link>
+      <Link to="/login" className="d-inline-block mt-4">Voltar ao login</Link>
     </TelaAutenticacao>
   )
 }

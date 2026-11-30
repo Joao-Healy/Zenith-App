@@ -1,6 +1,8 @@
 import { useState } from 'react'
-import { Alert, Button, Form } from 'react-bootstrap'
+import { Button, Form } from 'react-bootstrap'
 import { Link, useSearchParams } from 'react-router-dom'
+import Alerta from '../components/Alerta'
+import CampoSenha from '../components/CampoSenha'
 import TelaAutenticacao from '../components/TelaAutenticacao'
 import { useEnvio } from '../components/useEnvio'
 import { redefinirSenha } from '../services/usuarios'
@@ -16,25 +18,21 @@ function RedefinirSenha() {
   return (
     <TelaAutenticacao titulo="Nova senha">
       {mensagem ? (
-        <Alert variant="success">{mensagem}</Alert>
+        <Alerta variante="success" focar>{mensagem}</Alerta>
       ) : (
         <Form onSubmit={enviar}>
-          <Form.Group className="mb-3" controlId="senha">
-            <Form.Label>Nova senha</Form.Label>
-            <Form.Control type="password" autoComplete="new-password" minLength={8} value={senha} onChange={(e) => setSenha(e.target.value)} required />
-            <Form.Text>Mínimo de 8 caracteres.</Form.Text>
-          </Form.Group>
+          <CampoSenha id="senha" rotulo="Nova senha" valor={senha} aoMudar={setSenha} autoComplete="new-password" ajuda="Mínimo de 8 caracteres." />
 
-          {erro && <Alert variant="danger">{erro}</Alert>}
+          {erro && <Alerta variante="danger" focar>{erro}</Alerta>}
 
           <Button type="submit" className="w-100" disabled={enviando}>
-            {enviando ? 'Salvando...' : 'Salvar nova senha'}
+            {enviando ? 'Salvando…' : 'Salvar nova senha'}
           </Button>
         </Form>
       )}
 
-      <div className="d-flex justify-content-between flex-wrap gap-2 mt-3">
-        <Link to="/login">Ir para o login</Link>
+      <div className="d-flex justify-content-between flex-wrap gap-2 mt-4">
+        <Link to="/login">Voltar ao login</Link>
         <Link to="/esqueci-senha">Pedir novo link</Link>
       </div>
     </TelaAutenticacao>

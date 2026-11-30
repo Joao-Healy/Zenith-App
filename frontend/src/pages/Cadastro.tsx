@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Alert, Button, Form } from 'react-bootstrap'
+import { Button, Form } from 'react-bootstrap'
 import { Link, useNavigate } from 'react-router-dom'
+import Alerta from '../components/Alerta'
+import CampoSenha from '../components/CampoSenha'
 import TelaAutenticacao from '../components/TelaAutenticacao'
-import { ErroApi } from '../services/api'
+import { mensagemDeErro } from '../services/api'
 import { useAuth } from '../context/auth'
 import { cadastrar } from '../services/usuarios'
 
@@ -41,11 +43,11 @@ function Cadastro() {
     try {
       await cadastrar(nome, email, senha)
       contaCriada = true
-      await entrar(email, senha)
+      await entrar(email, senha) // com a sessão, a rota leva para /metas?nova=1
     } catch (e) {
       // Conta criada mas o login falhou: tentar cadastrar de novo daria "e-mail já cadastrado".
       if (contaCriada) return navegar('/login')
-      setErroApi(e instanceof ErroApi ? e.message : 'Erro inesperado.')
+      setErroApi(mensagemDeErro(e))
     } finally {
       setEnviando(false)
     }
@@ -62,8 +64,10 @@ function Cadastro() {
             value={nome}
             onChange={(e) => setNome(e.target.value)}
             isInvalid={!!erros.nome}
+            aria-describedby={erros.nome ? 'nome-erro' : undefined}
+            autoFocus
           />
-          <Form.Control.Feedback type="invalid">{erros.nome}</Form.Control.Feedback>
+          <Form.Control.Feedback id="nome-erro" type="invalid">{erros.nome}</Form.Control.Feedback>
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="email">
@@ -74,33 +78,30 @@ function Cadastro() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             isInvalid={!!erros.email}
+            aria-describedby={erros.email ? 'email-erro' : undefined}
           />
-          <Form.Control.Feedback type="invalid">{erros.email}</Form.Control.Feedback>
+          <Form.Control.Feedback id="email-erro" type="invalid">{erros.email}</Form.Control.Feedback>
         </Form.Group>
 
-        <Form.Group className="mb-3" controlId="senha">
-          <Form.Label>Senha</Form.Label>
-          <Form.Control
-            type="password"
-            autoComplete="new-password"
-            value={senha}
-            onChange={(e) => setSenha(e.target.value)}
-            isInvalid={!!erros.senha}
-          />
-          <Form.Control.Feedback type="invalid">{erros.senha}</Form.Control.Feedback>
-          {!erros.senha && <Form.Text>Mínimo de 8 caracteres.</Form.Text>}
-        </Form.Group>
+        <CampoSenha
+          id="senha"
+          rotulo="Senha"
+          valor={senha}
+          aoMudar={setSenha}
+          autoComplete="new-password"
+          erro={erros.senha}
+          ajuda="Mínimo de 8 caracteres."
+        />
 
-        {erroApi && <Alert variant="danger">{erroApi}</Alert>}
+        {erroApi && <Alerta variante="danger" focar>{erroApi}</Alerta>}
 
         <Button type="submit" className="w-100" disabled={enviando}>
-          {enviando ? 'Aguarde...' : 'Cadastrar'}
+          {enviando ? 'Criando conta…' : 'Criar conta'}
         </Button>
+        <p className="legenda text-center mt-2 mb-0">Depois você cria sua primeira meta. Leva menos de um minuto.</p>
       </Form>
 
-      <Link to="/login" className="d-inline-block mt-3">
-        Já tenho conta
-      </Link>
+      <Link to="/login" className="d-inline-block mt-4">Já tenho conta</Link>
     </TelaAutenticacao>
   )
 }
