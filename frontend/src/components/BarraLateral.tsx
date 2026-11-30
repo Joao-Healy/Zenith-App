@@ -5,6 +5,7 @@ import { listarMetas } from '../services/metas'
 import { useAviso } from './useAviso'
 import Esqueleto from './Esqueleto'
 import Icone from './Icone'
+import { LogoLateral } from './Logo'
 import type { NomeIcone } from './Icone'
 import { useDados } from './useDados'
 
@@ -69,7 +70,7 @@ function BarraLateral({ aoNavegar, aoBuscar }: BarraLateralProps) {
 
   return (
     <div className="barra-lateral">
-      <Link to="/" className="marca" onClick={aoNavegar}>Zenith</Link>
+      <LogoLateral />
 
       <button type="button" className="botao-busca" onClick={aoBuscar}>
         <Icone nome="buscar" />

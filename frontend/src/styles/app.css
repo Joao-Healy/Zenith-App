@@ -151,7 +151,13 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
   width: var(--zn-sidebar-largura); background: var(--zn-bg-2); border-right: 1px solid var(--zn-border);
 }
 .barra-lateral { display: flex; flex-direction: column; gap: var(--zn-space-1); width: 100%; min-height: 100%; padding: var(--zn-space-4); }
-.marca { color: var(--zn-text); font-size: var(--zn-fs-md); font-weight: 700; text-decoration: none; padding: var(--zn-space-1) var(--zn-space-2); }
+/* Logo (Figma Make): marca + "ZENITH" espaçado, sempre na cor do texto. */
+.logo-lateral { display: inline-flex; align-items: center; gap: 10px; color: var(--zn-text); text-decoration: none; }
+.logo-lateral:hover { color: var(--zn-text); }
+.logo-lateral .logo-palavra { font-size: var(--zn-fs-xs); font-weight: 700; letter-spacing: 0.25em; }
+.logo-completo { display: flex; flex-direction: column; align-items: center; gap: var(--zn-space-3); color: var(--zn-text); }
+.logo-completo .logo-palavra { font-size: var(--zn-fs-lg); font-weight: 700; letter-spacing: 0.3em; margin-right: -0.3em; }
+.marca-zenith { flex-shrink: 0; display: block; }
 
 .botao-busca {
   display: flex; align-items: center; gap: var(--zn-space-2); width: 100%; margin: var(--zn-space-3) 0;

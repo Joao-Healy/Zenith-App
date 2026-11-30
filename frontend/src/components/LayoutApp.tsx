@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Offcanvas } from 'react-bootstrap'
-import { Link, Outlet } from 'react-router-dom'
+import { Outlet } from 'react-router-dom'
 import { AvisoProvider } from './Aviso'
 import BarraLateral from './BarraLateral'
 import Icone from './Icone'
+import { LogoLateral } from './Logo'
 import PaletaComandos from './PaletaComandos'
 
 // Moldura das telas logadas: sidebar fixa (desktop) ou menu lateral (celular),
@@ -53,7 +54,7 @@ function LayoutApp() {
             <button type="button" className="botao-icone" aria-label="Abrir menu" onClick={() => setMenuAberto(true)}>
               <Icone nome="menu" tamanho={20} />
             </button>
-            <Link to="/" className="marca flex-grow-1">Zenith</Link>
+            <div className="flex-grow-1"><LogoLateral /></div>
             <button type="button" className="botao-icone" aria-label="Buscar páginas e metas" onClick={abrirBusca}>
               <Icone nome="buscar" tamanho={20} />
             </button>

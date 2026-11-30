@@ -50,6 +50,7 @@ Deixe os dois rodando, cada um em um terminal.
 | `frontend/src/components` | Pedaços de tela reaproveitados |
 | `frontend/src/services` | Chamadas à API (só `api.ts` usa `fetch`) |
 | `frontend/src/styles` | Tokens de cor (`tokens.css`) e ajustes do Bootstrap |
+| `frontend/public/favicon.svg` | Ícone da aba com a marca. Única exceção à regra "sem hex solto": um SVG de favicon não lê `var()`, então usa as cores de `--zn-bg` e `--zn-text` escritas por extenso |
 
 Para entender uma funcionalidade, leia nesta ordem: o model no `schema.prisma`, `routes.ts` e `service.ts` do módulo, e depois a tela em `pages`.
 

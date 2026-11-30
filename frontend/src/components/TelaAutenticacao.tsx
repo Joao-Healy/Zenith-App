@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import Icone from './Icone'
+import { LogoCompleto } from './Logo'
 
 const PONTOS = [
   'Metas, registros e relatórios num só lugar.',
@@ -17,7 +18,7 @@ function TelaAutenticacao({ titulo, children }: TelaAutenticacaoProps) {
   return (
     <div className="tela-auth d-flex">
       <aside className="painel-marca d-none d-lg-flex flex-column">
-        <p className="marca p-0 mb-0">Zenith</p>
+        <LogoCompleto />
         <div className="my-auto">
           <p className="painel-marca-titulo mb-4">
             A vida não é dividida em aplicativos. É uma só. E sua evolução também pode ser.
@@ -35,7 +36,7 @@ function TelaAutenticacao({ titulo, children }: TelaAutenticacaoProps) {
 
       <main className="flex-grow-1 d-flex align-items-center justify-content-center p-3 p-md-4">
         <div className="form-auth">
-          <p className="marca p-0 mb-4 d-lg-none">Zenith</p>
+          <div className="d-lg-none mb-5"><LogoCompleto /></div>
           <h1 className="mb-4">{titulo}</h1>
           {children}
         </div>
