@@ -15,13 +15,25 @@ export function useDados<T>(carregar: () => Promise<T>) {
     let atual = true // ignora a resposta se a tela já mudou
     carregar()
       .then((dados) => atual && setResultado({ fonte: carregar, dados, erro: '' }))
-      .catch((e) => atual && setResultado({ fonte: carregar, dados: null, erro: mensagemDeErro(e) }))
+      // Falha ao recarregar: mantém os dados que já estavam na tela e mostra o erro junto.
+      .catch((e) => {
+        if (!atual) return
+        setResultado((anterior) => ({
+          fonte: carregar,
+          dados: anterior?.fonte === carregar ? anterior.dados : null,
+          erro: mensagemDeErro(e),
+        }))
+      })
     return () => {
       atual = false
     }
   }, [carregar, versao])
 
-  const recarregar = useCallback(() => setVersao((v) => v + 1), [])
+  const recarregar = useCallback(() => {
+    // "Tentar de novo" depois de um erro sem dados: volta a mostrar o carregando.
+    setResultado((anterior) => (anterior?.erro && anterior.dados === null ? null : anterior))
+    setVersao((v) => v + 1)
+  }, [])
 
   // "recarregar" mantém o resultado atual na tela até chegar o novo (sem piscar).
   const vigente = resultado?.fonte === carregar ? resultado : null

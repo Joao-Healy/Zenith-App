@@ -24,7 +24,8 @@ function CabecalhoPagina({ titulo, subtitulo, trilha, acoes }: CabecalhoPaginaPr
         </nav>
       )}
       <div className="d-flex flex-wrap align-items-start justify-content-between gap-3">
-        <h1 className="mb-0 text-break">{titulo}</h1>
+        {/* tabIndex -1: recebe o foco quando o elemento que o tinha some (ex.: linha arquivada). */}
+        <h1 tabIndex={-1} className="mb-0 text-break">{titulo}</h1>
         {acoes && <div className="d-flex flex-wrap align-items-center gap-2">{acoes}</div>}
       </div>
       {subtitulo && <p className="legenda mt-2 mb-0">{subtitulo}</p>}

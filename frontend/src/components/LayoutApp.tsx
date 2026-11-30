@@ -30,6 +30,15 @@ function LayoutApp() {
     return () => window.removeEventListener('keydown', aoTeclar)
   }, [])
 
+  // Girar o tablet até lg (992px) esconde o menu lateral: fecha o Offcanvas para não
+  // deixar o fundo escuro e o foco presos num painel invisível.
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 992px)')
+    const aoMudar = (evento: MediaQueryListEvent) => evento.matches && setMenuAberto(false)
+    desktop.addEventListener('change', aoMudar)
+    return () => desktop.removeEventListener('change', aoMudar)
+  }, [])
+
   return (
     <AvisoProvider>
       <a href="#conteudo" className="pular-conteudo btn btn-primary">Pular para o conteúdo</a>

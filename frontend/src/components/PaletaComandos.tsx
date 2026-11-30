@@ -53,7 +53,10 @@ function Busca({ aoFechar }: { aoFechar: () => void }) {
     if (evento.key === 'ArrowDown' || evento.key === 'ArrowUp') {
       evento.preventDefault()
       const passo = evento.key === 'ArrowDown' ? 1 : -1
-      setAtiva((indice + passo + opcoes.length) % opcoes.length)
+      const nova = (indice + passo + opcoes.length) % opcoes.length
+      setAtiva(nova)
+      // Mantém a opção marcada visível quando a lista rola.
+      document.getElementById(`paleta-${opcoes[nova].id}`)?.scrollIntoView({ block: 'nearest' })
     } else if (evento.key === 'Enter') {
       evento.preventDefault()
       abrir(opcoes[indice])

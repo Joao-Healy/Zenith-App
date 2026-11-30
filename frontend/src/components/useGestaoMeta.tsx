@@ -9,6 +9,10 @@ import type { ItemMenu } from './MenuAcoes'
 import MetaForm from './MetaForm'
 import ModalFormulario from './ModalFormulario'
 
+// Depois de arquivar/concluir/excluir, a linha (ou o botão) que tinha o foco some:
+// o foco vai para o título da página em vez de cair no <body>.
+const focarTitulo = () => document.querySelector<HTMLElement>('#conteudo h1')?.focus()
+
 const AVISO_STATUS: Record<StatusMeta, string> = {
   ATIVA: 'Meta reativada.',
   CONCLUIDA: 'Meta concluída.',
@@ -35,6 +39,7 @@ export function useGestaoMeta({ aoAlterar, aoExcluir = aoAlterar }: Opcoes) {
       await atualizarMeta(meta.id, { status })
       avisar(AVISO_STATUS[status])
       aoAlterar()
+      focarTitulo()
     } catch (e) {
       // 403 ao reativar = limite de metas ativas do plano gratuito.
       setErro({ mensagem: mensagemDeErro(e), limite: e instanceof ErroApi && e.status === 403 })
@@ -90,6 +95,7 @@ export function useGestaoMeta({ aoAlterar, aoExcluir = aoAlterar }: Opcoes) {
         rotuloConfirmar="Excluir meta"
         aoConfirmar={confirmarExclusao}
         aoCancelar={() => setAExcluir(null)}
+        aoFechado={focarTitulo}
       />
     </>
   )

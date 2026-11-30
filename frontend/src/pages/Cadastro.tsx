@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { Button, Form } from 'react-bootstrap'
 import { Link, useNavigate } from 'react-router-dom'
 import Alerta from '../components/Alerta'
@@ -35,7 +36,8 @@ function Cadastro() {
     setErroApi('')
 
     const encontrados = validar(nome, email, senha)
-    setErros(encontrados)
+    // flushSync: aplica aria-invalid/erro na tela ANTES do foco, para o leitor de tela anunciar o erro.
+    flushSync(() => setErros(encontrados))
     const campos = Object.keys(encontrados)
     if (campos.length > 0) {
       document.getElementById(campos[0])?.focus() // leva ao 1º campo com erro
