@@ -12,6 +12,7 @@ import ModalFormulario from '../components/ModalFormulario'
 import { useAviso } from '../components/useAviso'
 import { useDados } from '../components/useDados'
 import { useGestaoMeta } from '../components/useGestaoMeta'
+import { plural } from '../services/formatos'
 import { criarMeta, listarMetas } from '../services/metas'
 import type { DadosMeta, Meta, StatusMeta } from '../services/metas'
 
@@ -54,7 +55,7 @@ function Metas() {
 
   const subtitulo =
     metas && metas.length > 0
-      ? `${contar(metas, 'ATIVA')} ativas · ${contar(metas, 'CONCLUIDA')} concluídas`
+      ? `${plural(contar(metas, 'ATIVA'), 'ativa', 'ativas')} · ${plural(contar(metas, 'CONCLUIDA'), 'concluída', 'concluídas')}`
       : 'Defina e acompanhe seus objetivos de longo prazo'
 
   return (

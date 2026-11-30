@@ -25,7 +25,7 @@ function KpiCompacto({ rotulo, valor, detalhe }: { rotulo: string; valor: number
     <Card className="kpi-compacto h-100">
       <span className="valor-destaque">{valor}</span>
       <div className="min-w-0">
-        <p className="legenda mb-0 text-truncate">{rotulo}</p>
+        <p className="legenda mb-0">{rotulo}</p>
         {detalhe && <p className="legenda mb-0">{detalhe}</p>}
       </div>
     </Card>
@@ -127,13 +127,13 @@ function AtividadeRecente({ recentes }: { recentes: DashboardDados['recentes'] }
         <>
           <ul className="lista mt-2 mb-3">
             {recentes.map((r) => (
-              <li key={r.id} className="d-flex align-items-center gap-3">
+              <li key={r.id} className="d-flex align-items-start gap-3">
                 <span className="icone-caixa" aria-hidden="true"><Icone nome="metas" tamanho={13} /></span>
                 <div className="min-w-0 flex-grow-1">
                   <p className="mb-0 nome-resumo tabular">+{formatarValor(r.valor, r.unidade)} registrado</p>
                   <Link to={`/metas/${r.metaId}`} className="link-discreto text-truncate d-block">{r.metaNome}</Link>
+                  <p className="legenda mb-0">{formatarDiaRelativo(r.data)}</p>
                 </div>
-                <span className="legenda text-nowrap">{formatarDiaRelativo(r.data)}</span>
               </li>
             ))}
           </ul>
@@ -190,14 +190,6 @@ function Dashboard() {
           primeiroAcesso
             ? 'Crie sua primeira meta para começar.'
             : dados && `${hojePorExtenso()} · ${plural(dados.metas.ativas, 'meta ativa', 'metas ativas')}`
-        }
-        acoes={
-          dados && dados.diasSeguidos > 0 && (
-            <span className="pilula pilula-dado d-none d-sm-inline-flex">
-              <span className="ponto" aria-hidden="true" />
-              {plural(dados.diasSeguidos, 'dia seguido', 'dias seguidos')}
-            </span>
-          )
         }
       />
       {carregando && (

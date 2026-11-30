@@ -80,8 +80,9 @@ function Conteudo({ relatorio }: { relatorio: Relatorio }) {
             detalhe={<Variacao atual={diasComRegistro.atual} anterior={diasComRegistro.anterior} />}
           />
         </Col>
+        {/* O back também devolve metas com registro só no período anterior: conta só as deste. */}
         <Col xs={12} sm={4}>
-          <CartaoNumero rotulo="Metas com registro" valor={metas.length} detalhe="no período" />
+          <CartaoNumero rotulo="Metas com registro" valor={metas.filter((m) => m.total > 0).length} detalhe="no período" />
         </Col>
       </Row>
 
