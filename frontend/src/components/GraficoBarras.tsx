@@ -22,19 +22,24 @@ function GraficoBarras({ titulo, barras, formatar }: GraficoBarrasProps) {
         <span>máx. {formatar(maximo)}</span>
       </figcaption>
 
-      <div className="grafico" onMouseLeave={() => setAtiva(null)}>
-        {barras.map((barra) => (
+      {/* Até 30 barras ficam espaçadas; a mais recente em accent, as outras num tom mais fraco. */}
+      <div className={`grafico ${barras.length <= 30 ? 'espacado' : ''}`} onMouseLeave={() => setAtiva(null)}>
+        {barras.map((barra, i) => (
           <button
             key={barra.rotulo}
             type="button"
-            className="grafico-coluna"
+            className={`grafico-coluna ${i === barras.length - 1 ? 'atual' : ''}`}
             aria-label={`${barra.rotulo}: ${formatar(barra.valor)}`}
             onMouseEnter={() => setAtiva(barra)}
             onFocus={() => setAtiva(barra)}
             onBlur={() => setAtiva(null)}
             onClick={() => setAtiva(barra)}
           >
-            {barra.valor > 0 && <span style={{ height: `${(barra.valor / maximo) * 100}%` }} />}
+            {barra.valor > 0 && (
+              <span className="grafico-barra" style={{ height: `${(barra.valor / maximo) * 100}%` }}>
+                <span className="grafico-valor" aria-hidden="true">{formatar(barra.valor)}</span>
+              </span>
+            )}
           </button>
         ))}
       </div>

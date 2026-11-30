@@ -224,7 +224,6 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
 .lista > li:last-child { border-bottom: 0; }
 
 /* Linhas e cabeçalho são .row: sem a margem negativa do gutter, ficam dentro do card. */
-.card > .row { margin-left: 0; margin-right: 0; }
 
 /* Card de meta (página Metas). */
 .cartao-meta { padding: 20px; }
@@ -239,10 +238,11 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
 .propriedades dt { color: var(--zn-text-2); font-size: var(--zn-fs-sm); font-weight: 500; line-height: 32px; }
 .propriedades dd { margin: 0; line-height: 32px; }
 
-.filtro-segmentado { display: inline-flex; max-width: 100%; overflow-x: auto; padding: 2px; gap: 2px; border: 1px solid var(--zn-border); border-radius: var(--zn-radius-sm); }
-.filtro-opcao { flex-shrink: 0; padding: var(--zn-space-1) var(--zn-space-3); border: 0; border-radius: calc(var(--zn-radius-sm) - 2px); background: transparent; color: var(--zn-text-2); font-size: var(--zn-fs-sm); font-weight: 500; white-space: nowrap; }
+/* Seletor de período (Figma): grupo com fundo, opção ativa sobre --zn-border. */
+.filtro-segmentado { display: inline-flex; max-width: 100%; overflow-x: auto; padding: var(--zn-space-1); gap: 2px; background: var(--zn-bg-2); border: 1px solid var(--zn-border); border-radius: var(--zn-radius-campo); }
+.filtro-opcao { flex-shrink: 0; padding: var(--zn-space-1) 10px; border: 0; border-radius: var(--zn-radius-botao); background: transparent; color: var(--zn-text-2); font-size: var(--zn-fs-xs); font-weight: 500; white-space: nowrap; transition: color var(--zn-transicao), background-color var(--zn-transicao); }
 .filtro-opcao:hover { color: var(--zn-text); }
-.filtro-opcao[aria-pressed="true"] { background: var(--zn-bg-3); color: var(--zn-text); }
+.filtro-opcao[aria-pressed="true"] { background: var(--zn-border); color: var(--zn-text); }
 
 .pilula { display: inline-block; line-height: 1.5; vertical-align: middle; border-radius: var(--zn-radius-sm); padding: 1px 8px; font-size: var(--zn-fs-xs); font-weight: 500; white-space: nowrap; }
 .pilula-ativa { color: var(--zn-accent-texto); background: var(--zn-accent-suave); }
@@ -250,21 +250,21 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
 .pilula-arquivada { color: var(--zn-text-2); background: var(--zn-hover); }
 
 /* ---------- Dados: KPI, barras, gráfico ---------- */
-/* Cada item tem borda à direita e embaixo; a margem negativa esconde as das pontas,
-   então a mesma marcação serve para 1×4 (lg) e 2×2 (celular). */
-.faixa-kpi { overflow: hidden; }
-.faixa-kpi > .row { margin-right: -1px; margin-bottom: -1px; }
-.faixa-kpi-item { padding: var(--zn-space-5); border-right: 1px solid var(--zn-border); border-bottom: 1px solid var(--zn-border); }
 
 .barra { height: 6px; border-radius: 999px; background: var(--zn-border); overflow: hidden; }
 .barra.destaque { height: 8px; }
 .barra > span { display: block; height: 100%; border-radius: inherit; background: var(--zn-accent); transition: width var(--zn-transicao-dado); }
 .barra > span.atingida { background: var(--zn-success); }
 
-.grafico { display: flex; gap: 2px; height: 140px; border-bottom: 1px solid var(--zn-border); }
-.grafico-coluna { flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0; border: 0; background: transparent; border-radius: calc(var(--zn-radius-sm) - 2px) calc(var(--zn-radius-sm) - 2px) 0 0; }
-.grafico-coluna span { width: 100%; max-width: 24px; min-height: 2px; background: var(--zn-accent); border-radius: calc(var(--zn-radius-sm) - 2px) calc(var(--zn-radius-sm) - 2px) 0 0; }
+.grafico { display: flex; gap: 2px; height: 140px; padding-top: 22px; border-bottom: 1px solid var(--zn-border); }
+@media (min-width: 768px) { .grafico.espacado { gap: var(--zn-space-2); } }
+.grafico-coluna { flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0; border: 0; background: transparent; border-radius: var(--zn-radius-botao) var(--zn-radius-botao) 0 0; }
+.grafico-barra { position: relative; width: 100%; max-width: 24px; min-height: 2px; background: var(--zn-accent-fraco); border-radius: var(--zn-radius-botao) var(--zn-radius-botao) 0 0; }
+.grafico-coluna.atual .grafico-barra { background: var(--zn-accent); }
 .grafico-coluna:hover, .grafico-coluna:focus-visible { background: var(--zn-hover); }
+/* Valor acima da barra no hover/foco (a leitura acessível fica no figcaption). */
+.grafico-valor { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 2px; color: var(--zn-text); font-size: var(--zn-fs-xs); font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--zn-transicao); }
+.grafico-coluna:hover .grafico-valor, .grafico-coluna:focus-visible .grafico-valor { opacity: 1; }
 
 .variacao-acima { color: var(--zn-success); }
 
