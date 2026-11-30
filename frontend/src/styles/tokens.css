@@ -18,6 +18,10 @@
   --zn-radius-sm: 6px;
   --zn-radius-md: 10px;
   --zn-radius-lg: 14px;
+  /* Raios do Figma Make: cards 16, campos 12, botões e chips 8 */
+  --zn-radius-xl: 16px;
+  --zn-radius-campo: 12px;
+  --zn-radius-botao: 8px;
 
   --zn-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 
@@ -26,6 +30,7 @@
   /* Superfícies em camadas */
   --zn-bg-3: color-mix(in srgb, var(--zn-bg-2) 60%, var(--zn-border));
   --zn-hover: color-mix(in srgb, var(--zn-text) 5%, transparent);
+  --zn-hover-borda: color-mix(in srgb, var(--zn-border) 44%, transparent);       /* hover de item/chip */
   --zn-selecionado: color-mix(in srgb, var(--zn-accent) 14%, transparent);
   --zn-overlay: color-mix(in srgb, var(--zn-bg) 75%, transparent);
 
@@ -41,6 +46,11 @@
   --zn-danger-texto: color-mix(in srgb, var(--zn-danger) 80%, white);
 
   --zn-accent-suave: color-mix(in srgb, var(--zn-accent) 12%, transparent);
+  --zn-accent-borda: color-mix(in srgb, var(--zn-accent) 25%, transparent);
+  --zn-success-borda: color-mix(in srgb, var(--zn-success) 25%, transparent);
+  --zn-danger-borda: color-mix(in srgb, var(--zn-danger) 19%, transparent);
+  /* Barras não atuais do gráfico: 75% fica acima de 3:1 contra --zn-bg-2 */
+  --zn-accent-fraco: color-mix(in srgb, var(--zn-accent) 75%, var(--zn-bg-2));
   --zn-success-suave: color-mix(in srgb, var(--zn-success) 12%, transparent);
   --zn-warning-suave: color-mix(in srgb, var(--zn-warning) 12%, transparent);
   --zn-danger-suave: color-mix(in srgb, var(--zn-danger) 12%, transparent);
@@ -49,20 +59,22 @@
   --zn-anel-foco: 0 0 0 2px var(--zn-bg), 0 0 0 4px var(--zn-accent);
 
   /* Layout */
-  --zn-sidebar-largura: 248px;
-  --zn-conteudo-max: 1040px;
+  --zn-sidebar-largura: 232px;
+  --zn-conteudo-max: 1280px;
   --zn-leitura-max: 720px;
   --zn-topo-altura: 56px;
-  --zn-transicao: 120ms ease-out;
+  --zn-transicao: 100ms ease-out;
+  --zn-transicao-dado: 500ms ease-out; /* só a largura das barras de progresso */
 
   /* Tipografia */
   --zn-fs-xs: 0.75rem;
   --zn-fs-sm: 0.8125rem;
-  --zn-fs-base: 0.9375rem;
+  --zn-fs-base: 0.875rem;
   --zn-fs-md: 1rem;
   --zn-fs-lg: 1.25rem;
-  --zn-fs-xl: 1.875rem;
-  --zn-fs-kpi: 2.25rem;
+  --zn-fs-xl: 1.375rem;
+  --zn-fs-kpi: 1.75rem;
+  --zn-fs-destaque: 1.375rem; /* % dos cards de meta, número de card compacto */
 }
 
 /* Mapeamento para o Bootstrap 5 (dark) */

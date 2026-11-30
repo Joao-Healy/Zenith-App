@@ -89,7 +89,7 @@ function Metas() {
       {erro && <ErroCarregamento mensagem={erro} aoTentar={recarregar} />}
 
       {metas?.length === 0 && (
-        <Vazio texto={VAZIO[filtro]}>
+        <Vazio icone="metas" titulo={VAZIO[filtro]}>
           {(filtro === 'ATIVA' || filtro === '') && <Button onClick={abrirNova}>Criar meta</Button>}
         </Vazio>
       )}

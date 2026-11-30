@@ -3,14 +3,17 @@
 /* ---------- Base e tipografia ---------- */
 body { min-width: 320px; font-size: var(--zn-fs-base); line-height: 1.6; }
 
-/* clamp: 24px no celular até o tamanho cheio no desktop, sem media query. */
-h1 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, var(--zn-fs-xl)); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+h1 { font-size: var(--zn-fs-xl); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
 h2 { font-size: var(--zn-fs-lg); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
 h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
 
 .legenda { color: var(--zn-text-2); font-size: var(--zn-fs-sm); font-weight: 500; line-height: 1.5; }
-.numero { font-size: clamp(1.75rem, 1.5rem + 1vw, var(--zn-fs-kpi)); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.numero { font-size: var(--zn-fs-kpi); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .tabular { font-variant-numeric: tabular-nums; }
+.valor-destaque { font-size: var(--zn-fs-destaque); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+/* Rótulo de seção dos cards (SectionLabel do Figma), sem caixa alta (BRAND §4). */
+.rotulo-secao { color: var(--zn-text-2); font-size: var(--zn-fs-xs); font-weight: 600; line-height: 1.4; margin: 0; }
 .text-secondary { color: var(--zn-text-2) !important; }
 
 /* Foco visível em tudo que recebe teclado (§6). */
@@ -22,10 +25,10 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
 .pular-conteudo:focus { transform: none; }
 
 /* ---------- Bootstrap: cartões, botões, formulários ---------- */
-.card { --bs-card-bg: var(--zn-bg-2); --bs-card-border-color: var(--zn-border); --bs-card-border-radius: var(--zn-radius-md); --bs-card-spacer-x: var(--zn-space-5); --bs-card-spacer-y: var(--zn-space-5); }
+.card { --bs-card-bg: var(--zn-bg-2); --bs-card-border-color: var(--zn-border); --bs-card-border-radius: var(--zn-radius-xl); --bs-card-spacer-x: var(--zn-space-5); --bs-card-spacer-y: var(--zn-space-5); }
 .table { --bs-table-bg: transparent; }
 
-.btn { --bs-btn-border-radius: var(--zn-radius-sm); --bs-btn-font-weight: 500; transition: background-color var(--zn-transicao), border-color var(--zn-transicao); }
+.btn { --bs-btn-border-radius: var(--zn-radius-botao); --bs-btn-font-weight: 500; transition: background-color var(--zn-transicao), border-color var(--zn-transicao); }
 /* Branco sobre --zn-accent fica abaixo de 4,5:1; o fundo do botão usa o tom "forte". */
 .btn-primary {
   --bs-btn-bg: var(--zn-accent-forte);
@@ -58,6 +61,23 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
   --bs-btn-active-border-color: var(--zn-border);
 }
 .btn:focus-visible { box-shadow: var(--zn-anel-foco); }
+.btn-sm { --bs-btn-font-size: var(--zn-fs-xs); }
+.btn > svg { flex-shrink: 0; }
+
+/* Botão fantasma (GhostButton do Figma): chips de filtro e ações dos cards. */
+.btn-fantasma {
+  --bs-btn-color: var(--zn-text-2);
+  --bs-btn-border-color: var(--zn-border);
+  --bs-btn-hover-color: var(--zn-text);
+  --bs-btn-hover-bg: var(--zn-hover-borda);
+  --bs-btn-hover-border-color: var(--zn-border);
+  --bs-btn-active-color: var(--zn-accent-texto);
+  --bs-btn-active-bg: var(--zn-accent-suave);
+  --bs-btn-active-border-color: var(--zn-accent-borda);
+  --bs-btn-font-size: var(--zn-fs-xs);
+  display: inline-flex; align-items: center; gap: var(--zn-space-2);
+}
+.btn-fantasma[aria-pressed="true"] { color: var(--zn-accent-texto); background: var(--zn-accent-suave); border-color: var(--zn-accent-borda); }
 
 /* Botão só com ícone (menus ⋯, abrir menu, busca no celular). */
 .botao-icone {
@@ -68,7 +88,7 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
 .botao-icone:hover, .botao-icone[aria-expanded="true"] { background: var(--zn-hover); color: var(--zn-text); }
 .botao-icone.dropdown-toggle::after { display: none; }
 
-.form-control, .form-select { background-color: var(--zn-bg-2); border-color: var(--zn-border); color: var(--zn-text); }
+.form-control, .form-select { background-color: var(--zn-bg-2); border-color: var(--zn-border); color: var(--zn-text); border-radius: var(--zn-radius-campo); }
 .form-control::placeholder { color: var(--zn-text-2); }
 .form-control:focus, .form-select:focus { background-color: var(--zn-bg-2); color: var(--zn-text); border-color: var(--zn-accent); box-shadow: var(--zn-anel-foco); }
 .form-control.is-invalid, .form-select.is-invalid { border-color: var(--zn-danger); }
@@ -96,7 +116,7 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
 .alert-success > svg { color: var(--zn-success); }
 .alert > svg { flex-shrink: 0; margin-top: 3px; }
 
-.modal { --bs-modal-bg: var(--zn-bg-2); --bs-modal-border-color: var(--zn-border); --bs-modal-border-radius: var(--zn-radius-lg); --bs-modal-header-border-color: var(--zn-border); --bs-modal-footer-border-color: var(--zn-border); }
+.modal { --bs-modal-bg: var(--zn-bg-2); --bs-modal-border-color: var(--zn-border); --bs-modal-border-radius: var(--zn-radius-xl); --bs-modal-header-border-color: var(--zn-border); --bs-modal-footer-border-color: var(--zn-border); }
 .offcanvas { --bs-offcanvas-bg: var(--zn-bg-2); --bs-offcanvas-width: var(--zn-sidebar-largura); --bs-offcanvas-border-color: var(--zn-border); }
 .modal-backdrop, .offcanvas-backdrop { background-color: var(--zn-overlay); }
 .modal-backdrop.show, .offcanvas-backdrop.show { opacity: 1; }
@@ -119,7 +139,11 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
 .esqueleto { background: var(--zn-bg-3); border-radius: var(--zn-radius-sm); animation: esqueleto-pulso 1.2s ease-in-out infinite; }
 @keyframes esqueleto-pulso { 50% { opacity: 0.5; } }
 
-.vazio { border: 1px dashed var(--zn-border); border-radius: var(--zn-radius-md); padding: var(--zn-space-6); color: var(--zn-text-2); text-align: center; }
+/* Estado vazio (EmptyState do Figma): ícone num quadrado, título, descrição e uma ação. */
+.vazio { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--zn-space-7) var(--zn-space-4); color: var(--zn-text-2); }
+.vazio-icone { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: var(--zn-space-4); border: 1px solid var(--zn-border); border-radius: var(--zn-radius-xl); color: var(--zn-text-2); }
+.vazio-titulo { color: var(--zn-text); font-size: var(--zn-fs-base); font-weight: 600; margin: 0 0 var(--zn-space-1); }
+.vazio-descricao { max-width: 20rem; font-size: var(--zn-fs-sm); margin: 0; }
 
 /* ---------- Shell: sidebar, barra do celular, conteúdo ---------- */
 .barra-lateral-fixa {
@@ -149,7 +173,7 @@ kbd { background: var(--zn-bg-3); color: var(--zn-text-2); border: 1px solid var
 .item-nav.active > svg { color: var(--zn-accent); }
 .item-nav-texto { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.rotulo-secao { color: var(--zn-text-2); font-size: var(--zn-fs-xs); font-weight: 600; line-height: 1.4; margin: var(--zn-space-5) 0 var(--zn-space-1); padding: 0 var(--zn-space-2); }
+.barra-lateral .rotulo-secao { margin: var(--zn-space-5) 0 var(--zn-space-1); padding: 0 var(--zn-space-2); }
 
 .barra-topo { height: var(--zn-topo-altura); background: var(--zn-bg-2); border-bottom: 1px solid var(--zn-border); }
 .area-conteudo { min-width: 0; }
@@ -212,7 +236,7 @@ kbd { background: var(--zn-bg-3); color: var(--zn-text-2); border: 1px solid var
 
 .barra { height: 6px; border-radius: 999px; background: var(--zn-border); overflow: hidden; }
 .barra.destaque { height: 8px; }
-.barra > span { display: block; height: 100%; border-radius: inherit; background: var(--zn-accent); }
+.barra > span { display: block; height: 100%; border-radius: inherit; background: var(--zn-accent); transition: width var(--zn-transicao-dado); }
 .barra > span.atingida { background: var(--zn-success); }
 
 .grafico { display: flex; gap: 2px; height: 140px; border-bottom: 1px solid var(--zn-border); }

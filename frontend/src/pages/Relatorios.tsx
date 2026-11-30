@@ -64,7 +64,7 @@ function Conteudo({ relatorio }: { relatorio: Relatorio }) {
 
   if (registros.atual === 0 && registros.anterior === 0) {
     return (
-      <Vazio texto={`Ainda não há registros nestes ${dias} dias.`}>
+      <Vazio icone="relatorios" titulo={`Ainda não há registros nestes ${dias} dias.`}>
         <Link to="/metas" className="btn btn-primary">Ir para metas</Link>
       </Vazio>
     )

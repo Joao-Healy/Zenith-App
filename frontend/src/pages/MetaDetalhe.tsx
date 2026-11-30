@@ -67,7 +67,7 @@ function Historico({ registros, unidade, aoEditar, aoExcluir, refTitulo }: Histo
       {registros.length === MAXIMO_NO_HISTORICO && <p className="legenda mb-2">Mostrando os 200 mais recentes.</p>}
 
       {registros.length === 0 ? (
-        <Vazio texto="Nenhum registro ainda. Registre o primeiro acima." />
+        <Vazio titulo="Nenhum registro ainda." descricao="Registre o primeiro acima." />
       ) : (
         <ul className="lista">
           {registros.map((registro) => (
@@ -133,7 +133,7 @@ function Detalhe({ id }: { id: string }) {
     return (
       <>
         <CabecalhoPagina titulo="Meta não encontrada" trilha={[{ texto: 'Metas', para: '/metas' }]} />
-        <Vazio texto="Ela pode ter sido excluída ou o endereço está incorreto.">
+        <Vazio icone="metas" titulo="Ela pode ter sido excluída ou o endereço está incorreto.">
           <Link to="/metas">Voltar para metas</Link>
         </Vazio>
       </>

@@ -32,7 +32,7 @@ function Indicadores({ dados }: { dados: DashboardDados }) {
 function Evolucao({ evolucao }: { evolucao: DashboardDados['evolucao'] }) {
   if (evolucao.length === 0) {
     return (
-      <Vazio texto="Nenhuma meta ativa agora.">
+      <Vazio icone="metas" titulo="Nenhuma meta ativa agora.">
         <Link to="/metas?nova=1" className="btn btn-primary">Criar meta</Link>
       </Vazio>
     )
@@ -45,7 +45,7 @@ function Evolucao({ evolucao }: { evolucao: DashboardDados['evolucao'] }) {
 }
 
 function Recentes({ recentes }: { recentes: DashboardDados['recentes'] }) {
-  if (recentes.length === 0) return <Vazio texto="Nenhum registro ainda. Abra uma meta para registrar o progresso." />
+  if (recentes.length === 0) return <Vazio titulo="Nenhum registro ainda." descricao="Abra uma meta para registrar o progresso." />
   return (
     <>
       <ul className="lista mb-3">
