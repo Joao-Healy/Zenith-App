@@ -100,5 +100,5 @@ export function useGestaoMeta({ aoAlterar, aoExcluir = aoAlterar }: Opcoes) {
     </>
   )
 
-  return { itensMenu, mudarStatus, alerta, modais }
+  return { itensMenu, mudarStatus, editar: setEmEdicao, alerta, modais }
 }

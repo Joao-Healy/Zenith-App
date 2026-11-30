@@ -224,13 +224,12 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
 .lista > li:last-child { border-bottom: 0; }
 
 /* Linhas e cabeçalho são .row: sem a margem negativa do gutter, ficam dentro do card. */
-.card > .row, .lista-metas > .row { margin-left: 0; margin-right: 0; }
-.lista-metas > .linha-meta { padding: var(--zn-space-3) var(--zn-space-4); border-bottom: 1px solid var(--zn-border); }
-.lista-metas > .linha-meta:last-child { border-bottom: 0; }
-.linha-meta { border-radius: var(--zn-radius-sm); transition: background-color var(--zn-transicao); }
-.linha-meta:hover { background: var(--zn-hover); }
-.linha-meta.compacta { padding: var(--zn-space-3); margin: 0 calc(-1 * var(--zn-space-3)); }
-.nome-meta { font-size: var(--zn-fs-base); margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.card > .row { margin-left: 0; margin-right: 0; }
+
+/* Card de meta (página Metas). */
+.cartao-meta { padding: 20px; }
+.nome-cartao { font-size: var(--zn-fs-base); font-weight: 600; overflow-wrap: anywhere; }
+.cartao-meta-rodape { display: flex; align-items: center; gap: var(--zn-space-2); margin-top: var(--zn-space-4); padding-top: var(--zn-space-3); border-top: 1px solid var(--zn-border); }
 
 .link-meta { color: var(--zn-text); text-decoration: none; }
 .link-meta:hover, .link-meta:focus-visible { color: var(--zn-accent); text-decoration: underline; }
@@ -245,7 +244,7 @@ h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
 .filtro-opcao:hover { color: var(--zn-text); }
 .filtro-opcao[aria-pressed="true"] { background: var(--zn-bg-3); color: var(--zn-text); }
 
-.pilula { display: inline-block; line-height: 1.5; vertical-align: middle; border-radius: 999px; padding: 1px 10px; font-size: var(--zn-fs-xs); font-weight: 500; white-space: nowrap; }
+.pilula { display: inline-block; line-height: 1.5; vertical-align: middle; border-radius: var(--zn-radius-sm); padding: 1px 8px; font-size: var(--zn-fs-xs); font-weight: 500; white-space: nowrap; }
 .pilula-ativa { color: var(--zn-accent-texto); background: var(--zn-accent-suave); }
 .pilula-concluida { color: var(--zn-success); background: var(--zn-success-suave); }
 .pilula-arquivada { color: var(--zn-text-2); background: var(--zn-hover); }

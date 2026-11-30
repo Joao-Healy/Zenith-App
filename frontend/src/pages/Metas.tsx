@@ -1,68 +1,44 @@
-import { useCallback, useState } from 'react'
-import type { ReactNode } from 'react'
-import { Button, Card, Col, Row } from 'react-bootstrap'
+import { useState } from 'react'
+import { Button, Col, Row } from 'react-bootstrap'
 import { useSearchParams } from 'react-router-dom'
-import { useAviso } from '../components/useAviso'
 import CabecalhoPagina from '../components/CabecalhoPagina'
+import CartaoMeta from '../components/CartaoMeta'
 import Esqueleto from '../components/Esqueleto'
 import { ErroCarregamento, Vazio } from '../components/Estados'
-import FiltroSegmentado from '../components/FiltroSegmentado'
-import LinhaMeta from '../components/LinhaMeta'
+import Icone from '../components/Icone'
 import MenuAcoes from '../components/MenuAcoes'
 import MetaForm from '../components/MetaForm'
 import ModalFormulario from '../components/ModalFormulario'
+import { useAviso } from '../components/useAviso'
 import { useDados } from '../components/useDados'
 import { useGestaoMeta } from '../components/useGestaoMeta'
 import { criarMeta, listarMetas } from '../services/metas'
 import type { DadosMeta, Meta, StatusMeta } from '../services/metas'
 
-type Filtro = StatusMeta | ''
+type Filtro = StatusMeta | 'TODAS'
 
-const FILTROS = [
+// Ordem do Figma (Todas, Ativas, Concluídas) + Arquivadas, que só o nosso back tem.
+const FILTROS: { valor: Filtro; rotulo: string }[] = [
+  { valor: 'TODAS', rotulo: 'Todas' },
   { valor: 'ATIVA', rotulo: 'Ativas' },
   { valor: 'CONCLUIDA', rotulo: 'Concluídas' },
   { valor: 'ARQUIVADA', rotulo: 'Arquivadas' },
-  { valor: '', rotulo: 'Todas' },
-] as const satisfies readonly { valor: Filtro; rotulo: string }[]
+]
 
-const VAZIO: Record<Filtro, string> = {
-  ATIVA: 'Você ainda não tem metas ativas.',
-  '': 'Você ainda não tem metas ativas.',
-  CONCLUIDA: 'Nenhuma meta concluída.',
-  ARQUIVADA: 'Nenhuma meta arquivada.',
-}
+// Carrega todas as metas uma vez e filtra aqui: dá as contagens do subtítulo e
+// troca de filtro sem nova requisição (como no Figma).
+const carregarTodas = () => listarMetas()
 
-// Cabeçalho das colunas (só a partir de md; no celular cada linha vira um bloco).
-function TituloColunas() {
-  return (
-    <Row className="gx-2 legenda px-3 py-2 border-bottom d-none d-md-flex" aria-hidden="true">
-      <Col md={4}>Nome</Col>
-      <Col md={2}>Categoria</Col>
-      <Col md={2}>Prazo</Col>
-      <Col md>Progresso</Col>
-    </Row>
-  )
-}
-
-function Lista({ metas, menu }: { metas: Meta[]; menu: (meta: Meta) => ReactNode }) {
-  return (
-    <Card>
-      <TituloColunas />
-      <div className="lista-metas">
-        {metas.map((meta) => <LinhaMeta key={meta.id} meta={meta} variante="completa" menu={menu(meta)} />)}
-      </div>
-    </Card>
-  )
-}
+const contar = (metas: Meta[], status: StatusMeta) => metas.filter((m) => m.status === status).length
 
 function Metas() {
-  const [filtro, setFiltro] = useState<Filtro>('ATIVA')
-  const carregar = useCallback(() => listarMetas(filtro || undefined), [filtro])
-  const { dados: metas, erro, carregando, recarregar } = useDados(carregar)
+  const [filtro, setFiltro] = useState<Filtro>('TODAS')
+  const { dados: metas, erro, carregando, recarregar } = useDados(carregarTodas)
   const { avisar } = useAviso()
   const gestao = useGestaoMeta({ aoAlterar: recarregar })
+  const visiveis = metas?.filter((m) => filtro === 'TODAS' || m.status === filtro) ?? []
 
-  // "?nova=1" na URL abre o formulário (vem da sidebar, da visão geral e do cadastro).
+  // "?nova=1" na URL abre o formulário (vem da barra superior, da visão geral e do cadastro).
   const [parametros, setParametros] = useSearchParams()
   const criando = parametros.get('nova') === '1'
   const abrirNova = () => setParametros({ nova: '1' }, { replace: true })
@@ -71,30 +47,59 @@ function Metas() {
   async function criar(dados: DadosMeta) {
     await criarMeta(dados)
     fecharNova()
-    setFiltro('ATIVA') // a meta nova aparece na hora
+    setFiltro('TODAS') // a meta nova aparece na hora
     recarregar()
     avisar('Meta criada.')
   }
 
+  const subtitulo =
+    metas && metas.length > 0
+      ? `${contar(metas, 'ATIVA')} ativas · ${contar(metas, 'CONCLUIDA')} concluídas`
+      : 'Defina e acompanhe seus objetivos de longo prazo'
+
   return (
     <>
-      <CabecalhoPagina titulo="Metas" />
+      <CabecalhoPagina titulo="Metas" subtitulo={subtitulo} />
 
-      <div className="mb-4">
-        <FiltroSegmentado rotulo="Filtrar metas por status" opcoes={FILTROS} valor={filtro} aoMudar={setFiltro} />
-      </div>
+      {metas && metas.length > 0 && (
+        <div role="group" aria-label="Filtrar metas por status" className="d-flex flex-wrap gap-2 mb-4">
+          {FILTROS.map((f) => (
+            <button key={f.valor} type="button" className="btn btn-fantasma btn-sm" aria-pressed={filtro === f.valor} onClick={() => setFiltro(f.valor)}>
+              {f.rotulo}
+            </button>
+          ))}
+        </div>
+      )}
 
       {gestao.alerta}
-      {carregando && <Esqueleto linhas={3} altura={56} />}
+      {carregando && (
+        <Row className="g-3">
+          {[1, 2, 3, 4].map((n) => <Col key={n} lg={6}><Esqueleto linhas={1} altura={180} /></Col>)}
+        </Row>
+      )}
       {erro && <ErroCarregamento mensagem={erro} aoTentar={recarregar} />}
 
       {metas?.length === 0 && (
-        <Vazio icone="metas" titulo={VAZIO[filtro]}>
-          {(filtro === 'ATIVA' || filtro === '') && <Button onClick={abrirNova}>Criar meta</Button>}
+        <Vazio icone="metas" titulo="Nenhuma meta ainda" descricao="As metas direcionam suas ações diárias. Defina uma meta e comece a avançar.">
+          <Button size="sm" className="d-inline-flex align-items-center gap-2" onClick={abrirNova}>
+            <Icone nome="mais" tamanho={13} />
+            Criar sua primeira meta
+          </Button>
         </Vazio>
       )}
-      {metas && metas.length > 0 && (
-        <Lista metas={metas} menu={(meta) => <MenuAcoes rotulo={`Mais ações para ${meta.nome}`} itens={gestao.itensMenu(meta)} />} />
+      {metas && metas.length > 0 && visiveis.length === 0 && <Vazio icone="metas" titulo="Nenhuma meta neste filtro." />}
+      {visiveis.length > 0 && (
+        <Row className="g-3">
+          {visiveis.map((meta) => (
+            <Col key={meta.id} lg={6}>
+              <CartaoMeta
+                meta={meta}
+                aoEditar={() => gestao.editar(meta)}
+                menu={<MenuAcoes rotulo={`Mais ações para ${meta.nome}`} itens={gestao.itensMenu(meta)} />}
+              />
+            </Col>
+          ))}
+        </Row>
       )}
 
       <ModalFormulario titulo="Nova meta" aberto={criando} aoFechar={fecharNova}>
