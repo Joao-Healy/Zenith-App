@@ -20,6 +20,45 @@
   --zn-radius-lg: 14px;
 
   --zn-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+
+  /* Derivados dos oficiais (DESIGN-SPEC §2.1): nenhuma cor nova. */
+
+  /* Superfícies em camadas */
+  --zn-bg-3: color-mix(in srgb, var(--zn-bg-2) 60%, var(--zn-border));
+  --zn-hover: color-mix(in srgb, var(--zn-text) 5%, transparent);
+  --zn-selecionado: color-mix(in srgb, var(--zn-accent) 14%, transparent);
+  --zn-overlay: color-mix(in srgb, var(--zn-bg) 75%, transparent);
+
+  /* Fundos que recebem texto branco: escurecidos para passar de 4,5:1 */
+  --zn-accent-forte: color-mix(in srgb, var(--zn-accent) 85%, black);
+  --zn-accent-forte-hover: color-mix(in srgb, var(--zn-accent) 78%, black);
+  --zn-danger-forte: color-mix(in srgb, var(--zn-danger) 80%, black);
+  --zn-danger-forte-hover: color-mix(in srgb, var(--zn-danger) 72%, black);
+
+  /* Fundos suaves semânticos (pílulas, alertas) */
+  --zn-accent-suave: color-mix(in srgb, var(--zn-accent) 12%, transparent);
+  --zn-success-suave: color-mix(in srgb, var(--zn-success) 12%, transparent);
+  --zn-warning-suave: color-mix(in srgb, var(--zn-warning) 12%, transparent);
+  --zn-danger-suave: color-mix(in srgb, var(--zn-danger) 12%, transparent);
+
+  /* Foco */
+  --zn-anel-foco: 0 0 0 2px var(--zn-bg), 0 0 0 4px var(--zn-accent);
+
+  /* Layout */
+  --zn-sidebar-largura: 248px;
+  --zn-conteudo-max: 1040px;
+  --zn-leitura-max: 720px;
+  --zn-topo-altura: 56px;
+  --zn-transicao: 120ms ease-out;
+
+  /* Tipografia */
+  --zn-fs-xs: 0.75rem;
+  --zn-fs-sm: 0.8125rem;
+  --zn-fs-base: 0.9375rem;
+  --zn-fs-md: 1rem;
+  --zn-fs-lg: 1.25rem;
+  --zn-fs-xl: 1.875rem;
+  --zn-fs-kpi: 2.25rem;
 }
 
 /* Mapeamento para o Bootstrap 5 (dark) */
@@ -38,6 +77,8 @@
   --bs-danger: var(--zn-danger);
   --bs-danger-rgb: 239, 68, 68;
   --bs-link-color: var(--zn-accent);
+  --bs-link-color-rgb: 79, 124, 255;
+  --bs-link-hover-color-rgb: 138, 168, 255;
   --bs-card-bg: var(--zn-bg-2);
   --bs-card-border-color: var(--zn-border);
 }
