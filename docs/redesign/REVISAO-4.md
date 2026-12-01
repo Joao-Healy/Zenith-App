@@ -1,7 +1,7 @@
 # Revisão 4 — front alinhado ao Figma Make (`feature/redesign-front`)
 
 Revisor: agente revisor (rodada 4). Diff revisado: `git diff 414f4c9..HEAD -- frontend`, com 8 commits (`524fd82`..`8acff96`), 37 arquivos, +894/−582.
-Referências: `docs/redesign/FIGMA-DELTA.md` (com a §4 "Não adotado") e o protótipo `docs/redesign/figma-make/App.tsx`.
+Referências: `docs/redesign/FIGMA-DELTA.md` (com a §4 "Não adotado") e o protótipo do Figma Make (fora do repositório: `git show acd8b77:docs/redesign/figma-make/App.tsx`).
 
 Como testei:
 - **Protótipo:** rodei o `App.tsx` de verdade (React + Tailwind + Babel num servidor local temporário, já desligado) e comparei com o app tela a tela.

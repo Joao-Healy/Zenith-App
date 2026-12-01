@@ -1,6 +1,6 @@
 # FIGMA-DELTA — o que mudar para ficar fiel ao Figma Make
 
-Compara o protótipo **Figma Make "ZENITH-UI-Design"** (`docs/redesign/figma-make/App.tsx` + imagens `image.png`, `image-1.png`, `image-2.png`, `1000033655.png`) com o que está implementado em `frontend/src` na branch `feature/redesign-front` (commits `c423677`..`414f4c9`). O Figma é o guia visual oficial. Quando ele conflita com CLAUDE.md/BRAND.md (rota real, sem mock, sem gamificação, paleta, stack), **vence o projeto** e o conflito vai para a §4.
+Compara o protótipo **Figma Make "ZENITH-UI-Design"** (`App.tsx`, fora do repositório: `git show acd8b77:docs/redesign/figma-make/App.tsx`; + imagens `image.png`, `image-1.png`, `image-2.png`, `1000033655.png`) com o que está implementado em `frontend/src` na branch `feature/redesign-front` (commits `c423677`..`414f4c9`). O Figma é o guia visual oficial. Quando ele conflita com CLAUDE.md/BRAND.md (rota real, sem mock, sem gamificação, paleta, stack), **vence o projeto** e o conflito vai para a §4.
 
 Fontes no Figma:
 - `App.tsx`: **versão atual**. Inter em tudo, paleta oficial + `purple`/`cyan`, Tailwind inline, dados fixos.
