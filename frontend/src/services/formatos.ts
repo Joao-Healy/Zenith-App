@@ -8,8 +8,10 @@ export const formatarValor = (valor: number, unidade: string | null) =>
 // "2026-11-29" -> "29/11/2026". Sem Date: evita o dia mudar por causa do fuso.
 export const formatarDia = (dia: string) => dia.split('-').reverse().join('/')
 
-// Hoje no relógio do usuário, no formato do <input type="date">.
-export const hojeLocal = () => new Date().toLocaleDateString('en-CA')
+// "Hoje" no mesmo fuso que a API usa (backend/src/config/regras.ts, FUSO_HORARIO), no
+// formato do <input type="date">. Com o fuso do navegador, quem está à frente de Brasília
+// recebia a data de amanhã e a API recusava: "A data não pode ser futura." (400).
+export const hojeLocal = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
 
 // "Domingo, 30 de novembro" (data de hoje no navegador).
 export function hojePorExtenso() {
