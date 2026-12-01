@@ -1,0 +1,103 @@
+/* Tokens oficiais do BRAND.md §3. Cores só são escritas aqui. */
+:root {
+  --zn-bg: #0F1115;
+  --zn-bg-2: #171A21;
+  --zn-border: #252933;
+  --zn-text: #F5F7FA;
+  --zn-text-2: #9BA3AF;
+  --zn-accent: #4F7CFF;
+  --zn-success: #10B981;
+  --zn-warning: #F59E0B;
+  --zn-danger: #EF4444;
+
+  --zn-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --zn-space-1: 4px;  --zn-space-2: 8px;  --zn-space-3: 12px;
+  --zn-space-4: 16px; --zn-space-5: 24px; --zn-space-6: 32px; --zn-space-7: 48px;
+
+  --zn-radius-sm: 6px;
+  --zn-radius-md: 10px;
+  --zn-radius-lg: 14px;
+  /* Raios do Figma Make: cards 16, campos 12, botões e chips 8 */
+  --zn-radius-xl: 16px;
+  --zn-radius-campo: 12px;
+  --zn-radius-botao: 8px;
+
+  --zn-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+
+  /* Derivados dos oficiais (DESIGN-SPEC §2.1): nenhuma cor nova. */
+
+  /* Superfícies em camadas */
+  --zn-bg-3: color-mix(in srgb, var(--zn-bg-2) 60%, var(--zn-border));
+  --zn-hover: color-mix(in srgb, var(--zn-text) 5%, transparent);
+  --zn-hover-borda: color-mix(in srgb, var(--zn-border) 44%, transparent);       /* hover de item/chip */
+  --zn-selecionado: color-mix(in srgb, var(--zn-accent) 14%, transparent);
+  --zn-overlay: color-mix(in srgb, var(--zn-bg) 75%, transparent);
+
+  /* Fundos que recebem texto branco: escurecidos para passar de 4,5:1 */
+  --zn-accent-forte: color-mix(in srgb, var(--zn-accent) 85%, black);
+  --zn-accent-forte-hover: color-mix(in srgb, var(--zn-accent) 78%, black);
+  --zn-danger-forte: color-mix(in srgb, var(--zn-danger) 80%, black);
+  --zn-danger-forte-hover: color-mix(in srgb, var(--zn-danger) 72%, black);
+
+  /* Fundos suaves semânticos (pílulas, alertas) */
+  /* Texto sobre os fundos suaves/menu: mais claro para passar de 4,5:1 */
+  --zn-accent-texto: color-mix(in srgb, var(--zn-accent) 75%, white);
+  --zn-danger-texto: color-mix(in srgb, var(--zn-danger) 80%, white);
+
+  --zn-accent-suave: color-mix(in srgb, var(--zn-accent) 12%, transparent);
+  --zn-accent-borda: color-mix(in srgb, var(--zn-accent) 25%, transparent);
+  --zn-success-borda: color-mix(in srgb, var(--zn-success) 25%, transparent);
+  --zn-danger-borda: color-mix(in srgb, var(--zn-danger) 19%, transparent);
+  /* Barras não atuais do gráfico: 75% fica acima de 3:1 contra --zn-bg-2 */
+  --zn-accent-fraco: color-mix(in srgb, var(--zn-accent) 75%, var(--zn-bg-2));
+  --zn-success-suave: color-mix(in srgb, var(--zn-success) 12%, transparent);
+  --zn-warning-suave: color-mix(in srgb, var(--zn-warning) 12%, transparent);
+  --zn-danger-suave: color-mix(in srgb, var(--zn-danger) 12%, transparent);
+
+  /* Foco */
+  --zn-anel-foco: 0 0 0 2px var(--zn-bg), 0 0 0 4px var(--zn-accent);
+
+  /* Layout */
+  --zn-sidebar-largura: 232px;
+  --zn-conteudo-max: 1280px;
+  --zn-leitura-max: 720px;
+  --zn-topo-altura: 56px;
+  --zn-transicao: 100ms ease-out;
+  --zn-transicao-dado: 500ms ease-out; /* só a largura das barras de progresso */
+
+  /* Tipografia */
+  --zn-fs-xs: 0.75rem;
+  --zn-fs-sm: 0.8125rem;
+  --zn-fs-base: 0.875rem;
+  --zn-fs-md: 1rem;
+  --zn-fs-lg: 1.25rem;
+  --zn-fs-xl: 1.375rem;
+  --zn-fs-kpi: 1.75rem;
+  --zn-fs-marca: 1.875rem;   /* título do painel das telas de entrada */
+  --zn-fs-destaque: 1.375rem; /* % dos cards de meta, número de card compacto */
+}
+
+/* Mapeamento para o Bootstrap 5 (dark) */
+:root, [data-bs-theme="dark"] {
+  --bs-body-bg: var(--zn-bg);
+  --bs-body-color: var(--zn-text);
+  --bs-body-font-family: var(--zn-font);
+  --bs-secondary-color: var(--zn-text-2);
+  --bs-border-color: var(--zn-border);
+  --bs-primary: var(--zn-accent);
+  --bs-primary-rgb: 79, 124, 255;
+  --bs-success: var(--zn-success);
+  --bs-success-rgb: 16, 185, 129;
+  --bs-warning: var(--zn-warning);
+  --bs-warning-rgb: 245, 158, 11;
+  --bs-danger: var(--zn-danger);
+  --bs-danger-rgb: 239, 68, 68;
+  --bs-link-color: var(--zn-accent);
+  --bs-link-color-rgb: 79, 124, 255;
+  --bs-link-hover-color-rgb: 138, 168, 255; /* = --zn-accent com ~30% de branco */
+  --bs-card-bg: var(--zn-bg-2);
+  --bs-card-border-color: var(--zn-border);
+}
+
+body { background: var(--zn-bg); color: var(--zn-text); font-family: var(--zn-font); }

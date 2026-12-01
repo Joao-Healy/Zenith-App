@@ -1,0 +1,76 @@
+@base = http://localhost:3000
+
+@senha = SenhaForte123
+
+### cadastra
+# @name caso1
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "R",
+  "email": "rel+teste@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### login
+# @name caso2
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "rel+teste@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### conta sem dados
+# @name caso3
+GET {{base}}/relatorios
+Authorization: Bearer {{caso2.response.body.token}}
+
+### cria meta
+# @name caso4
+POST {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Ler",
+  "categoria": "ESTUDOS",
+  "valorAlvo": 100,
+  "unidade": "páginas"
+}
+
+### registra
+# @name caso5
+POST {{base}}/metas/{{caso4.response.body.id}}/registros
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "valor": 12
+}
+
+### 7 dias
+# @name caso6
+GET {{base}}/relatorios?dias=7
+Authorization: Bearer {{caso2.response.body.token}}
+
+### 30 dias
+# @name caso7
+GET {{base}}/relatorios?dias=30
+Authorization: Bearer {{caso2.response.body.token}}
+
+### 90 dias, em menos de 2 s
+# @name caso8
+GET {{base}}/relatorios?dias=90
+Authorization: Bearer {{caso2.response.body.token}}
+
+### período inválido (400)
+# @name caso9
+GET {{base}}/relatorios?dias=15
+Authorization: Bearer {{caso2.response.body.token}}
+
+### sem token (401)
+# @name caso10
+GET {{base}}/relatorios

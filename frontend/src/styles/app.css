@@ -1,0 +1,329 @@
+/* Ajustes do Bootstrap e componentes do Zenith (BRAND.md + DESIGN-SPEC). Só var(--zn-*). */
+
+/* ---------- Base e tipografia ---------- */
+body { min-width: 320px; font-size: var(--zn-fs-base); line-height: 1.6; }
+
+h1 { font-size: var(--zn-fs-xl); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+h2 { font-size: var(--zn-fs-lg); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+h3 { font-size: var(--zn-fs-md); font-weight: 600; line-height: 1.4; }
+
+.legenda { color: var(--zn-text-2); font-size: var(--zn-fs-sm); font-weight: 500; line-height: 1.5; }
+.numero { font-size: var(--zn-fs-kpi); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tabular { font-variant-numeric: tabular-nums; }
+.valor-destaque { font-size: var(--zn-fs-destaque); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+/* Rótulo de seção dos cards (SectionLabel do Figma), sem caixa alta (BRAND §4). */
+.rotulo-secao { color: var(--zn-text-2); font-size: var(--zn-fs-xs); font-weight: 600; line-height: 1.4; margin: 0; }
+.text-secondary { color: var(--zn-text-2) !important; }
+
+/* Foco visível em tudo que recebe teclado (§6). */
+:focus-visible { outline: none; box-shadow: var(--zn-anel-foco); }
+.form-control:focus-visible, .form-select:focus-visible { box-shadow: var(--zn-anel-foco); }
+
+/* Usado junto com .btn .btn-primary: só aparece ao receber foco. */
+.pular-conteudo { position: absolute; left: var(--zn-space-4); top: var(--zn-space-4); z-index: 1100; transform: translateY(-200%); }
+.pular-conteudo:focus { transform: none; }
+
+/* ---------- Bootstrap: cartões, botões, formulários ---------- */
+.card { --bs-card-bg: var(--zn-bg-2); --bs-card-border-color: var(--zn-border); --bs-card-border-radius: var(--zn-radius-xl); --bs-card-spacer-x: var(--zn-space-5); --bs-card-spacer-y: var(--zn-space-5); }
+.table { --bs-table-bg: transparent; }
+
+.btn { --bs-btn-border-radius: var(--zn-radius-botao); --bs-btn-font-weight: 500; transition: background-color var(--zn-transicao), border-color var(--zn-transicao); }
+/* Branco sobre --zn-accent fica abaixo de 4,5:1; o fundo do botão usa o tom "forte". */
+.btn-primary {
+  --bs-btn-bg: var(--zn-accent-forte);
+  --bs-btn-border-color: var(--zn-accent-forte);
+  --bs-btn-hover-bg: var(--zn-accent-forte-hover);
+  --bs-btn-hover-border-color: var(--zn-accent-forte-hover);
+  --bs-btn-active-bg: var(--zn-accent-forte-hover);
+  --bs-btn-active-border-color: var(--zn-accent-forte-hover);
+  --bs-btn-disabled-bg: var(--zn-accent-forte);
+  --bs-btn-disabled-border-color: var(--zn-accent-forte);
+}
+.btn-danger {
+  --bs-btn-bg: var(--zn-danger-forte);
+  --bs-btn-border-color: var(--zn-danger-forte);
+  --bs-btn-hover-bg: var(--zn-danger-forte-hover);
+  --bs-btn-hover-border-color: var(--zn-danger-forte-hover);
+  --bs-btn-active-bg: var(--zn-danger-forte-hover);
+  --bs-btn-active-border-color: var(--zn-danger-forte-hover);
+  --bs-btn-disabled-bg: var(--zn-danger-forte);
+  --bs-btn-disabled-border-color: var(--zn-danger-forte);
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--zn-text);
+  --bs-btn-border-color: var(--zn-border);
+  --bs-btn-hover-color: var(--zn-text);
+  --bs-btn-hover-bg: var(--zn-hover);
+  --bs-btn-hover-border-color: var(--zn-border);
+  --bs-btn-active-color: var(--zn-text);
+  --bs-btn-active-bg: var(--zn-bg-3);
+  --bs-btn-active-border-color: var(--zn-border);
+}
+.btn:focus-visible { box-shadow: var(--zn-anel-foco); }
+.btn-sm { --bs-btn-font-size: var(--zn-fs-xs); }
+.btn > svg { flex-shrink: 0; }
+
+/* Botão fantasma (GhostButton do Figma): chips de filtro e ações dos cards. */
+.btn-fantasma {
+  --bs-btn-color: var(--zn-text-2);
+  --bs-btn-border-color: var(--zn-border);
+  --bs-btn-hover-color: var(--zn-text);
+  --bs-btn-hover-bg: var(--zn-hover-borda);
+  --bs-btn-hover-border-color: var(--zn-border);
+  --bs-btn-active-color: var(--zn-accent-texto);
+  --bs-btn-active-bg: var(--zn-accent-suave);
+  --bs-btn-active-border-color: var(--zn-accent-borda);
+  --bs-btn-font-size: var(--zn-fs-xs);
+  display: inline-flex; align-items: center; gap: var(--zn-space-2);
+}
+.btn-fantasma[aria-pressed="true"] { color: var(--zn-accent-texto); background: var(--zn-accent-suave); border-color: var(--zn-accent-borda); }
+
+/* Botão só com ícone (menus ⋯, abrir menu, busca no celular). */
+.botao-icone {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--zn-radius-sm);
+  background: transparent; color: var(--zn-text-2);
+}
+.botao-icone:hover, .botao-icone[aria-expanded="true"] { background: var(--zn-hover); color: var(--zn-text); }
+.botao-icone.dropdown-toggle::after { display: none; }
+
+.form-control, .form-select { background-color: var(--zn-bg-2); border-color: var(--zn-border); color: var(--zn-text); border-radius: var(--zn-radius-campo); }
+.form-control::placeholder { color: var(--zn-text-2); }
+.form-control:focus, .form-select:focus { background-color: var(--zn-bg-2); color: var(--zn-text); border-color: var(--zn-accent); box-shadow: var(--zn-anel-foco); }
+.form-control.is-invalid, .form-select.is-invalid { border-color: var(--zn-danger); }
+.invalid-feedback { color: var(--zn-danger); }
+.form-text { color: var(--zn-text-2); }
+
+/* Senha com botão "Mostrar" dentro do campo. */
+.campo-senha { position: relative; }
+.campo-senha .form-control { padding-right: 6.5rem; }
+/* O ícone de erro do Bootstrap ficaria por baixo do botão "Mostrar": o erro já aparece em texto. */
+.campo-senha .form-control.is-invalid { background-image: none; }
+.campo-senha-botao {
+  position: absolute; right: var(--zn-space-1); top: 50%; transform: translateY(-50%);
+  display: inline-flex; align-items: center; gap: var(--zn-space-1);
+  height: 36px; padding: 0 var(--zn-space-2); border: 0; border-radius: var(--zn-radius-sm);
+  background: transparent; color: var(--zn-text-2); font-size: var(--zn-fs-sm); font-weight: 500;
+}
+.campo-senha-botao:hover { background: var(--zn-hover); color: var(--zn-text); }
+
+/* ---------- Alertas, modais, menus, avisos ---------- */
+.alert { --bs-alert-color: var(--zn-text); --bs-alert-border-color: transparent; border-left-width: 3px; display: flex; gap: var(--zn-space-2); align-items: flex-start; }
+.alert-danger { --bs-alert-bg: var(--zn-danger-suave); border-left-color: var(--zn-danger); }
+.alert-warning { --bs-alert-bg: var(--zn-warning-suave); border-left-color: var(--zn-warning); }
+.alert-success { --bs-alert-bg: var(--zn-success-suave); border-left-color: var(--zn-success); }
+.alert-danger > svg { color: var(--zn-danger); }
+.alert-warning > svg { color: var(--zn-warning); }
+.alert-success > svg { color: var(--zn-success); }
+.alert > svg { flex-shrink: 0; margin-top: 3px; }
+
+.modal { --bs-modal-bg: var(--zn-bg-2); --bs-modal-border-color: var(--zn-border); --bs-modal-border-radius: var(--zn-radius-xl); --bs-modal-header-border-color: var(--zn-border); --bs-modal-footer-border-color: var(--zn-border); }
+.modal-backdrop { background-color: var(--zn-overlay); }
+.modal-backdrop.show { opacity: 1; }
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--zn-bg-3); --bs-dropdown-border-color: var(--zn-border); --bs-dropdown-border-radius: var(--zn-radius-md);
+  --bs-dropdown-link-color: var(--zn-text); --bs-dropdown-link-hover-bg: var(--zn-hover); --bs-dropdown-link-hover-color: var(--zn-text);
+  --bs-dropdown-link-active-bg: var(--zn-selecionado); --bs-dropdown-link-active-color: var(--zn-text);
+  --bs-dropdown-divider-bg: var(--zn-border); --bs-dropdown-font-size: var(--zn-fs-base);
+}
+.dropdown-item.perigo { color: var(--zn-danger-texto); }
+
+/* Aviso: centralizado no celular, canto direito a partir de sm (576px). */
+.aviso-container { bottom: 0; left: 50%; transform: translateX(-50%); }
+@media (min-width: 576px) { .aviso-container { left: auto; right: 0; transform: none; } }
+.aviso { --bs-toast-bg: var(--zn-bg-3); --bs-toast-border-color: var(--zn-border); --bs-toast-color: var(--zn-text); --bs-toast-max-width: 360px; }
+.aviso svg { color: var(--zn-success); flex-shrink: 0; }
+
+/* ---------- Estados ---------- */
+.esqueleto { background: var(--zn-bg-3); border-radius: var(--zn-radius-sm); animation: esqueleto-pulso 1.2s ease-in-out infinite; }
+@keyframes esqueleto-pulso { 50% { opacity: 0.5; } }
+
+/* Estado vazio (EmptyState do Figma): ícone num quadrado, título, descrição e uma ação. */
+.vazio { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--zn-space-7) var(--zn-space-4); color: var(--zn-text-2); }
+.vazio-icone { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: var(--zn-space-4); border: 1px solid var(--zn-border); border-radius: var(--zn-radius-xl); color: var(--zn-text-2); }
+.vazio-titulo { color: var(--zn-text); font-size: var(--zn-fs-base); font-weight: 600; margin: 0 0 var(--zn-space-1); }
+.vazio-descricao { max-width: 20rem; font-size: var(--zn-fs-sm); margin: 0; }
+
+/* ---------- Shell: sidebar, barra superior, barra inferior, conteúdo ---------- */
+.barra-lateral-fixa {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; flex-shrink: 0;
+  width: var(--zn-sidebar-largura); background: var(--zn-bg-2); border-right: 1px solid var(--zn-border);
+}
+.barra-lateral { display: flex; flex-direction: column; width: 100%; min-height: 100%; }
+.barra-lateral-topo { display: flex; align-items: center; height: var(--zn-topo-altura); padding: 0 20px; border-bottom: 1px solid var(--zn-border); flex-shrink: 0; }
+.barra-lateral-nav { display: flex; flex-direction: column; gap: 2px; padding: var(--zn-space-4) var(--zn-space-3); }
+.barra-lateral-divisoria { display: flex; flex-direction: column; gap: 2px; margin-top: var(--zn-space-2); padding-top: var(--zn-space-4); border-top: 1px solid var(--zn-border); }
+.barra-lateral-rodape { margin-top: auto; padding: var(--zn-space-3); border-top: 1px solid var(--zn-border); }
+
+.item-nav {
+  display: flex; align-items: center; gap: var(--zn-space-3); width: 100%;
+  padding: var(--zn-space-2) var(--zn-space-3); border: 0; border-radius: var(--zn-radius-campo);
+  background: transparent; color: var(--zn-text-2); font-size: var(--zn-fs-sm); font-weight: 400; text-decoration: none; text-align: left;
+  transition: background-color var(--zn-transicao), color var(--zn-transicao);
+}
+.item-nav:hover { background: var(--zn-hover-borda); color: var(--zn-text); }
+/* Ativo: texto e ícone em --zn-accent-texto (o accent puro sobre o fundo ativo fica abaixo de 4,5:1). */
+.item-nav.active { background: var(--zn-selecionado); color: var(--zn-accent-texto); font-weight: 500; }
+.item-nav-texto { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.barra-topo {
+  position: sticky; top: 0; z-index: 1020; display: flex; align-items: center; gap: var(--zn-space-3);
+  height: var(--zn-topo-altura); padding: 0 var(--zn-space-4); background: var(--zn-bg); border-bottom: 1px solid var(--zn-border);
+}
+.barra-topo-secao { color: var(--zn-text-2); font-size: var(--zn-fs-base); font-weight: 600; }
+.botao-icone-primario { background: var(--zn-accent-forte); color: var(--zn-text); }
+.botao-icone-primario:hover { background: var(--zn-accent-forte-hover); color: var(--zn-text); }
+
+.nav-inferior {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030; display: flex;
+  padding-bottom: env(safe-area-inset-bottom); background: var(--zn-bg-2); border-top: 1px solid var(--zn-border);
+}
+.nav-inferior-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: var(--zn-topo-altura); color: var(--zn-text-2); font-size: var(--zn-fs-xs); font-weight: 500; text-decoration: none;
+}
+.nav-inferior-item:hover { color: var(--zn-text); }
+.nav-inferior-item.active { color: var(--zn-accent-texto); }
+
+/* Logo (Figma Make): marca + "ZENITH" espaçado, sempre na cor do texto. */
+.logo-lateral { display: inline-flex; align-items: center; gap: 10px; color: var(--zn-text); text-decoration: none; }
+.logo-lateral:hover { color: var(--zn-text); }
+.logo-lateral .logo-palavra { font-size: var(--zn-fs-xs); font-weight: 700; letter-spacing: 0.25em; }
+.logo-completo { display: flex; flex-direction: column; align-items: center; gap: var(--zn-space-3); color: var(--zn-text); }
+.logo-completo .logo-palavra { font-size: var(--zn-fs-lg); font-weight: 700; letter-spacing: 0.3em; margin-right: -0.3em; }
+.marca-zenith { flex-shrink: 0; display: block; }
+
+.area-conteudo { min-width: 0; }
+.conteudo { padding: 20px var(--zn-space-4) 96px; }
+.conteudo-largura { max-width: var(--zn-conteudo-max); }
+.pagina-leitura { max-width: var(--zn-leitura-max); }
+
+.cabecalho-pagina { margin-bottom: var(--zn-space-6); }
+.voltar { display: inline-flex; align-items: center; gap: var(--zn-space-1); margin-bottom: var(--zn-space-5); color: var(--zn-text-2); font-size: var(--zn-fs-sm); text-decoration: none; }
+.voltar:hover { color: var(--zn-text); }
+
+@media (min-width: 992px) {
+  .barra-topo { padding: 0 var(--zn-space-6); }
+  .conteudo { padding: 20px var(--zn-space-6) var(--zn-space-6); }
+}
+
+/* Alvos de toque de 44px abaixo do breakpoint lg do Bootstrap (§6). */
+@media (max-width: 991.98px) {
+  .item-nav, .botao-icone, .filtro-opcao, .btn-sm { min-height: 44px; }
+  .btn-sm { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; }
+  .btn-close { min-width: 44px; min-height: 44px; }
+  .botao-icone { width: 44px; }
+  .form-control, .form-select { font-size: var(--zn-fs-md); }
+  /* O aviso fica acima da barra de navegação inferior. */
+  .aviso-container { bottom: calc(var(--zn-topo-altura) + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- Listas, propriedades, filtros ---------- */
+.lista { list-style: none; padding: 0; margin: 0; }
+.lista > li { padding: var(--zn-space-3) 0; border-bottom: 1px solid var(--zn-border); }
+.lista > li:last-child { border-bottom: 0; }
+
+/* Linhas e cabeçalho são .row: sem a margem negativa do gutter, ficam dentro do card. */
+
+/* Card de meta (página Metas). */
+.cartao-meta { padding: 20px; }
+.nome-cartao { font-size: var(--zn-fs-base); font-weight: 600; overflow-wrap: anywhere; }
+.cartao-meta-rodape { display: flex; align-items: center; gap: var(--zn-space-2); margin-top: var(--zn-space-4); padding-top: var(--zn-space-3); border-top: 1px solid var(--zn-border); }
+
+.link-meta { color: var(--zn-text); text-decoration: none; }
+.link-meta:hover, .link-meta:focus-visible { color: var(--zn-accent); text-decoration: underline; }
+
+.propriedades { display: grid; grid-template-columns: 140px 1fr; row-gap: var(--zn-space-1); margin-bottom: var(--zn-space-6); }
+.propriedade { display: contents; }
+.propriedades dt { color: var(--zn-text-2); font-size: var(--zn-fs-sm); font-weight: 500; line-height: 32px; }
+.propriedades dd { margin: 0; line-height: 32px; }
+
+/* Seletor de período (Figma): grupo com fundo, opção ativa sobre --zn-border. */
+.filtro-segmentado { display: inline-flex; max-width: 100%; overflow-x: auto; padding: var(--zn-space-1); gap: 2px; background: var(--zn-bg-2); border: 1px solid var(--zn-border); border-radius: var(--zn-radius-campo); }
+.filtro-opcao { flex-shrink: 0; padding: var(--zn-space-1) 10px; border: 0; border-radius: var(--zn-radius-botao); background: transparent; color: var(--zn-text-2); font-size: var(--zn-fs-xs); font-weight: 500; white-space: nowrap; transition: color var(--zn-transicao), background-color var(--zn-transicao); }
+.filtro-opcao:hover { color: var(--zn-text); }
+.filtro-opcao[aria-pressed="true"] { background: var(--zn-border); color: var(--zn-text); }
+
+.pilula { display: inline-block; line-height: 1.5; vertical-align: middle; border-radius: var(--zn-radius-sm); padding: 1px 8px; font-size: var(--zn-fs-xs); font-weight: 500; white-space: nowrap; }
+.pilula-ativa { color: var(--zn-accent-texto); background: var(--zn-accent-suave); }
+.pilula-concluida { color: var(--zn-success); background: var(--zn-success-suave); }
+.pilula-arquivada { color: var(--zn-text-2); background: var(--zn-hover); }
+
+/* ---------- Dados: KPI, barras, gráfico ---------- */
+
+.barra { height: 6px; border-radius: 999px; background: var(--zn-border); overflow: hidden; }
+.barra.destaque { height: 6px; }
+.barra > span { display: block; height: 100%; border-radius: inherit; background: var(--zn-accent); transition: width var(--zn-transicao-dado); }
+.barra > span.atingida { background: var(--zn-success); }
+
+.grafico { display: flex; gap: 2px; height: 140px; padding-top: 22px; border-bottom: 1px solid var(--zn-border); }
+@media (min-width: 768px) { .grafico.espacado { gap: var(--zn-space-2); } }
+.grafico-coluna { flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0; border: 0; background: transparent; border-radius: var(--zn-radius-botao) var(--zn-radius-botao) 0 0; }
+.grafico-barra { position: relative; width: 100%; max-width: 24px; min-height: 2px; background: var(--zn-accent-fraco); border-radius: var(--zn-radius-botao) var(--zn-radius-botao) 0 0; }
+.grafico-coluna.atual .grafico-barra { background: var(--zn-accent); }
+.grafico-coluna:hover, .grafico-coluna:focus-visible { background: var(--zn-hover); }
+/* Valor acima da barra no hover/foco (a leitura acessível fica no figcaption). */
+.grafico-valor { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 2px; color: var(--zn-text); font-size: var(--zn-fs-xs); font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--zn-transicao); }
+.grafico-coluna:hover .grafico-valor, .grafico-coluna:focus-visible .grafico-valor { opacity: 1; }
+
+.variacao-acima { color: var(--zn-success); }
+
+/* ---------- Autenticação (Figma Make) ---------- */
+.tela-auth { min-height: 100vh; }
+.painel-marca { flex: 0 0 400px; width: 400px; padding: var(--zn-space-7); background: var(--zn-bg-2); border-right: 1px solid var(--zn-border); }
+.painel-marca-titulo { font-size: var(--zn-fs-marca); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+.caixa-check { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; border-radius: 4px; background: var(--zn-success-suave); border: 1px solid var(--zn-success-borda); color: var(--zn-success); }
+.form-auth { width: 100%; max-width: 380px; }
+.form-auth .form-label { color: var(--zn-text-2); font-size: var(--zn-fs-xs); font-weight: 500; margin-bottom: 6px; }
+/* Estilo de campo do Figma Make em todo o app (raio já vem de --zn-radius-campo). */
+.form-control { padding: 10px 14px; }
+.form-select { padding: 10px 2.25rem 10px 14px; }
+.form-auth .form-control { font-size: var(--zn-fs-md); }
+.campo-senha .form-control.form-control { padding-right: 6.5rem; }
+.form-auth .btn[type="submit"] { padding: 11px; border-radius: var(--zn-radius-campo); font-size: var(--zn-fs-base); font-weight: 600; }
+.form-auth .invalid-feedback { font-size: var(--zn-fs-xs); }
+.alerta-compacto { font-size: var(--zn-fs-xs); padding: var(--zn-space-2) var(--zn-space-3); --bs-alert-border-color: var(--zn-danger-borda); }
+.rodape-auth { margin: var(--zn-space-5) 0 0; text-align: center; color: var(--zn-text-2); font-size: var(--zn-fs-sm); }
+.link-auth { color: var(--zn-accent-texto); font-weight: 500; text-decoration: none; transition: opacity var(--zn-transicao); }
+.link-auth:hover { color: var(--zn-accent-texto); opacity: 0.8; }
+@media (min-width: 992px) { .form-auth .form-control { font-size: var(--zn-fs-base); } }
+
+/* ---------- Paleta de comandos ---------- */
+@media (min-width: 576px) { .paleta .modal-dialog { margin-top: 12vh; } }
+.paleta-busca { border: 0; border-bottom: 1px solid var(--zn-border); border-radius: 0; padding: var(--zn-space-4); background: transparent; }
+.paleta-busca:focus { box-shadow: none; border-color: var(--zn-border); background: transparent; }
+.paleta-lista { max-height: 50vh; overflow-y: auto; padding: var(--zn-space-2); margin: 0; list-style: none; }
+.paleta-opcao { display: flex; align-items: center; gap: var(--zn-space-2); padding: var(--zn-space-2) var(--zn-space-3); border-radius: var(--zn-radius-sm); cursor: pointer; }
+.paleta-opcao[aria-selected="true"] { background: var(--zn-selecionado); }
+
+/* ---------- Movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+#conteudo:focus { box-shadow: none; }
+.min-w-0 { min-width: 0; }
+
+/* ---------- Visão geral (Figma Make) ---------- */
+.kpi-compacto { flex-direction: row; align-items: center; gap: var(--zn-space-3); padding: 14px; }
+.pilula-neutra { color: var(--zn-text-2); background: var(--zn-hover-borda); border-radius: var(--zn-radius-sm); padding: 1px 8px; }
+.link-discreto { display: inline-flex; align-items: center; gap: var(--zn-space-1); color: var(--zn-text-2); font-size: var(--zn-fs-sm); text-decoration: none; transition: color var(--zn-transicao); }
+.link-discreto:hover { color: var(--zn-accent-texto); }
+.lista-resumo { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--zn-space-4); }
+.nome-resumo { font-size: var(--zn-fs-sm); font-weight: 500; }
+.percentual-resumo { font-size: var(--zn-fs-sm); font-weight: 700; }
+.icone-caixa { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 32px; height: 24px; border-radius: var(--zn-radius-sm); background: var(--zn-accent-suave); color: var(--zn-accent-texto); }
+.barra.fina { height: 3px; }
+.barra.media { height: 4px; }
+.mini-semana { display: flex; align-items: flex-end; gap: var(--zn-space-1); height: 56px; }
+.mini-semana-dia { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: var(--zn-space-1); }
+.mini-semana-barra { width: 100%; min-height: 3px; max-height: calc(100% - 20px); border-radius: 3px; background: var(--zn-accent-fraco); }
+.mini-semana-barra.hoje { background: var(--zn-accent); }
+.mini-semana-barra.vazia { min-height: 2px; background: var(--zn-border); }
+.mini-semana-letra { color: var(--zn-text-2); font-size: var(--zn-fs-xs); line-height: 16px; }
+.mini-semana-letra.hoje { color: var(--zn-accent-texto); font-weight: 600; }
+.mini-metricas > div { display: flex; justify-content: space-between; font-size: var(--zn-fs-sm); }
+.mini-metricas dt { color: var(--zn-text-2); font-weight: 400; }
+.mini-metricas dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (min-width: 1200px) { .coluna-lateral { flex: 0 0 272px; width: 272px; } }

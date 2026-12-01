@@ -1,0 +1,200 @@
+@base = http://localhost:3000
+
+@senha = SenhaForte123
+
+### cadastra A
+# @name caso1
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "A",
+  "email": "regA+teste@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### login A
+# @name caso2
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "regA+teste@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### cria meta
+# @name caso3
+POST {{base}}/metas
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Ler",
+  "categoria": "ESTUDOS",
+  "valorAlvo": 1,
+  "unidade": "livro"
+}
+
+### registra 0,1 (parte 1)
+# @name caso4
+POST {{base}}/metas/{{caso3.response.body.id}}/registros
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "valor": 0.1
+}
+
+### registra 0,1 (parte 2)
+# @name caso5
+POST {{base}}/metas/{{caso3.response.body.id}}/registros
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "valor": 0.1
+}
+
+### registra 0,1 (parte 3)
+# @name caso6
+POST {{base}}/metas/{{caso3.response.body.id}}/registros
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "valor": 0.1
+}
+
+### histórico
+# @name caso7
+GET {{base}}/metas/{{caso3.response.body.id}}/registros
+Authorization: Bearer {{caso2.response.body.token}}
+
+### soma 0,1 x 3 sem erro de float
+# @name caso8
+GET {{base}}/metas/{{caso3.response.body.id}}
+Authorization: Bearer {{caso2.response.body.token}}
+
+### valor zero (400)
+# @name caso9
+POST {{base}}/metas/{{caso3.response.body.id}}/registros
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "valor": 0
+}
+
+### valor negativo (400)
+# @name caso10
+POST {{base}}/metas/{{caso3.response.body.id}}/registros
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "valor": -1
+}
+
+### data futura (400)
+# @name caso11
+POST {{base}}/metas/{{caso3.response.body.id}}/registros
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "valor": 1,
+  "data": "2099-01-01"
+}
+
+### data inválida (400)
+# @name caso12
+POST {{base}}/metas/{{caso3.response.body.id}}/registros
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "valor": 1,
+  "data": "ontem"
+}
+
+### sem token (401)
+# @name caso13
+GET {{base}}/metas/{{caso3.response.body.id}}/registros
+
+### edita registro
+# @name caso14
+PUT {{base}}/metas/{{caso3.response.body.id}}/registros/{{caso6.response.body.id}}
+Authorization: Bearer {{caso2.response.body.token}}
+Content-Type: application/json
+
+{
+  "valor": 0.2,
+  "observacao": "capítulo 3"
+}
+
+### cadastra B
+# @name caso15
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "B",
+  "email": "regB+teste@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### login B
+# @name caso16
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "regB+teste@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### B não lista (404)
+# @name caso17
+GET {{base}}/metas/{{caso3.response.body.id}}/registros
+Authorization: Bearer {{caso16.response.body.token}}
+
+### B não registra (404)
+# @name caso18
+POST {{base}}/metas/{{caso3.response.body.id}}/registros
+Authorization: Bearer {{caso16.response.body.token}}
+Content-Type: application/json
+
+{
+  "valor": 1
+}
+
+### B não edita (404)
+# @name caso19
+PUT {{base}}/metas/{{caso3.response.body.id}}/registros/{{caso6.response.body.id}}
+Authorization: Bearer {{caso16.response.body.token}}
+Content-Type: application/json
+
+{
+  "valor": 9
+}
+
+### B não exclui (404)
+# @name caso20
+DELETE {{base}}/metas/{{caso3.response.body.id}}/registros/{{caso6.response.body.id}}
+Authorization: Bearer {{caso16.response.body.token}}
+
+### login A de novo
+# @name caso21
+POST {{base}}/login
+Content-Type: application/json
+
+{
+  "email": "regA+teste@zenith.dev",
+  "senha": "{{senha}}"
+}
+
+### exclui (204)
+# @name caso22
+DELETE {{base}}/metas/{{caso3.response.body.id}}/registros/{{caso6.response.body.id}}
+Authorization: Bearer {{caso21.response.body.token}}

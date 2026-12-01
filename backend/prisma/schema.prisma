@@ -7,37 +7,85 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Usuario {
-  id        String   @id @default(uuid())
-  nome      String
-  email     String   @unique
-  senhaHash String
-  createdAt DateTime @default(now())
+enum Plano {
+  GRATUITO
+  PRO
+}
 
-  metas     Meta[]
+model Usuario {
+  id               String    @id @default(uuid())
+  nome             String
+  email            String    @unique
+  senhaHash        String
+  plano            Plano     @default(GRATUITO)
+  emailConfirmado  Boolean   @default(false)
+  // Usados no bloqueio de login (RF-002).
+  tentativasFalhas Int       @default(0)
+  bloqueadoAte     DateTime?
+  criadoEm         DateTime  @default(now())
+  atualizadoEm     DateTime  @default(now()) @updatedAt
+
+  metas            Meta[]
+  redefinicoes     RedefinicaoSenha[]
+}
+
+// Pedidos de "esqueci minha senha": token de uso único, com validade.
+model RedefinicaoSenha {
+  id        String    @id @default(uuid())
+  usuarioId String
+  tokenHash String    @unique
+  expiraEm  DateTime
+  usadoEm   DateTime?
+  criadoEm  DateTime  @default(now())
+
+  usuario   Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
+}
+
+enum Categoria {
+  ESTUDOS
+  TREINO
+  TRABALHO
+  SAUDE
+  PRODUTIVIDADE
+  OUTRA
+}
+
+enum StatusMeta {
+  ATIVA
+  CONCLUIDA
+  ARQUIVADA
 }
 
 model Meta {
-  id        String     @id @default(uuid())
-  nome      String
-  categoria String
-  valorAlvo Float
-  createdAt DateTime   @default(now())
-  usuarioId String
+  id           String     @id @default(uuid())
+  usuarioId    String
+  nome         String
+  categoria    Categoria
+  valorAlvo    Decimal    @db.Decimal(12, 2)
+  unidade      String?
+  prazo        DateTime?  @db.Date
+  status       StatusMeta @default(ATIVA)
+  criadoEm     DateTime   @default(now())
+  atualizadoEm DateTime   @default(now()) @updatedAt
 
-  usuario   Usuario    @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
-  registros Registro[]
+  usuario      Usuario    @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  registros    Registro[]
 
   @@index([usuarioId])
 }
 
 model Registro {
-  id           String   @id @default(uuid())
-  metaId       String
-  valor        Float
-  dataRegistro DateTime @default(now())
+  id         String   @id @default(uuid())
+  metaId     String
+  valor      Decimal  @db.Decimal(12, 2)
+  // Dia da atividade (sem hora).
+  data       DateTime @db.Date
+  observacao String?
+  criadoEm   DateTime @default(now())
 
-  meta         Meta     @relation(fields: [metaId], references: [id], onDelete: Cascade)
+  meta       Meta     @relation(fields: [metaId], references: [id], onDelete: Cascade)
 
-  @@index([metaId])
+  @@index([metaId, data])
 }

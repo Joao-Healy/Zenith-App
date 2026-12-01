@@ -11,4 +11,6 @@ function exigir(nome: string): string {
 export const env = {
   port: Number(process.env.PORT ?? 3000),
   jwtSecret: exigir("JWT_SECRET"),
+  // Endereço do front, usado nos links enviados por e-mail.
+  appUrl: process.env.APP_URL ?? "http://localhost:5173",
 };

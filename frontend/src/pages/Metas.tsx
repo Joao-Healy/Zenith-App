@@ -1,115 +1,113 @@
-import { useCallback, useEffect, useState } from 'react'
-import { Alert, Button, Card, Container, ProgressBar, Spinner } from 'react-bootstrap'
+import { useState } from 'react'
+import { Button, Col, Row } from 'react-bootstrap'
+import { useSearchParams } from 'react-router-dom'
+import CabecalhoPagina from '../components/CabecalhoPagina'
+import CartaoMeta from '../components/CartaoMeta'
+import Esqueleto from '../components/Esqueleto'
+import { ErroCarregamento, Vazio } from '../components/Estados'
+import Icone from '../components/Icone'
+import MenuAcoes from '../components/MenuAcoes'
 import MetaForm from '../components/MetaForm'
-import {
-  atualizarMeta,
-  criarMeta,
-  excluirMeta,
-  listarMetas,
-} from '../services/metas'
-import type { DadosMeta, Meta } from '../services/metas'
+import ModalFormulario from '../components/ModalFormulario'
+import { useAviso } from '../components/useAviso'
+import { useDados } from '../components/useDados'
+import { useGestaoMeta } from '../components/useGestaoMeta'
+import { plural } from '../services/formatos'
+import { criarMeta, listarMetas } from '../services/metas'
+import type { DadosMeta, Meta, StatusMeta } from '../services/metas'
+
+type Filtro = StatusMeta | 'TODAS'
+
+// Ordem do Figma (Todas, Ativas, Concluídas) + Arquivadas, que só o nosso back tem.
+const FILTROS: { valor: Filtro; rotulo: string }[] = [
+  { valor: 'TODAS', rotulo: 'Todas' },
+  { valor: 'ATIVA', rotulo: 'Ativas' },
+  { valor: 'CONCLUIDA', rotulo: 'Concluídas' },
+  { valor: 'ARQUIVADA', rotulo: 'Arquivadas' },
+]
+
+// Carrega todas as metas uma vez e filtra aqui: dá as contagens do subtítulo e
+// troca de filtro sem nova requisição (como no Figma).
+const carregarTodas = () => listarMetas()
+
+const contar = (metas: Meta[], status: StatusMeta) => metas.filter((m) => m.status === status).length
 
 function Metas() {
-  const [metas, setMetas] = useState<Meta[]>([])
-  const [carregando, setCarregando] = useState(true)
-  const [erro, setErro] = useState('')
-  const [metaEmEdicao, setMetaEmEdicao] = useState<Meta | null>(null)
+  const [filtro, setFiltro] = useState<Filtro>('TODAS')
+  const { dados: metas, erro, carregando, recarregar } = useDados(carregarTodas)
+  const { avisar } = useAviso()
+  const gestao = useGestaoMeta({ aoAlterar: recarregar })
+  const visiveis = metas?.filter((m) => filtro === 'TODAS' || m.status === filtro) ?? []
 
-  const carregar = useCallback(async () => {
-    try {
-      setMetas(await listarMetas())
-      setErro('')
-    } catch {
-      setErro('Não foi possível carregar as metas.')
-    } finally {
-      setCarregando(false)
-    }
-  }, [])
+  // "?nova=1" na URL abre o formulário (vem da barra superior, da visão geral e do cadastro).
+  const [parametros, setParametros] = useSearchParams()
+  const criando = parametros.get('nova') === '1'
+  const abrirNova = () => setParametros({ nova: '1' }, { replace: true })
+  const fecharNova = () => setParametros({}, { replace: true })
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    carregar()
-  }, [carregar])
-
-  async function salvar(dados: DadosMeta) {
-    if (metaEmEdicao) {
-      await atualizarMeta(metaEmEdicao.id, dados)
-      setMetaEmEdicao(null)
-    } else {
-      await criarMeta(dados)
-    }
-    await carregar()
+  async function criar(dados: DadosMeta) {
+    await criarMeta(dados)
+    fecharNova()
+    setFiltro('TODAS') // a meta nova aparece na hora
+    recarregar()
+    avisar('Meta criada.')
   }
 
-  async function excluir(meta: Meta) {
-    if (!window.confirm(`Excluir a meta "${meta.nome}"? Os registros dela também serão apagados.`)) {
-      return
-    }
-
-    try {
-      await excluirMeta(meta.id)
-      if (metaEmEdicao?.id === meta.id) setMetaEmEdicao(null)
-      await carregar()
-    } catch {
-      setErro('Não foi possível excluir a meta.')
-    }
-  }
+  const subtitulo =
+    metas && metas.length > 0
+      ? `${plural(contar(metas, 'ATIVA'), 'ativa', 'ativas')} · ${plural(contar(metas, 'CONCLUIDA'), 'concluída', 'concluídas')}`
+      : 'Defina e acompanhe seus objetivos de longo prazo'
 
   return (
-    <main className="pagina">
-      <Container>
-        <h1 className="h3 mb-4">Metas</h1>
+    <>
+      <CabecalhoPagina titulo="Metas" subtitulo={subtitulo} />
 
-        <MetaForm
-          key={metaEmEdicao?.id ?? 'nova'}
-          metaEmEdicao={metaEmEdicao}
-          aoSalvar={salvar}
-          aoCancelar={() => setMetaEmEdicao(null)}
-        />
-
-        {carregando && <Spinner animation="border" role="status" />}
-        {erro && <Alert variant="danger">{erro}</Alert>}
-
-        {!carregando && !erro && metas.length === 0 && (
-          <p className="text-secondary">Você ainda não tem metas. Crie a primeira acima.</p>
-        )}
-
-        <div className="d-grid gap-3">
-          {metas.map((meta) => {
-            const percentual = Math.min(100, Math.round((meta.progresso / meta.valorAlvo) * 100))
-
-            return (
-              <Card body key={meta.id}>
-                <div className="d-flex justify-content-between align-items-start gap-3">
-                  <div>
-                    <h2 className="h6 mb-1">{meta.nome}</h2>
-                    <small className="text-secondary">{meta.categoria}</small>
-                  </div>
-
-                  <div className="d-flex gap-2">
-                    <Button
-                      size="sm"
-                      variant="outline-secondary"
-                      onClick={() => setMetaEmEdicao(meta)}
-                    >
-                      Editar
-                    </Button>
-                    <Button size="sm" variant="outline-danger" onClick={() => excluir(meta)}>
-                      Excluir
-                    </Button>
-                  </div>
-                </div>
-
-                <ProgressBar now={percentual} className="my-2" />
-                <small className="text-secondary">
-                  {meta.progresso} de {meta.valorAlvo} ({percentual}%)
-                </small>
-              </Card>
-            )
-          })}
+      {metas && metas.length > 0 && (
+        <div role="group" aria-label="Filtrar metas por status" className="d-flex flex-wrap gap-2 mb-4">
+          {FILTROS.map((f) => (
+            <button key={f.valor} type="button" className="btn btn-fantasma btn-sm" aria-pressed={filtro === f.valor} onClick={() => setFiltro(f.valor)}>
+              {f.rotulo}
+            </button>
+          ))}
         </div>
-      </Container>
-    </main>
+      )}
+
+      {gestao.alerta}
+      {carregando && (
+        <Row className="g-3">
+          {[1, 2, 3, 4].map((n) => <Col key={n} lg={6}><Esqueleto linhas={1} altura={180} /></Col>)}
+        </Row>
+      )}
+      {erro && <ErroCarregamento mensagem={erro} aoTentar={recarregar} />}
+
+      {metas?.length === 0 && (
+        <Vazio icone="metas" titulo="Nenhuma meta ainda" descricao="As metas direcionam suas ações diárias. Defina uma meta e comece a avançar.">
+          <Button size="sm" className="d-inline-flex align-items-center gap-2" onClick={abrirNova}>
+            <Icone nome="mais" tamanho={13} />
+            Criar sua primeira meta
+          </Button>
+        </Vazio>
+      )}
+      {metas && metas.length > 0 && visiveis.length === 0 && <Vazio icone="metas" titulo="Nenhuma meta neste filtro." />}
+      {visiveis.length > 0 && (
+        <Row className="g-3">
+          {visiveis.map((meta) => (
+            <Col key={meta.id} lg={6}>
+              <CartaoMeta
+                meta={meta}
+                aoEditar={() => gestao.editar(meta)}
+                menu={<MenuAcoes rotulo={`Mais ações para ${meta.nome}`} itens={gestao.itensMenu(meta)} />}
+              />
+            </Col>
+          ))}
+        </Row>
+      )}
+
+      <ModalFormulario titulo="Nova meta" aberto={criando} aoFechar={fecharNova}>
+        <MetaForm aoSalvar={criar} aoCancelar={fecharNova} />
+      </ModalFormulario>
+      {gestao.modais}
+    </>
   )
 }
 

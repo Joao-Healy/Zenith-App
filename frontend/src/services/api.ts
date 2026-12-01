@@ -51,3 +51,6 @@ export async function requisitar<T>(
 
   return dados as T
 }
+
+export const mensagemDeErro = (erro: unknown) =>
+  erro instanceof ErroApi ? erro.message : "Algo deu errado. Tente de novo."
