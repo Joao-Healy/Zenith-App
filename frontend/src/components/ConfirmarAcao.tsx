@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Button, Form, Modal } from 'react-bootstrap'
 import Alerta from './Alerta'
 import { useEnvio } from './useEnvio'
@@ -16,9 +17,14 @@ type ConfirmarAcaoProps = {
 
 // Confirmação de ação destrutiva. O foco começa em "Cancelar", a opção segura.
 function ConfirmarAcao({ aberto, titulo, texto, rotuloConfirmar, aoConfirmar, aoCancelar, aoFechado }: ConfirmarAcaoProps) {
+  // Quem chama limpa o item logo após confirmar, mas o modal ainda leva um instante para
+  // sumir: mostra os textos da última abertura (antes aparecia "Excluir o registro de ?").
+  const [textos, setTextos] = useState({ titulo, texto })
+  if (aberto && (textos.titulo !== titulo || textos.texto !== texto)) setTextos({ titulo, texto })
+
   return (
     <Modal show={aberto} onHide={aoCancelar} onExited={aoFechado} centered aria-labelledby="confirmar-titulo">
-      <Conteudo titulo={titulo} texto={texto} rotuloConfirmar={rotuloConfirmar} aoConfirmar={aoConfirmar} aoCancelar={aoCancelar} />
+      <Conteudo titulo={textos.titulo} texto={textos.texto} rotuloConfirmar={rotuloConfirmar} aoConfirmar={aoConfirmar} aoCancelar={aoCancelar} />
     </Modal>
   )
 }
